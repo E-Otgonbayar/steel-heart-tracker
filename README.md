@@ -1,10 +1,12 @@
-# Steel Heart Tracker
+<p align="center"><img src="docs/icons/icon-512.png" width="128" height="128" alt="Steel Heart Tracker icon"></p>
+
+<h1 align="center">Steel Heart Tracker</h1>
 
 Track everything you still need for **100% completion** and the **Steel Heart** achievement in *Hollow Knight: Silksong*. It reads your save file and lists every missing mask shard, spool fragment, upgrade, ability, crest and tool, with where to find it, plus the bosses still in your way.
 
 **▶ Open it: https://e-otgonbayar.github.io/steel-heart-tracker/**
 
-![Steel Heart Tracker showing a Steel Soul run at 53%](docs/screenshot.jpg)
+![Steel Heart Tracker showing a Steel Soul run at 53%, with Map and Wiki buttons on each item](docs/screenshot.jpg)
 
 ## Use it
 
