@@ -1,0 +1,72 @@
+<title>Steel Heart Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Track every item, upgrade and boss you still need for 100% and the Steel Heart achievement in Hollow Knight: Silksong. Reads your save file in the browser.">
+<meta name="theme-color" content="#0E1116">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/*CSS*/
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Steel Heart Tracker</h1>
+      <span class="thread"></span>
+      <p>Everything Hollow Knight: Silksong counts toward 100%, checked against your save. Steel Heart needs 100% and the Act 3 ending in Steel Soul mode, without dying.</p>
+    </div>
+    <div class="load">
+      <div class="btns">
+        <button class="btn" id="install" type="button" hidden>Install app</button>
+        <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
+        <button class="btn primary" id="open" type="button">Open save file</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
+      <input type="file" id="file" accept=".dat,.json" multiple hidden>
+    </div>
+  </header>
+
+  <div class="drop" id="drop">
+    <div><strong>Drop a save here</strong> or use Open save file. Pick <code>user1.dat</code> to <code>user4.dat</code> (one per slot; several at once works). The file stays on your computer: it is read in this page and never uploaded.
+      <span id="live-note" hidden> In this browser the page keeps watching the file and updates while you play, and remembers it for next time.</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+      <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><button class="copy" type="button">Copy</button></div>
+      <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
+      <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G), then open the numbered Steam folder.</div>
+    </div>
+  </div>
+  <div class="slots" id="slots" hidden></div>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="grid">
+    <aside class="rail">
+      <div class="ring" id="ring"></div>
+      <div><h3>STEEL HEART</h3><ul class="conds" id="conds" style="margin-top:10px"></ul></div>
+      <div><h3>WHAT COUNTS</h3><ul class="gauges" id="gauges" style="margin-top:10px"></ul></div>
+    </aside>
+    <main>
+      <div class="tools-bar">
+        <div class="seg" id="filter" role="group" aria-label="Show">
+          <button type="button" data-f="missing" aria-pressed="true">To do</button>
+          <button type="button" data-f="all" aria-pressed="false">Everything</button>
+        </div>
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+        <span class="count" id="count"></span>
+      </div>
+      <div id="ledger"></div>
+    </main>
+  </div>
+
+  <footer>
+    Built from the game's own code (version 1.0.30000): completion = tools + crests (minus Hunter) + needle, kit and pouch upgrades + silk hearts + six abilities + whole masks + spool extensions + Sylphsong + Everbloom. Where-to-find hints are summarised from the community wiki and guides and may be imprecise. A hollow diamond with a dashed edge means the save does not record that pickup on its own; the category total above it is still exact.
+    Fan-made and not affiliated with Team Cherry. <!--LINK-->
+  </footer>
+</div>
+<script>
+/*ENGINE*/
+/*DATA*/
+/*APP*/
+init();
+</script>

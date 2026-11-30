@@ -1,0 +1,451 @@
+/* ---------- what counts, read from the save ---------- */
+function contextOf(save) {
+  const pd = save.playerData || {};
+  const map = k => Object.fromEntries(((pd[k] && pd[k].savedData) || []).map(e => [e.Name, e.Data || {}]));
+  const bools = (((save.sceneData || {}).persistentBools || {}).serializedList) || [];
+  const ints = (((save.sceneData || {}).persistentInts || {}).serializedList) || [];
+  const tools = map('Tools'), crests = map('ToolEquips'), coll = map('Collectables'), quests = map('QuestCompletionData');
+  const c = {
+    pd,
+    num: n => Number(pd[n]) || 0,
+    flag: n => pd[n] === true,
+    tool: names => names.some(n => tools[n] && tools[n].IsUnlocked && !tools[n].IsHidden),
+    crest: n => !!(crests[n] && crests[n].IsUnlocked),
+    quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
+    has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
+    scene: (scene, id) => {
+      const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
+      return bools.some(e => e.SceneName === scene && e.Value === true && re.test(e.ID));
+    },
+  };
+  // A check is a small array: ['flag', name] | ['scene', room, id] | ['quest', name] | ['tool', [names]] | ['crest', name] | ['has', name] | ['min', field, n] | ['any', check, check...]
+  c.check = chk => {
+    if (!chk) return null;
+    const [k, a, b] = chk;
+    if (k === 'flag') return c.flag(a);
+    if (k === 'scene') return c.scene(a, b);
+    if (k === 'quest') return c.quest(a);
+    if (k === 'tool') return c.tool(a);
+    if (k === 'crest') return c.crest(a);
+    if (k === 'has') return c.has(a);
+    if (k === 'min') return c.num(a) >= b;
+    if (k === 'toolre') { const re = new RegExp(a, 'i'); return Object.keys(tools).some(n => re.test(n) && tools[n].IsUnlocked && !tools[n].IsHidden); }
+    if (k === 'bit') return (c.num(a) & b) !== 0;
+    if (k === 'sint') return ints.some(e => e.SceneName === a && e.ID === b && Number(e.Value) >= chk[3]);
+    if (k === 'any') { const r = chk.slice(1).map(c.check); return r.includes(true) ? true : r.includes(null) ? null : false; }
+    return null;
+  };
+  return c;
+}
+
+const CATS = [
+  { id: 'masks', title: 'Mask Shards', unit: 'shards', max: 20, pctMax: 5,
+    count: c => Math.max(0, c.num('maxHealthBase') - 5) * 4 + c.num('heartPieces'),
+    pct: c => c.num('maxHealthBase') - 5,
+    note: 'Four shards make one new mask. Only whole masks count, 1% each, so 20 shards = 5%.' },
+  { id: 'spools', title: 'Spool Fragments', unit: 'fragments', max: 18, pctMax: 9,
+    count: c => Math.max(0, c.num('silkMax') - 9) * 2 + c.num('silkSpoolParts'),
+    pct: c => c.num('silkMax') - 9,
+    note: 'Two fragments extend the silk spool by one. Each extension is 1%, so 18 fragments = 9%.' },
+  { id: 'hearts', title: 'Silk Hearts', unit: 'hearts', max: 3, pctMax: 3,
+    count: c => c.num('silkRegenMax'), pct: c => c.num('silkRegenMax'),
+    note: 'Each Silk Heart is 1%.' },
+  { id: 'needle', title: 'Needle Upgrades', unit: 'upgrades', max: 4, pctMax: 4,
+    count: c => c.num('nailUpgrades'), pct: c => c.num('nailUpgrades') },
+  { id: 'kits', title: 'Crafting Kits', unit: 'kits', max: 4, pctMax: 4,
+    count: c => c.num('ToolKitUpgrades'), pct: c => c.num('ToolKitUpgrades') },
+  { id: 'pouches', title: 'Tool Pouches', unit: 'pouches', max: 4, pctMax: 4,
+    count: c => c.num('ToolPouchUpgrades'), pct: c => c.num('ToolPouchUpgrades') },
+  { id: 'abilities', title: 'Abilities', unit: 'abilities', max: 6, pctMax: 6, fromItems: true },
+  { id: 'crests', title: 'Crests', unit: 'crests', max: 6, pctMax: 6, fromItems: true,
+    note: 'Hunter is your starting crest and does not count. The six others are 1% each.' },
+  { id: 'relics', title: 'Sylphsong & Everbloom', unit: 'items', max: 2, pctMax: 2, fromItems: true },
+  { id: 'tools', title: 'Tools & Silk Skills', unit: 'tools', max: 57, pctMax: 57, fromItems: true,
+    note: 'Each tool and silk skill is 1%. Upgraded versions (Curvesickle, Claw Mirrors, Druid’s Eyes) replace the original and still count once.' },
+];
+
+function evaluate(save) {
+  const c = contextOf(save);
+  const cats = CATS.map(def => {
+    const items = (DATA[def.id] || []).map(it => ({ ...it, status: c.check(it.chk) }));
+    const doneItems = items.filter(i => i.status === true).length;
+    const count = def.fromItems ? doneItems : def.count(c);
+    const pct = def.fromItems ? doneItems : def.pct(c);
+    const full = count >= def.max;
+    if (full) items.forEach(i => { if (i.status !== true && !i.optional) i.status = true; });
+    // sequential upgrades (needle): the first N are done
+    if (def.id === 'needle') items.forEach((i, n) => { i.status = n < count; });
+    return { ...def, items, count, pct, full };
+  });
+  const total = cats.reduce((s, k) => s + k.pct, 0);
+  const bosses = DATA.bosses.map(b => ({ ...b, status: c.check(b.chk) }));
+  const endingsBits = c.num('CompletedEndings');
+  return {
+    c, cats, total, bosses, endingsBits,
+    stored: Number(c.pd.completionPercentage) || 0,
+    perm: c.num('permadeathMode'),
+    hours: c.num('playTime') / 3600,
+    version: c.pd.version || '',
+    profile: c.pd.profileID,
+  };
+}
+
+/* ---------- page ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0 };
+try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
+
+function slotLabel(s) {
+  const m = s.model;
+  const mode = m.perm === 1 ? 'Steel Soul' : m.perm === 2 ? 'Steel Soul (shattered)' : 'Normal';
+  return `${s.label} · ${mode} · ${Math.round(m.total)}%`;
+}
+
+function render() {
+  const slot = state.slots[state.active];
+  const m = slot.model;
+  renderSlots();
+  renderRail(m);
+  renderLedger(m);
+  const st = $('#status');
+  if (state.sample) st.innerHTML = `Example: ${esc(SAMPLE_LABEL)}. <b>Open your save</b> to track your own.`;
+  else st.innerHTML = `<b>${esc(slot.name)}</b> · ${m.hours.toFixed(1)} h played · game ${esc(m.version)}`
+    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}`);
+}
+
+function renderSlots() {
+  const box = $('#slots');
+  if (state.slots.length < 2) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = state.slots.map((s, i) =>
+    `<button class="slot" type="button" data-i="${i}" aria-pressed="${i === state.active}">${esc(slotLabel(s))}</button>`).join('');
+}
+
+function renderRail(m) {
+  const pct = Math.min(100, m.total);
+  const C = 2 * Math.PI * 84;
+  $('#ring').innerHTML = `
+    <svg viewBox="0 0 190 190" aria-hidden="true">
+      <circle cx="95" cy="95" r="84" fill="none" stroke="var(--line)" stroke-width="8"/>
+      <circle cx="95" cy="95" r="84" fill="none" stroke="${pct >= 100 ? 'var(--steel)' : 'var(--brass)'}" stroke-width="8"
+        stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
+    </svg>
+    <div class="ring-center"><div class="num">${Math.round(m.total)}<small>%</small></div>
+      <div class="sub">completion${Math.round(m.stored) !== Math.round(m.total) ? `<br>game’s last save: ${Math.round(m.stored)}%` : ''}</div></div>`;
+
+  const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
+    : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
+    : ['bad', 'Not a Steel Soul save', 'Steel Heart needs a slot started in Steel Soul mode.'];
+  const full = m.total >= 100;
+  const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
+  const lace = (m.endingsBits & 8) !== 0;
+  const conds = [
+    steel,
+    [full ? 'ok' : 'wait', `100% completion (${Math.round(m.total)} / 100)`, full ? 'Everything that counts is collected.'
+      : `${100 - Math.round(m.total)}% to go.${act3 ? '' : ' 7% of it only appears in Act 3.'}`],
+    [lace && full && m.perm === 1 ? 'ok' : 'wait', 'Beat Lost Lace',
+      lace ? 'Sister of the Void is done on this save. Steel Heart unlocked if you were at 100% and alive at that moment.'
+        : `The Act 3 ending. Steel Heart pops on the completion screen after it, if you are at 100% and alive. ${act3 ? 'You are in Act 3.' : 'Act 3 starts after you trap Grand Mother Silk with the Soul Snare.'}`],
+  ];
+  $('#conds').innerHTML = conds.map(([k, t, d]) =>
+    `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
+
+  $('#gauges').innerHTML = m.cats.map(k => {
+    const w = Math.min(100, 100 * k.count / k.max);
+    return `<li class="gauge${k.full ? ' full' : ''}"><a href="#${k.id}"><span class="gname">${esc(k.title)}</span>
+      <span class="gval">${k.count} / ${k.max}</span><span class="bar"><i style="width:${w.toFixed(1)}%"></i></span></a></li>`;
+  }).join('') + (() => {
+    const b = m.bosses.filter(x => x.req), d = b.filter(x => x.status).length;
+    return `<li class="gauge${d === b.length ? ' full' : ''}"><a href="#bosses"><span class="gname">Required bosses</span>
+      <span class="gval">${d} / ${b.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, b.length)).toFixed(1)}%"></i></span></a></li>`;
+  })();
+}
+
+function matches(it) {
+  if (state.filter === 'missing' && it.status === true) return false;
+  if (!state.q) return true;
+  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function itemRow(it) {
+  const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
+  const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
+  const src = (it.source ? `<span class="chip">${esc(it.source)}</span>` : '')
+    + (it.act === 3 ? '<span class="chip act">Act 3</span>' : '')
+    + (it.risk ? '<span class="chip req">dangerous</span>' : '')
+    + (it.safe ? '<span class="chip blue">safe to lose</span>' : '');
+  return `<li class="item ${st}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(it.name)}${chip}${src}</div>
+      ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
+      ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
+      ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
+      ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}</div>
+    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}</div></li>`;
+}
+
+function renderLedger(m) {
+  let shown = 0;
+  const parts = m.cats.map(k => {
+    let body;
+    if (k.id === 'tools') {
+      body = ['skill', 'red', 'blue', 'yellow'].map(t => {
+        const rows = k.items.filter(i => i.type === t && matches(i));
+        shown += rows.length;
+        return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+      }).join('');
+    } else {
+      const rows = k.items.filter(matches);
+      shown += rows.length;
+      body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+    }
+    if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
+    return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
+      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%</span></div>
+      ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
+  });
+
+  const bossRows = m.bosses.filter(b => {
+    if (state.filter === 'missing' && b.status === true) return false;
+    if (!state.q) return true;
+    const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  });
+  shown += bossRows.length;
+  const reqN = m.bosses.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
+  const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
+  const brow = b => itemRow({
+    name: b.name, status: b.status, area: b.area, how: b.gives, act: b.act, risk: b.risk, safe: b.safe,
+    warn: b.risk ? b.note : null, note: b.risk ? null : b.note,
+  });
+  const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
+  parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
+    <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
+    <p class="cat-note">Bosses that give something that counts or stand in the way of the ending. In Steel Soul a death ends the run, except in memory fights. The tags mark which is which.</p>
+    ${mainRows.length ? `<ul class="items">${mainRows.map(brow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
+    <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
+    ${heartRows.length ? `<ul class="items">${heartRows.map(brow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`);
+
+  parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
+    <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
+    <p class="cat-note">${esc(ENDING_NOTE)}</p>
+    <ul class="items">${ENDINGS.map(e => itemRow({ name: e.name, status: !!(m.endingsBits & e.bit), how: e.how, area: e.act })).join('')}</ul></section>`);
+
+  $('#ledger').innerHTML = parts.join('');
+  $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
+}
+
+/* ---------- loading saves ---------- */
+function prettyName(name, perm) {
+  const m = /user(\d)/.exec(name);
+  return m ? `Slot ${m[1]}` : name;
+}
+
+function addSlot(name, bytes, handle) {
+  const save = SaveReader.read(bytes);
+  const model = evaluate(save);
+  const slot = { name, label: prettyName(name), model, handle, lastMod: 0, loadedAt: new Date().toLocaleTimeString() };
+  const i = state.slots.findIndex(s => s.name === name);
+  if (i >= 0) state.slots[i] = slot; else state.slots.push(slot);
+  return slot;
+}
+
+function pickBest() {
+  let best = 0, score = -1;
+  state.slots.forEach((s, i) => {
+    const v = (s.model.perm === 1 ? 1e6 : s.model.perm === 2 ? 5e5 : 0) + s.model.hours;
+    if (v > score) { score = v; best = i; }
+  });
+  state.active = best;
+}
+
+function showError(msg) {
+  const b = $('#banner');
+  b.hidden = false; b.className = 'banner err'; b.textContent = msg;
+}
+function clearBanner() { $('#banner').hidden = true; }
+
+async function loadFileList(files, handles) {
+  const errors = [];
+  const fresh = [];
+  if (state.sample) { state.slots = []; state.sample = false; }
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    if (!/\.(dat|json)$/i.test(f.name)) { errors.push(`${f.name}: pick a userN.dat file.`); continue; }
+    try {
+      const s = addSlot(f.name, await f.arrayBuffer(), handles ? handles[i] : null);
+      s.lastMod = f.lastModified;
+      fresh.push(s);
+    } catch (e) { errors.push(`${f.name}: ${e.message}`); }
+  }
+  if (!state.slots.length) { loadSample(); }
+  else {
+    if (fresh.length) state.active = state.slots.indexOf(fresh[0]);
+    if (fresh.length > 1) pickBest();
+  }
+  if (errors.length) showError(errors.join(' ')); else clearBanner();
+  render();
+  startWatch();
+}
+
+const canPickHandles = 'showOpenFilePicker' in window && window.self === window.top;
+async function openFiles() {
+  if (canPickHandles) {
+    try {
+      const hs = await window.showOpenFilePicker({ multiple: true, id: 'silksong-saves', startIn: 'documents' });
+      const files = await Promise.all(hs.map(h => h.getFile()));
+      HandleStore.save(hs);
+      return loadFileList(files, hs);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  $('#file').click();
+}
+
+function startWatch() {
+  clearInterval(state.timer);
+  if (!state.slots.some(s => s.handle)) return;
+  state.timer = setInterval(async () => {
+    let changed = false;
+    for (const s of state.slots) {
+      if (!s.handle) continue;
+      try {
+        const f = await s.handle.getFile();
+        if (f.lastModified === s.lastMod) continue;
+        const n = addSlot(s.name, await f.arrayBuffer(), s.handle);
+        n.lastMod = f.lastModified; changed = true;
+      } catch (e) { /* the game is mid-write; try again next tick */ }
+    }
+    if (changed) render();
+  }, 2000);
+}
+
+function loadSample() {
+  state.sample = true;
+  state.slots = [];
+  const s = { name: 'sample', label: 'Sample', model: evaluate(SAMPLE), handle: null, loadedAt: '' };
+  state.slots.push(s); state.active = 0;
+}
+
+function copyText(btn) {
+  const text = btn.previousElementSibling.textContent;
+  const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = o), 1200); };
+  try {
+    navigator.clipboard.writeText(text).then(done, () => selectText(btn.previousElementSibling));
+  } catch (e) { selectText(btn.previousElementSibling); }
+}
+function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+/* ---------- remember the last picked save (Chrome / Edge) ---------- */
+const HandleStore = {
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('steel-heart-tracker', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('handles');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async save(handles) {
+    try {
+      const db = await this.open();
+      db.transaction('handles', 'readwrite').objectStore('handles').put(handles, 'last');
+    } catch (e) { /* storage blocked: nothing to remember */ }
+  },
+  async load() {
+    try {
+      const db = await this.open();
+      return await new Promise(res => {
+        const r = db.transaction('handles').objectStore('handles').get('last');
+        r.onsuccess = () => res(r.result || null); r.onerror = () => res(null);
+      });
+    } catch (e) { return null; }
+  },
+};
+
+async function setupReopen() {
+  if (!canPickHandles) return;
+  const hs = await HandleStore.load();
+  if (!hs || !hs.length) return;
+  const btn = $('#reopen');
+  btn.textContent = `Reopen ${hs.map(h => h.name).join(', ')}`;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    const ok = [];
+    for (const h of hs) {
+      try {
+        let p = await h.queryPermission({ mode: 'read' });
+        if (p !== 'granted') p = await h.requestPermission({ mode: 'read' });
+        if (p === 'granted') ok.push(h);
+      } catch (e) { /* file moved or permission refused */ }
+    }
+    if (!ok.length) { showError('Could not reopen the last save. Use Open save file to pick it again.'); return; }
+    try {
+      await loadFileList(await Promise.all(ok.map(h => h.getFile())), ok);
+    } catch (e) { showError('The last save could not be read. Use Open save file to pick it again.'); }
+  });
+}
+
+/* ---------- install as an app, open .dat files with it ---------- */
+function setupApp() {
+  const web = /^https?:$/.test(location.protocol);
+  if (PWA && web) {
+    const l = document.createElement('link');
+    l.rel = 'manifest'; l.href = 'manifest.webmanifest';
+    document.head.appendChild(l);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  let deferred = null;
+  const btn = $('#install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) {}
+    deferred = null; btn.hidden = true;
+  });
+  const ua = navigator.userAgent;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const macSafari = /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR|Brave/.test(ua);
+  if (PWA && web && macSafari && !standalone) $('#install-hint').hidden = false;
+  // Opened from Finder / Explorer with "Open with > Steel Heart Tracker" (app installed from Chrome or Edge)
+  if ('launchQueue' in window) {
+    window.launchQueue.setConsumer(async params => {
+      if (!params.files || !params.files.length) return;
+      HandleStore.save(params.files);
+      await loadFileList(await Promise.all(params.files.map(h => h.getFile())), params.files);
+    });
+  }
+  // Show this computer's save folder first
+  if (/Macintosh|Mac OS X/.test(ua)) { const m = $('#path-mac'); m.parentNode.prepend(m); }
+}
+
+function init() {
+  loadSample();
+  $('#open').addEventListener('click', openFiles);
+  $('#file').addEventListener('change', e => { if (e.target.files.length) loadFileList(e.target.files); e.target.value = ''; });
+  $('#slots').addEventListener('click', e => {
+    const b = e.target.closest('.slot'); if (!b) return;
+    state.active = +b.dataset.i; render();
+  });
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => copyText(b)));
+  document.querySelectorAll('#filter button').forEach(b => b.addEventListener('click', () => {
+    state.filter = b.dataset.f;
+    try { localStorage.setItem('shk-filter', state.filter); } catch (e) {}
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderLedger(state.slots[state.active].model);
+  }));
+  document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === state.filter));
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); });
+  const drop = $('#drop');
+  ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
+  document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFileList(e.dataTransfer.files); });
+  if (canPickHandles) $('#live-note').hidden = false;
+  setupApp();
+  setupReopen();
+  render();
+}

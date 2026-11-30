@@ -1,0 +1,404 @@
+{
+ "playerData": {
+  "version": "1.0.30000",
+  "permadeathMode": 1,
+  "playTime": 95040.0,
+  "CompletedEndings": 0,
+  "maxHealthBase": 7,
+  "heartPieces": 2,
+  "silkMax": 13,
+  "silkSpoolParts": 1,
+  "silkRegenMax": 2,
+  "nailUpgrades": 2,
+  "ToolKitUpgrades": 2,
+  "ToolPouchUpgrades": 2,
+  "CaravanTroupeLocation": 1,
+  "Tools": {
+   "savedData": [
+    {
+     "Name": "Bone Necklace",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Compass",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Silk Spear",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Straight Pin",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Bell Bind",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Mosscreep Tool 1",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Thread Sphere",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Tri Pin",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Flea Brew",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Poison Pouch",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Weighted Anklet",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Rosary Magnet",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Quickbind",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Parry",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Dead Mans Purse",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Fractured Mask",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Curve Claws",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Sting Shard",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Harpoon",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Multibind",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Tack",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Brolly Spike",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Scuttlebrace",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Wallcling",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Spool Extender",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "White Ring",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Silk Charge",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Lava Charm",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Dazzle Bind",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Cogwork Saw",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    }
+   ]
+  },
+  "ToolEquips": {
+   "savedData": [
+    {
+     "Name": "Hunter",
+     "Data": {
+      "IsUnlocked": true
+     }
+    },
+    {
+     "Name": "Reaper",
+     "Data": {
+      "IsUnlocked": true
+     }
+    },
+    {
+     "Name": "Warrior",
+     "Data": {
+      "IsUnlocked": true
+     }
+    },
+    {
+     "Name": "Wanderer",
+     "Data": {
+      "IsUnlocked": true
+     }
+    },
+    {
+     "Name": "Toolmaster",
+     "Data": {
+      "IsUnlocked": true
+     }
+    }
+   ]
+  },
+  "QuestCompletionData": {
+   "savedData": [
+    {
+     "Name": "Beastfly Hunt",
+     "Data": {
+      "IsCompleted": true
+     }
+    },
+    {
+     "Name": "Crow Feathers",
+     "Data": {
+      "IsCompleted": true
+     }
+    }
+   ]
+  },
+  "Collectables": {
+   "savedData": []
+  },
+  "hasNeedolin": true,
+  "hasDash": true,
+  "hasWalljump": true,
+  "hasHarpoonDash": true,
+  "hasChargeSlash": true,
+  "PurchasedBonebottomHeartPiece": true,
+  "PurchasedBelltownSpoolSegment": true,
+  "PurchasedForgeToolKit": true,
+  "PurchasedPilgrimsRestToolPouch": true,
+  "defeatedMossMother": true,
+  "defeatedBellBeast": true,
+  "defeatedSplinterQueen": true,
+  "spinnerDefeated": true,
+  "defeatedBoneFlyerGiant": true,
+  "defeatedSongGolem": true,
+  "defeatedLastJudge": true,
+  "defeatedPhantom": true,
+  "defeatedCoralDrillers": true,
+  "defeatedCoralDrillerSolo": true,
+  "defeatedCogworkDancers": true,
+  "defeatedTrobbio": true,
+  "wardBossDefeated": true,
+  "defeatedBoneFlyerGiantGolemScene": true,
+  "defeatedWispPyreEffigy": true,
+  "completionPercentage": 53
+ },
+ "sceneData": {
+  "persistentBools": {
+   "serializedList": [
+    {
+     "SceneName": "Crawl_02",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Dock_08",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Bone_East_20",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Shellwood_14",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Weave_05b",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Song_09",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Library_05",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Shadow_13",
+     "ID": "Heart Piece",
+     "Value": true
+    },
+    {
+     "SceneName": "Bone_11b",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Bone_East_13",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Greymoor_02",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Weave_11",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Peak_01",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Song_19_entrance",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Under_10",
+     "ID": "Silk Spool",
+     "Value": true
+    },
+    {
+     "SceneName": "Cog_07",
+     "ID": "Silk Spool",
+     "Value": true
+    }
+   ]
+  },
+  "persistentInts": {
+   "serializedList": [
+    {
+     "SceneName": "Bone_12",
+     "ID": "Pin Challenge",
+     "Value": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# never commit real save files
+*.dat

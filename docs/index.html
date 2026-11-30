@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Steel Heart Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Track every item, upgrade and boss you still need for 100% and the Steel Heart achievement in Hollow Knight: Silksong. Reads your save file in the browser.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a steel ledger. Summary rail (completion ring, Steel Heart conditions,
+   category gauges) on the left; the item ledger on the right. Stacks on phones. */
+:root {
+  --bg: #E7EAEE;
+  --panel: #F4F5F7;
+  --ink: #131720;
+  --muted: #586272;
+  --line: #CBD1D9;
+  --thread: #A2233A;
+  --thread-soft: #F0D8DC;
+  --brass: #86671A;
+  --brass-soft: #ECE2C6;
+  --steel: #3B5266;
+  --display: 'Marcellus SC', 'Trajan Pro', Georgia, serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1116; --panel: #161A21; --ink: #E3E6EB; --muted: #8C96A6; --line: #283041;
+    --thread: #E25A6E; --thread-soft: #3A1C23; --brass: #D6B05A; --brass-soft: #3A321D; --steel: #93AAC0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1116; --panel: #161A21; --ink: #E3E6EB; --muted: #8C96A6; --line: #283041;
+  --thread: #E25A6E; --thread-soft: #3A1C23; --brass: #D6B05A; --brass-soft: #3A321D; --steel: #93AAC0;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 12px; }
+
+/* ---------- header ---------- */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: end;
+  padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.brand h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: .01em; }
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.thread { display: block; height: 2px; width: 120px; margin: 10px 0 0;
+  background: linear-gradient(90deg, var(--thread), transparent); }
+.load { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn { border: 1px solid var(--line); background: var(--panel); padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--thread); border-color: var(--thread); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.status { font-size: 13px; color: var(--muted); text-align: right; }
+.status b { color: var(--ink); font-weight: 600; }
+.live { color: var(--brass); }
+
+.drop { margin-top: 18px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; color: var(--muted); font-size: 13px; }
+.drop.over { border-color: var(--thread); background: var(--thread-soft); }
+.drop strong { color: var(--ink); font-weight: 600; }
+.path { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.path code { overflow-wrap: anywhere; padding: 3px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+.copy { border: 0; background: none; color: var(--thread); cursor: pointer; padding: 2px 4px; font-size: 12px; flex: none; }
+.slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.slot { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.slot[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.banner { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--brass-soft); color: var(--ink); font-size: 13px; }
+.banner.err { background: var(--thread-soft); }
+
+/* ---------- main grid ---------- */
+.grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 22px; }
+.ring { display: grid; place-items: center; position: relative; width: 190px; height: 190px; margin: 0 auto; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring .num { font-family: var(--display); font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring .num small { font-size: 22px; }
+.ring .sub { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+.ring-center { text-align: center; }
+
+.conds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cond { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.cond .t { font-weight: 600; }
+.cond .d { font-size: 13px; color: var(--muted); }
+.pip { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); margin-top: 2px; position: relative; }
+.pip.ok { border-color: var(--brass); background: var(--brass); }
+.pip.ok::after { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid var(--panel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pip.bad { border-color: var(--thread); background: var(--thread-soft); }
+.pip.wait { border-color: var(--steel); border-style: dashed; }
+
+.gauges { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.gauge a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; color: inherit; text-decoration: none; font-size: 13px; }
+.gauge a:hover .gname { color: var(--thread); }
+.gauge .gval { font-variant-numeric: tabular-nums; color: var(--muted); }
+.bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--brass); }
+.gauge.full .bar i { background: var(--steel); }
+.gauge.full .gval { color: var(--steel); }
+.rail h3 { font-size: 13px; letter-spacing: .08em; color: var(--muted); }
+
+/* ---------- ledger ---------- */
+.tools-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky;
+  top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: var(--panel); padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+#q { flex: 1 1 180px; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.count { font-size: 13px; color: var(--muted); }
+
+section.cat { padding-top: 26px; scroll-margin-top: 64px; }
+.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.cat-head h2 { font-size: 24px; }
+.cat-head .tally { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.cat-head .tally b { color: var(--ink); font-weight: 600; }
+.cat-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 75ch; }
+.sub-h { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 2px; font-family: var(--body); font-weight: 600; }
+
+ul.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 200px); gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.item .mk { width: 11px; height: 11px; transform: rotate(45deg); margin: 6px 0 0 3px; border: 1.5px solid var(--muted); }
+.item.done .mk { background: var(--brass); border-color: var(--brass); }
+.item.unknown .mk { border-style: dashed; }
+.item .nm { font-weight: 600; }
+.item.done .nm { color: var(--muted); font-weight: 500; }
+.item .how { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.item .req { font-size: 12px; color: var(--steel); margin-top: 3px; }
+.item .warn { font-size: 12px; color: var(--thread); margin-top: 3px; }
+.item .where { font-size: 13px; text-align: right; color: var(--muted); }
+.item .where code { display: inline-block; margin-top: 2px; color: var(--muted); }
+.chip { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.chip.red { color: var(--thread); border-color: var(--thread); }
+.chip.blue { color: var(--steel); border-color: var(--steel); }
+.chip.yellow { color: var(--brass); border-color: var(--brass); }
+.chip.skill { color: var(--ink); border-color: var(--ink); }
+.chip.req { color: var(--thread); border-color: var(--thread); }
+.chip.act { color: var(--bg); background: var(--steel); border-color: var(--steel); }
+.empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; max-width: 80ch; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; }
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .load { align-items: flex-start; }
+  .btns { justify-content: flex-start; }
+  .status { text-align: left; }
+}
+@media (max-width: 640px) {
+  .drop { grid-template-columns: minmax(0, 1fr); }
+  .item { grid-template-columns: 18px minmax(0, 1fr); }
+  .item .where { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i, .ring circle { transition: stroke-dashoffset .6s ease, width .6s ease; }
+}
+
+footer a { color: var(--thread); }
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Steel Heart Tracker</h1>
+      <span class="thread"></span>
+      <p>Everything Hollow Knight: Silksong counts toward 100%, checked against your save. Steel Heart needs 100% and the Act 3 ending in Steel Soul mode, without dying.</p>
+    </div>
+    <div class="load">
+      <div class="btns">
+        <button class="btn" id="install" type="button" hidden>Install app</button>
+        <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
+        <button class="btn primary" id="open" type="button">Open save file</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
+      <input type="file" id="file" accept=".dat,.json" multiple hidden>
+    </div>
+  </header>
+
+  <div class="drop" id="drop">
+    <div><strong>Drop a save here</strong> or use Open save file. Pick <code>user1.dat</code> to <code>user4.dat</code> (one per slot; several at once works). The file stays on your computer: it is read in this page and never uploaded.
+      <span id="live-note" hidden> In this browser the page keeps watching the file and updates while you play, and remembers it for next time.</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+      <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><button class="copy" type="button">Copy</button></div>
+      <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
+      <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G), then open the numbered Steam folder.</div>
+    </div>
+  </div>
+  <div class="slots" id="slots" hidden></div>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="grid">
+    <aside class="rail">
+      <div class="ring" id="ring"></div>
+      <div><h3>STEEL HEART</h3><ul class="conds" id="conds" style="margin-top:10px"></ul></div>
+      <div><h3>WHAT COUNTS</h3><ul class="gauges" id="gauges" style="margin-top:10px"></ul></div>
+    </aside>
+    <main>
+      <div class="tools-bar">
+        <div class="seg" id="filter" role="group" aria-label="Show">
+          <button type="button" data-f="missing" aria-pressed="true">To do</button>
+          <button type="button" data-f="all" aria-pressed="false">Everything</button>
+        </div>
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+        <span class="count" id="count"></span>
+      </div>
+      <div id="ledger"></div>
+    </main>
+  </div>
+
+  <footer>
+    Built from the game's own code (version 1.0.30000): completion = tools + crests (minus Hunter) + needle, kit and pouch upgrades + silk hearts + six abilities + whole masks + spool extensions + Sylphsong + Everbloom. Where-to-find hints are summarised from the community wiki and guides and may be imprecise. A hollow diamond with a dashed edge means the save does not record that pickup on its own; the category total above it is still exact.
+    Fan-made and not affiliated with Team Cherry. <a href="https://github.com/E-Otgonbayar/steel-heart-tracker">Source and install guide on GitHub</a>.
+  </footer>
+</div>
+<script>
+/* ---------- Silksong save reader (no libraries) ----------
+   A save is a .NET BinaryFormatter string: fixed 22-byte header, 7-bit length,
+   base64 text, 0x0B. The base64 is AES-256-ECB/PKCS7 encrypted JSON. */
+const SaveReader = (() => {
+  const KEY = new TextEncoder().encode('UKu52ePUBwetZ9wNX88o54dnfKRu0T1l');
+  const HEADER = [0, 1, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0];
+
+  // GF(2^8) tables, S-box and inverse S-box
+  const exp = new Uint8Array(256), log = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) {
+    exp[i] = x; log[x] = i;
+    x ^= (x << 1) ^ (x & 0x80 ? 0x11b : 0);
+  }
+  const mul = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+  const S = new Uint8Array(256), SI = new Uint8Array(256);
+  const rotl = (x, n) => ((x << n) | (x >> (8 - n))) & 0xff;
+  for (let a = 0; a < 256; a++) {
+    const inv = a ? exp[(255 - log[a]) % 255] : 0;
+    const s = inv ^ rotl(inv, 1) ^ rotl(inv, 2) ^ rotl(inv, 3) ^ rotl(inv, 4) ^ 0x63;
+    S[a] = s; SI[s] = a;
+  }
+  const M9 = new Uint8Array(256), M11 = new Uint8Array(256), M13 = new Uint8Array(256), M14 = new Uint8Array(256);
+  for (let a = 0; a < 256; a++) { M9[a] = mul(a, 9); M11[a] = mul(a, 11); M13[a] = mul(a, 13); M14[a] = mul(a, 14); }
+
+  function expandKey(key) {               // AES-256: Nk = 8, 15 round keys
+    const w = new Uint8Array(240);
+    w.set(key);
+    let rcon = 1;
+    for (let i = 8; i < 60; i++) {
+      let t0 = w[4 * i - 4], t1 = w[4 * i - 3], t2 = w[4 * i - 2], t3 = w[4 * i - 1];
+      if (i % 8 === 0) {
+        const t = t0;
+        t0 = S[t1] ^ rcon; t1 = S[t2]; t2 = S[t3]; t3 = S[t];
+        rcon = ((rcon << 1) ^ (rcon & 0x80 ? 0x1b : 0)) & 0xff;
+      } else if (i % 8 === 4) {
+        t0 = S[t0]; t1 = S[t1]; t2 = S[t2]; t3 = S[t3];
+      }
+      w[4 * i] = w[4 * i - 32] ^ t0; w[4 * i + 1] = w[4 * i - 31] ^ t1;
+      w[4 * i + 2] = w[4 * i - 30] ^ t2; w[4 * i + 3] = w[4 * i - 29] ^ t3;
+    }
+    return w;
+  }
+  const W = expandKey(KEY);
+
+  function decryptEcb(data) {
+    if (data.length % 16) throw new Error('Encrypted data has the wrong length.');
+    const out = new Uint8Array(data.length), s = new Uint8Array(16), t = new Uint8Array(16);
+    for (let o = 0; o < data.length; o += 16) {
+      for (let i = 0; i < 16; i++) s[i] = data[o + i] ^ W[224 + i];
+      for (let r = 13; r >= 0; r--) {
+        t.set(s);                                   // inverse shift rows + inverse sub bytes
+        for (let c = 0; c < 4; c++)
+          for (let row = 0; row < 4; row++)
+            s[row + 4 * c] = SI[t[row + 4 * ((c - row + 4) & 3)]];
+        for (let i = 0; i < 16; i++) s[i] ^= W[16 * r + i];
+        if (r === 0) break;
+        for (let c = 0; c < 16; c += 4) {           // inverse mix columns
+          const a0 = s[c], a1 = s[c + 1], a2 = s[c + 2], a3 = s[c + 3];
+          s[c] = M14[a0] ^ M11[a1] ^ M13[a2] ^ M9[a3];
+          s[c + 1] = M9[a0] ^ M14[a1] ^ M11[a2] ^ M13[a3];
+          s[c + 2] = M13[a0] ^ M9[a1] ^ M14[a2] ^ M11[a3];
+          s[c + 3] = M11[a0] ^ M13[a1] ^ M9[a2] ^ M14[a3];
+        }
+      }
+      out.set(s, o);
+    }
+    const pad = out[out.length - 1];
+    if (pad < 1 || pad > 16) throw new Error('Could not decrypt the save (bad padding).');
+    return out.subarray(0, out.length - pad);
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64.trim());
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  function parseDat(u) {
+    for (let i = 0; i < HEADER.length; i++)
+      if (u[i] !== HEADER[i]) throw new Error('This is not a Silksong save file (userN.dat).');
+    let p = HEADER.length, len = 0, shift = 0, c;
+    do { c = u[p++]; len += (c & 0x7f) * 2 ** shift; shift += 7; } while (c & 0x80);
+    if (p + len + 1 !== u.length || u[u.length - 1] !== 0x0b)
+      throw new Error('The save file looks incomplete. If the game was saving, try again in a moment.');
+    let b64 = '';
+    for (let i = p; i < p + len; i += 8192) b64 += String.fromCharCode.apply(null, u.subarray(i, Math.min(i + 8192, p + len)));
+    const json = new TextDecoder('utf-8').decode(decryptEcb(b64ToBytes(b64)));
+    return JSON.parse(json);
+  }
+
+  // Accepts userN.dat, a decrypted .json, or a restore-point file ({"data": "<base64 .dat>"}).
+  function read(bytes) {
+    const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (u[0] === 0x7b) {                                  // '{'
+      const obj = JSON.parse(new TextDecoder('utf-8').decode(u));
+      if (obj.playerData) return obj;
+      if (typeof obj.data === 'string') return parseDat(b64ToBytes(obj.data));
+      throw new Error('This JSON file is not a Silksong save.');
+    }
+    return parseDat(u);
+  }
+  return { read };
+})();
+
+const TYPE_LABEL = { red: 'Red tool', blue: 'Blue tool', yellow: 'Yellow tool', skill: 'Silk skill' };
+const TYPE_GROUP = { skill: 'Silk skills', red: 'Red tools (attack)', blue: 'Blue tools (defence)', yellow: 'Yellow tools (exploration)' };
+const T = (keys, name, type, area, how, req, warn) => ({ name, type, area, how, req, warn, chk: ['tool', [].concat(keys)] });
+const MS = (room, area, how, req, warn) => ({ name: 'Mask Shard', source: 'world', room, area, how, req, warn, chk: ['scene', room, 'Heart Piece'] });
+const SF = (room, area, how, req, warn) => ({ name: 'Spool Fragment', source: 'world', room, area, how, req, warn, chk: ['scene', room, 'Silk Spool'] });
+
+const DATA = {
+  masks: [
+    MS('Crawl_02', 'Wormways', 'Lower Wormways, reached through Mosshome. Break the wall just before the Simple Key door.'),
+    MS('Dock_08', 'Deep Docks', 'In the passage between the Marrow and Deep Docks. Enter from the Marrow side.', 'Cling Grip helps'),
+    MS('Bone_East_20', 'Far Fields', 'Room just above the Seamstress’s hut. Ride the updrafts up.', 'Drifter’s Cloak'),
+    MS('Shellwood_14', 'Shellwood', 'Central Shellwood, a platforming challenge behind a breakable wall.'),
+    MS('Weave_05b', 'Weavenest Atla', 'East side of Weavenest Atla, behind a breakable wall.', 'Needolin (opens the Weavenest)'),
+    MS('Song_09', 'Cogwork Core (west)', 'West edge of Cogwork Core, past an enemy gauntlet.', 'Cogwork Dancers beaten', 'Gauntlet: a death here ends a Steel Soul run.'),
+    MS('Library_05', 'Whispering Vaults', 'Central Vaults. Solve the moving-box puzzle to reach it.'),
+    MS('Bone_East_LavaChallenge', 'Far Fields (Skull Cave)', 'East Far Fields Skull Cave: clear the lava gauntlet, escape the rising lava, float up to the shard.', 'Clawline, Drifter’s Cloak', 'Gauntlet with rising lava: one of the riskiest rooms for Steel Soul.'),
+    MS('Peak_04c', 'Mount Fay', 'Southwest Mount Fay, west of the bench.', 'Faydown Cloak'),
+    MS('Slab_17', 'The Slab', 'Northeast Slab challenge room.', 'Key of Apostate, Faydown Cloak (Silk Soar skips the challenge)'),
+    MS('Shadow_13', 'Bilewater (east)', 'End of an east Bilewater corridor packed with Slubberlugs.'),
+    MS('Wisp_07', 'Wisp Thicket', 'East Wisp Thicket.', 'Faydown Cloak'),
+    MS('Coral_19b', 'Blasted Steps (west)', 'West Blasted Steps platforming challenge.', 'Clawline, Faydown Cloak (Silk Soar can skip)'),
+    { ...MS('Peak_06', 'Mount Fay (Brightvein)', 'Brightvein ice cave: Silk Soar from the floating rock west of the big chasm, bounce off Mnemonords.', 'Silk Soar'), act: 3 },
+    { name: 'Mask Shard', source: 'shop', area: 'Bone Bottom', how: 'Buy from Pebb for 300 rosaries. In Act 3 Pebb is gone and Grindle sells it in Blasted Steps for 320.', chk: ['flag', 'PurchasedBonebottomHeartPiece'] },
+    { name: 'Mask Shard', source: 'shop', area: 'Songclave', how: 'Buy from Jubilana for 750 after The Wandering Merchant wish (rescue her in west Choral Chambers).', chk: ['flag', 'MerchantEnclaveShellFragment'] },
+    { name: 'Mask Shard', source: 'wish', area: 'Bellhart wishwall', how: 'Savage Beastfly: track the second Savage Beastfly in the Fourth Chorus arena and hand in the Horn Fragment.', req: 'Beast Crest fight won, Fourth Chorus beaten, Songclave found', warn: 'Savage Beastfly is a real fight in Steel Soul.', chk: ['quest', 'Beastfly Hunt'] },
+    { name: 'Mask Shard', act: 3, source: 'wish', area: 'Far Fields (far east)', how: 'Fastest in Pharloom: beat Sprintmaster Swift in three races. The third win gives the shard.', req: 'Silk Soar, Hunter’s March lever bridge opened', chk: ['quest', 'Sprintmaster Race'] },
+    { name: 'Mask Shard', act: 3, source: 'wish', area: 'Bellhart wishwall', how: 'Dark Hearts: destroy 12 Void Masses around Pharloom, then use the Bellhart wishwall.', req: 'Act 3, after Awaiting the End', warn: 'Steel Soul has only 45 Void Masses (2 fewer); you still need 12.', chk: ['quest', 'Destroy Thread Cores'] },
+    { name: 'Mask Shard', act: 3, source: 'wish', area: 'Far Fields', how: 'The Hidden Hunter (Gilly): track and defeat Gurr the Outcast, then turn in the Grass Doll.', req: 'Silk Soar, met Skarrsinger Karmelita', warn: 'Gurr the Outcast must be beaten without dying.', chk: ['quest', 'Ant Trapper'] },
+  ],
+  spools: [
+    SF('Bone_11b', 'Mosshome', 'Behind a breakable wall in the mossy caves above Bone Bottom.'),
+    SF('Bone_East_13', 'Deep Docks (central)', 'Below Forge Daughter: leave by the southwest exit, go down, take the first east exit, hit the lever in the burning room, climb.'),
+    SF('Greymoor_02', 'Greymoor', 'Above Shakra’s bench: climb the planks northeast of Halfway Home, go east, hit the balloon lever and pogo up the balloons.', 'Cling Grip'),
+    SF('Weave_11', 'Weavenest Atla', 'Take the teleporter to the lower nest, climb the east wall, go west past two Marrowmaws by the upper passage, drop down.', 'Needolin'),
+    SF('Peak_01', 'The Slab (outdoor top)', 'From the Slab Bellway go up two rooms, climb the west wall, cross the cage tops, take the ceiling passage west and climb outside.', 'Cling Grip'),
+    SF('Song_19_entrance', 'Grand Gate', 'Top of the Grand Gate. From below, hit the scales upward to tip them.'),
+    SF('Under_10', 'Underworks (central)', 'South of the Ventrica station, then west. Clear the enemy gauntlet and keep going west.', null, 'Gauntlet: a death here ends a Steel Soul run.'),
+    SF('Ward_01', 'Whiteward', 'Call the lift from the top, drop down the shaft, hide in a side gap, then dive below the lift’s stop.', 'White Key'),
+    SF('Cog_07', 'Cogwork Core (lower southeast)', 'Beat or dodge a Cogwork Clapper, then continue east and down.'),
+    SF('Library_11b', 'Underworks (east of the Cauldron)', 'East of the Cauldron, drop down a shaft to a small burning room and break the left wall.'),
+    SF('Dock_03c', 'Deep Docks (southeast)', 'Clawline past the locked southeast gate, open the hatch, Clawline to the far wall, blast the rock, run the spike and lava course.', 'Clawline, Cling Grip'),
+    SF('Hang_03_top', 'High Halls', 'Highest point of the left vertical room in High Halls.', 'Faydown Cloak, Clawline (Silk Soar can skip)'),
+    SF('Arborium_09', 'Memorium (west)', 'West from the floor below the Memorium Ventrica station, weave past the spikes. Vines to the south open a shortcut back.', 'Faydown Cloak, Clawline'),
+    { name: 'Spool Fragment', source: 'shop', area: 'Bellhart', how: 'Buy from Frey for 270 once My Missing Courier is done (find courier Tipp in north Bone Bottom).', chk: ['flag', 'PurchasedBelltownSpoolSegment'] },
+    { name: 'Spool Fragment', source: 'shop', area: 'Songclave', how: 'Buy from Jubilana for 500 after The Lost Merchant (rescue her from Drapeflies in southeast Memorium).', warn: 'Finish The Lost Merchant before Act 3 to be safe.', chk: ['flag', 'MerchantEnclaveSpoolPiece'] },
+    { name: 'Spool Fragment', source: 'shop', area: 'Blasted Steps (Grindle’s hideout)', how: 'Buy from Grindle in his north Blasted Steps hideout for 680.', req: 'Faydown Cloak, Cling Grip', chk: ['flag', 'purchasedGrindleSpoolPiece'] },
+    { name: 'Spool Fragment', source: 'gift', area: 'Blasted Steps (Flea Caravan)', how: 'Fleamaster Mooshka gives it when the Flea Caravan moves from Greymoor to the Last Judge arena.', req: '12 fleas rescued, Last Judge beaten', chk: ['min', 'CaravanTroupeLocation', 2] },
+    { name: 'Spool Fragment', source: 'wish', area: 'Whiteward', how: 'Balm for the Wounded (Songclave wishwall): find Sherma in a hidden east Whiteward room and survive the gauntlet.', req: 'White Key', warn: 'Gauntlet: a death here ends a Steel Soul run.', chk: ['quest', 'Save Sherma'] },
+  ],
+  hearts: [
+    { name: 'Silk Heart', source: 'boss', area: 'The Marrow (Bellway)', room: 'Bone_05', how: 'Free the Bell Beast from the silk, defeat her, touch the heart and finish the memory.', req: 'Silkspear', chk: ['flag', 'defeatedBellBeast'] },
+    { name: 'Silk Heart', source: 'boss', area: 'Whiteward', room: 'Ward_02', how: 'Defeat The Unravelled, then clear the heart memory.', req: 'Surgeon’s Key', chk: ['flag', 'wardBossDefeated'] },
+    { name: 'Silk Heart', source: 'boss', area: 'The Cradle', room: 'Song_Tower_01', how: 'Defeat Lace at the top of the Cradle (main story), then clear the heart memory.', req: 'Threefold Melody', chk: ['flag', 'defeatedLaceTower'] },
+  ],
+  needle: [
+    { name: 'Sharpened Needle', area: 'Bellhart', how: 'Pinmaster Plinney, free once Bellhart is freed from Widow.' },
+    { name: 'Shining Needle', area: 'Bellhart', how: 'Plinney, for 1 Pale Oil. Pinmaster’s Oil wish; the first oil is in a Whispering Vaults side room off northeast Choral Chambers.', req: 'Cling Grip' },
+    { name: 'Hivesteel Needle', area: 'Bellhart', how: 'Plinney, 450 rosaries + 1 Pale Oil. Oil 2 is Loyal Mergwin’s Great Taste of Pharloom wish.', req: 'Swift Step, Cling Grip, Faydown Cloak' },
+    { name: 'Pale Steel Needle', act: 3, area: 'Shellwood (Act 3)', how: 'Plinney, 680 rosaries + 1 Pale Oil. Oil 3 comes from the Act 3 flea festival in Fleatopia (top scores).', warn: 'In Act 3 Plinney moves to west Shellwood and is attacked: you must win that fight first.' },
+  ],
+  kits: [
+    { name: 'Crafting Kit', source: 'shop', area: 'Deep Docks (forge)', how: 'Buy from Forge Daughter for 180 rosaries.', chk: ['flag', 'PurchasedForgeToolKit'] },
+    { name: 'Crafting Kit', source: 'wish', area: 'Halfway Home, Greymoor', how: 'Creige’s Crawbug Clearing wish: bring 25 Ragpelt.', req: 'Widow beaten (Threadspun Town)', chk: ['quest', 'Crow Feathers'] },
+    { name: 'Crafting Kit', source: 'shop', area: 'Underworks (the Cauldron)', how: 'Buy from Twelfth Architect for 450 rosaries.', chk: ['flag', 'PurchasedArchitectToolKit'] },
+    { name: 'Crafting Kit', source: 'shop', area: 'Blasted Steps (Grindle’s hideout)', how: 'Buy from Grindle for 700 rosaries.', req: 'Faydown Cloak', chk: ['flag', 'purchasedGrindleToolKit'] },
+  ],
+  pouches: [
+    { name: 'Tool Pouch', source: 'shop', area: 'Pilgrim’s Rest, Far Fields', how: 'Buy from Mort for 220. In Act 3 Grindle sells it instead.', chk: ['flag', 'PurchasedPilgrimsRestToolPouch'] },
+    { name: 'Tool Pouch', source: 'challenge', area: 'The Marrow (prison camp)', room: 'Bone_12', how: 'Win Loddie’s first challenge. In Act 3 it lies on his old table.', req: 'Widow beaten (Threadspun Town)', chk: ['any', ['scene', 'Bone_12', 'Ladybug Craft Pickup'], ['sint', 'Bone_12', 'Pin Challenge', 1]] },
+    { name: 'Tool Pouch', source: 'wish', area: 'Halfway Home, Greymoor', how: 'Nuu’s Bugs of Pharloom wish: fill 100 Hunter’s Journal entries.', chk: ['quest', 'Journal'] },
+    { name: 'Tool Pouch', source: 'gift', area: 'Fleatopia, Putrified Ducts', how: 'Fleamaster Mooshka gives it when the Flea Caravan reaches Fleatopia.', req: '22 fleas rescued, Pale Lake found', chk: ['min', 'CaravanTroupeLocation', 3] },
+  ],
+  abilities: [
+    { name: 'Needolin', area: 'Bellhart', room: 'Belltown_Shrine', how: 'Defeat Widow in Bellhart and bind her power.', warn: 'Widow is a required boss fight.', chk: ['flag', 'hasNeedolin'] },
+    { name: 'Swift Step', area: 'Deep Docks (north)', room: 'Bone_East_05', how: 'Weaver burial spire at the north end of Deep Docks, past a Skarr camp.', chk: ['flag', 'hasDash'] },
+    { name: 'Cling Grip', area: 'Shellwood', room: 'Shellwood_10', how: 'Burial spire past a platforming section, opened after Sister Splinter next door.', warn: 'Sister Splinter is a required boss fight.', chk: ['flag', 'hasWalljump'] },
+    { name: 'Clawline', area: 'Underworks (the Cauldron)', room: 'Under_18', how: 'Burial spire past the lava in the central Cauldron. Reach it from Whiteward or the lift after Trobbio.', chk: ['flag', 'hasHarpoonDash'] },
+    { name: 'Silk Soar', act: 3, area: 'The Abyss', room: 'Abyss_08', how: 'On the first Abyss visit in Act 3: burial spire behind a Needolin door.', req: 'Act 3', chk: ['flag', 'hasSuperJump'] },
+    { name: 'Needle Strike', area: 'Blasted Steps', room: 'Room_Pinstress', how: 'Wake the Pinstress in her room and accept her training.', chk: ['flag', 'hasChargeSlash'] },
+  ],
+  crests: [
+    { name: 'Reaper', area: 'Chapel of the Reaper, Greymoor', room: 'Greymoor_20c', how: 'Climb the chapel (platforming and an enemy wave) and bind the corpse at the top.', warn: 'Enemy wave: a death here ends a Steel Soul run.', chk: ['crest', 'Reaper'] },
+    { name: 'Beast', area: 'Chapel of the Beast, Hunter’s March', room: 'Ant_19', how: 'Ride the updrafts into the chapel and defeat the Savage Beastfly guarding the crest.', req: 'Drifter’s Cloak', warn: 'Savage Beastfly fight.', chk: ['crest', 'Warrior'] },
+    { name: 'Witch', area: 'Bilewater, Shellwood, Greymoor', how: 'Bring the Twisted Bud from hidden Bilewater to Greyroot (you get cursed), then Yarnaby’s Infestation Operation, using Steel Spines from Crull & Benjin.', req: 'Rite of the Pollip done first', warn: 'Never fight Grand Mother Silk while still cursed: that gives Twisted Child and no Act 3.', chk: ['crest', 'Witch'] },
+    { name: 'Architect', area: 'Chapel of the Architect, Underworks', room: 'Under_20', how: 'Own 25 tools, buy the Architect’s Key (110) from Twelfth Architect, open the chapel.', req: '25 tools', chk: ['crest', 'Toolmaster'] },
+    { name: 'Wanderer', area: 'Chapel of the Wanderer, Bonegrave', room: 'Chapel_Wanderer', how: 'Get through the trapped chapel and its enemy gauntlet, bind the corpse below.', warn: 'Gauntlet: a death here ends a Steel Soul run.', chk: ['crest', 'Wanderer'] },
+    { name: 'Shaman', act: 3, area: 'Ruined Chapel, Moss Grotto', room: 'Tut_04', how: 'Act 3: next to the Snail Shamans, Silk Soar up a ceiling hole, break the walls, bind the ancestor shell.', req: 'Silk Soar (Act 3)', chk: ['crest', 'Spell'] },
+  ],
+  relics: [
+    { name: 'Sylphsong', area: 'Weavenest Atla (Eva’s shrine)', room: 'Weave_10', how: 'Unlock 32 crest slots (Hunter excluded), then accept Eva’s offer to bind her.', req: 'Crests and Memory Lockets for 32 slots', chk: ['flag', 'HasBoundCrestUpgrader'] },
+    { name: 'Everbloom', act: 3, area: 'Ruined Chapel, Moss Grotto', room: 'Memory_Red', how: 'Act 3: give 3 Old Hearts to the Snail Shamans and enter the Red Memory; the Everbloom waits at its end. The Old Heart bosses are fought inside memories, where a loss does not end a Steel Soul run.', req: 'Act 3, any 3 of the 4 Old Hearts', chk: ['has', 'White Flower'] },
+  ],
+  tools: [
+    T('Silk Spear', 'Silkspear', 'skill', 'Mosshome', 'Weaver burial spire at the very top of Mosshome, above Bone Bottom.', null, null),
+    T('Thread Sphere', 'Thread Storm', 'skill', 'Greymoor', 'Burial spire north of Craw Lake, after a Craw arena.'),
+    T('Parry', 'Cross Stitch', 'skill', 'Exhaust Organ', 'Defeat Phantom. Reach the Organ through The Mist from Sinner’s Road or Bilewater.', 'Cling Grip', 'Phantom is a real fight in Steel Soul.'),
+    T('Silk Charge', 'Sharpdart', 'skill', 'Weavenest Karn, Wormways', 'Platforming challenge in Weavenest Karn ending at a burial spire.', 'Needolin; Clawline for the high ledge'),
+    T('Silk Bomb', 'Rune Rage', 'skill', 'The Slab (lower)', 'Defeat First Sinner in her locked cell. Losing her memory fight does not end a Steel Soul run.', 'Key of Apostate and Key of Heretic'),
+    { ...T('Silk Boss Needle', 'Pale Nails', 'skill', 'The Cradle (peak)', 'Silk Soar into the Cradle from the upper-right Choral Chambers hallway and bind Grand Mother Silk’s severed arm.', 'Silk Soar'), act: 3 },
+
+    T('Straight Pin', 'Straight Pin', 'red', 'The Marrow', 'In Grindle’s prison cell below the Skarrgard room. Breaking the door frees Grindle.'),
+    T('Tri Pin', 'Threefold Pin', 'red', 'Greymoor (Craw Lake)', 'Hidden cave on the east edge above Craw Lake, a small top-right room guarded by a Tallcraw.'),
+    T('Sting Shard', 'Sting Shard', 'red', 'Deep Docks (forge)', 'Buy from Forge Daughter: 140 rosaries + 1 Craftmetal.'),
+    T('Tack', 'Tacks', 'red', 'Sinner’s Road', 'Roach Guts wish for Crull and Benjin (10 Roach Guts). In Act 3 take them from their corpses.', 'Cling Grip'),
+    T('Harpoon', 'Longpin', 'red', 'Shellwood (above Bellhart)', 'Break the Wood Wasp nest above Bellhart’s main entrance; it lies by a dead Pondcatcher.'),
+    T(['Curve Claws', 'Curve Claws Upgraded'], 'Curveclaw / Curvesickle', 'red', 'Hunter’s March', 'Buy Curveclaw from Mottled Skarr for 140. The Act 3 upgrade adds nothing, and you hold neither while it is being made.'),
+    T('Shakra Ring', 'Throwing Ring', 'red', 'Bilewater (upper east)', 'Trail’s End wish from Shakra: follow the ring trail to a cave and play Needolin.', 'All Shakra maps bought, Faydown Cloak'),
+    T('Pimpilo', 'Pimpillo', 'red', 'Greymoor (hidden northwest room)', 'Craft at the bench above Yarnaby’s home for 1 Craftmetal.', 'Cling Grip'),
+    T('Conch Drill', 'Conchcutter', 'red', 'Coral Tower, Sands of Karak', 'Inside the Coral Tower in west Sands of Karak; the way opens after the Raging Conchfly.', 'Clawline'),
+    { name: 'Silkshot', type: 'red', area: 'Weavenest Murglin, Bilewater', how: 'Take the Ruined Tool, then have it repaired once: at the Mount Fay peak, by Forge Daughter (240 + Craftmetal) or by Twelfth Architect (about 130 + Craftmetal). Any version counts.', chk: ['toolre', '^WebShot'] },
+    T('Screw Attack', 'Delver’s Drill', 'red', 'Underworks (southwest)', 'On a crafting table in southwest Underworks, south of the Grand Gate lift.'),
+    T('Cogwork Saw', 'Cogwork Wheel', 'red', 'Underworks (the Cauldron)', 'Buy from Twelfth Architect: 360 rosaries + 1 Craftmetal.'),
+    T('Cogwork Flier', 'Cogfly', 'red', 'High Halls (Cogfly workshop)', 'Craft at the workshop bench for 1 Craftmetal.', 'Clawline'),
+    T('Rosary Cannon', 'Rosary Cannon', 'red', 'High Halls (Rosary Bank)', 'Open the Simple Key door west of the Ventrica station, break the wall into the machine room.', 'Simple Key'),
+    T('Lightning Rod', 'Voltvessels', 'red', 'Memorium (northeast)', 'Behind a breakable wall guarded by two Memoria.', 'Faydown Cloak'),
+    T('Flintstone', 'Flintslate', 'red', 'Deep Docks (south)', 'Workbench on top of a tall hanging-platform room west of the lowest Far Fields entrance. One guide puts it behind the Docks Simple Key door.'),
+    T('Flea Brew', 'Flea Brew', 'red', 'Greymoor (Flea Caravan)', 'Rescue 5 fleas so the caravan moves to Greymoor, then talk to Grishkin.'),
+    T('Lifeblood Syringe', 'Plasmium Phial', 'red', 'Wormways', 'Alchemist’s Assistant wish: fill Zylotol’s Needle Phial with 3 Plasmium. Plasmium only grows while the wish is active.'),
+
+    T(['Mosscreep Tool 1', 'Mosscreep Tool 2'], 'Druid’s Eye / Druid’s Eyes', 'blue', 'Mosshome (Moss Druid)', 'Berry Picking wish: 3 Mossberries for the Moss Druid. 4 more upgrade it (adds nothing).'),
+    T('Bell Bind', 'Warding Bell', 'blue', 'Far Fields (lower)', 'On a dead Smelt Shoveller near the lower Deep Docks entrance, through a secret passage.'),
+    T('Poison Pouch', 'Pollip Pouch', 'blue', 'Shellwood', 'Rite of the Pollip wish: 6 Pollip Hearts from the purple buds for Greyroot. Do it before Act 3.'),
+    T('Fractured Mask', 'Fractured Mask', 'blue', 'Hunter’s March', 'Buy from Mottled Skarr for 260. If he dies first, it lies on his body.'),
+    T('Multibind', 'Multibinder', 'blue', 'Bellhart', 'Buy from Frey for 880 after My Missing Courier.'),
+    T('White Ring', 'Weavelight', 'blue', 'Weavenest Atla', 'Beat the Moss Mother pair west of the Weavenest bench; it drops from the ceiling.', 'Needolin', 'Two Moss Mothers at once, a real fight in Steel Soul.'),
+    T('Brolly Spike', 'Sawtooth Circlet', 'blue', 'Underworks (the Cauldron)', 'Buy from Twelfth Architect: 230 rosaries + 1 Craftmetal.'),
+    T('Quickbind', 'Injector Band', 'blue', 'Whiteward', 'On a shelf in lower-east Whiteward, above the Mortician passage.', 'White Key'),
+    T('Spool Extender', 'Spool Extender', 'blue', 'Songclave', 'Buy from Jubilana for 720 after The Wandering Merchant.'),
+    T('Reserve Bind', 'Reserve Bind', 'blue', 'High Halls (southeast)', 'Final Audience wish (Songclave wishwall): defeat the Second Sentinel.', 'Cogheart, Conductor’s Melody', 'Second Sentinel is a real fight in Steel Soul.'),
+    T(['Dazzle Bind', 'Dazzle Bind Upgraded'], 'Claw Mirror / Claw Mirrors', 'blue', 'The Stage, Whispering Vaults', 'Defeat Trobbio. The Act 3 Tormented Trobbio upgrade adds nothing.'),
+    T('Revenge Crystal', 'Memory Crystal', 'blue', 'Mount Fay (southwest)', 'Breakable crystal at the end of an icy tunnel behind a breakable wall, right of the lower bench.', 'Clawline'),
+    T('Thief Claw', 'Snitch Pick', 'blue', 'Blasted Steps (Grindle’s hideout)', 'Buy from Grindle for 740.', 'Clawline (one guide says Act 3)'),
+    T('Zap Imbuement', 'Volt Filament', 'blue', 'Voltnest, Sands of Karak', 'Defeat Voltvyrm at the end of the Voltnest.', 'Clawline'),
+    T('Quick Sling', 'Quick Sling', 'blue', 'Bilewater', 'Hidden room above breakable wooden ceilings near where you first meet Shakra in Bilewater.'),
+    T('Maggot Charm', 'Wreath of Purity', 'blue', 'Putrified Ducts', 'On a dead bug in the passage below and right of the Ducts Bellway.'),
+    T('Longneedle', 'Longclaw', 'blue', 'Putrified Ducts', 'Broodfeast wish for the Huntress: 15 Seared, 35 Shredded, 10 Skewered organs (Runtfeast in Act 3).'),
+    T('Lava Charm', 'Magma Bell', 'blue', 'Deep Docks (forge)', 'Buy from Forge Daughter: 110 rosaries + 1 Craftmetal.'),
+    T('Wisp Lantern', 'Wispfire Lantern', 'blue', 'Wisp Thicket', 'Defeat Father of the Flame inside the giant bell at the west end; take the lantern from the core.'),
+    T('Flea Charm', 'Egg of Flealia', 'blue', 'Fleatopia, Putrified Ducts', 'Rescue all the fleas, then talk to Fleamaster Mooshka.'),
+    { ...T('Pinstress Tool', 'Pin Badge', 'blue', 'Mount Fay', 'Fatal Resolve wish: wake the sleeping Pinstress with needle hits and win her duel.', 'Needle Strike, Silk Soar', 'Treat the duel as a real death in Steel Soul.'), act: 3 },
+
+    T('Compass', 'Compass', 'yellow', 'Shakra (first met in the Marrow)', 'Buy from Shakra for 70 rosaries.'),
+    T('Bone Necklace', 'Shard Pendant', 'yellow', 'The Marrow', 'Side room off the room below the Marrow Bellshrine.'),
+    T('Rosary Magnet', 'Magnetite Brooch', 'yellow', 'Bone Bottom', 'Buy from Pebb for 120 (Grindle sells it in Act 3).'),
+    T('Weighted Anklet', 'Weighted Belt', 'yellow', 'Pilgrim’s Rest, Far Fields', 'Buy from Mort for 160. In Act 3 it lies by his body west of the Far Fields Bellway.'),
+    T('Barbed Wire', 'Barbed Bracelet', 'yellow', 'Sinner’s Road', 'Bottom of a pit at the east end of the passage from Greymoor.', 'Cling Grip'),
+    { name: 'Dead Bug’s Purse / Shell Satchel', type: 'yellow', area: 'Wormways (northeast)', how: 'On a corpse in northeast Wormways. Steel Soul saves get the Shell Satchel there instead, and it counts the same.', chk: ['any', ['tool', ['Dead Mans Purse']], ['toolre', 'satchel']] },
+    T('Magnetite Dice', 'Magnetite Dice', 'yellow', 'Blasted Steps', 'Beat Lumble the Lucky at dice until he runs out of rosaries, then win once more (Grindle sells it in Act 3).', 'Cling Grip'),
+    T('Scuttlebrace', 'Scuttlebrace', 'yellow', 'Underworks (the Cauldron)', 'Buy from Twelfth Architect: 140 rosaries + 1 Craftmetal.'),
+    T('Wallcling', 'Ascendant’s Grip', 'yellow', 'Songclave', 'Buy from Jubilana for 350 after The Wandering Merchant.'),
+    T('Musician Charm', 'Spider Strings', 'yellow', 'Songclave', 'Buy from Jubilana for 320 after The Lost Merchant. Do it before Act 3.'),
+    T('Sprintmaster', 'Silkspeed Anklets', 'yellow', 'Weavenest Cindril, Far Fields', 'Open the Needolin door in far-east Far Fields and sprint across every pressure plate without stopping.', 'Needolin, Swift Step'),
+    T('Thief Charm', 'Thief’s Mark', 'yellow', 'Blasted Steps (Grindle’s hideout)', 'Buy from Grindle for 350.', 'Faydown Cloak'),
+  ],
+  bosses: [
+    { name: 'Moss Mother', area: 'Moss Grotto', act: 1, req: true, gives: 'First boss; opens the way out of Moss Grotto.', chk: ['flag', 'defeatedMossMother'] },
+    { name: 'Bell Beast', area: 'The Marrow', act: 1, req: true, gives: 'Silk Heart 1 and the Bellways.', chk: ['flag', 'defeatedBellBeast'] },
+    { name: 'Sister Splinter', area: 'Shellwood', act: 1, req: true, gives: 'Opens the Cling Grip spire.', chk: ['flag', 'defeatedSplinterQueen'] },
+    { name: 'Widow', area: 'Bellhart', act: 1, req: true, gives: 'Needolin, Bellhart and its wishwall. Bring about 6 masks.', chk: ['flag', 'spinnerDefeated'] },
+    { name: 'Savage Beastfly', area: 'Chapel of the Beast, Hunter’s March', act: 1, req: true, risk: 1, gives: 'Beast Crest.', note: 'Often ranked among the hardest fights: random adds and an awkward hitbox.', chk: ['flag', 'defeatedBoneFlyerGiant'] },
+    { name: 'Fourth Chorus', area: 'Far Fields', act: 1, req: true, gives: 'Needed for the Savage Beastfly mask-shard wish. Beat it before Act 3: it disappears there.', chk: ['flag', 'defeatedSongGolem'] },
+    { name: 'Last Judge', area: 'Blasted Steps', act: 1, req: true, risk: 1, gives: 'Opens the Citadel; the Flea Caravan spool fragment needs it.', note: 'Often ranked among the hardest fights.', chk: ['flag', 'defeatedLastJudge'] },
+    { name: 'Phantom', area: 'Exhaust Organ', act: 1, req: true, gives: 'Cross Stitch.', chk: ['flag', 'defeatedPhantom'] },
+    { name: 'Great Conchflies', area: 'Blasted Steps (west)', req: true, gives: 'Opens the way to the Pinstress (Needle Strike) and Sands of Karak.', chk: ['flag', 'defeatedCoralDrillers'] },
+    { name: 'Raging Conchfly', area: 'Sands of Karak', req: true, gives: 'Opens the Coral Tower (Conchcutter).', chk: ['flag', 'defeatedCoralDrillerSolo'] },
+    { name: 'Voltvyrm', area: 'Voltnest, Sands of Karak', req: true, gives: 'Volt Filament.', chk: ['flag', 'defeatedZapCoreEnemy'] },
+    { name: 'Father of the Flame', area: 'Wisp Thicket', req: true, gives: 'Wispfire Lantern.', chk: ['flag', 'defeatedWispPyreEffigy'] },
+    { name: 'Moss Mother pair', area: 'Weavenest Atla', req: true, gives: 'Weavelight.', chk: ['tool', ['White Ring']] },
+    { name: 'Cogwork Dancers', area: 'Choral Chambers', act: 2, req: true, gives: 'Opens Cogwork Core, the Song_09 mask shard and later the Cradle.', chk: ['flag', 'defeatedCogworkDancers'] },
+    { name: 'Trobbio', area: 'Whispering Vaults', act: 2, req: true, gives: 'Claw Mirror and the Vaultkeeper’s Melody.', chk: ['flag', 'defeatedTrobbio'] },
+    { name: 'The Unravelled', area: 'Whiteward', act: 2, req: true, gives: 'Silk Heart 2.', chk: ['flag', 'wardBossDefeated'] },
+    { name: 'First Sinner', area: 'The Slab', act: 2, req: true, safe: 1, gives: 'Rune Rage.', note: 'A memory fight: losing it does not end a Steel Soul run.', chk: ['flag', 'defeatedFirstWeaver'] },
+    { name: 'Second Sentinel', area: 'High Halls', act: 2, req: true, gives: 'Reserve Bind (Final Audience wish).', chk: ['flag', 'defeatedSongChevalierBoss'] },
+    { name: 'Disgraced Chef Lugoli', area: 'Sinner’s Road', act: 2, req: true, gives: 'Leads to the second Pale Oil (needle upgrade).', chk: ['flag', 'defeatedRoachkeeperChef'] },
+    { name: 'Savage Beastfly (second)', area: 'Far Fields (Fourth Chorus arena)', act: 2, req: true, risk: 1, gives: 'Horn Fragment for the mask-shard wish.', note: 'Same hard fight as the first one.', chk: ['flag', 'defeatedBoneFlyerGiantGolemScene'] },
+    { name: 'Groal the Great', area: 'Bilewater', act: 2, req: true, gives: 'Seeker’s Soul for the Soul Snare (the way into Act 3).', note: 'Long run back through a toxic area.', chk: ['flag', 'DefeatedSwampShaman'] },
+    { name: 'Lace', area: 'The Cradle', act: 2, req: true, gives: 'Silk Heart 3; needed for Act 3.', chk: ['flag', 'defeatedLaceTower'] },
+    { name: 'Grand Mother Silk', area: 'The Cradle', act: 2, req: true, gives: 'Trap her with the Soul Snare (Snared Silk) to enter Act 3.', note: 'Do not fight her while cursed.', chk: ['any', ['flag', 'act3_wokeUp'], ['flag', 'blackThreadWorld']] },
+    { name: 'Forebrothers Signis & Gron', area: 'Deep Docks', req: true, gives: 'Opens the Diving Bell to the Abyss (Silk Soar, Lost Lace).', chk: ['flag', 'defeatedDockForemen'] },
+    { name: 'Gurr the Outcast', area: 'Far Fields', act: 3, req: true, gives: 'Grass Doll for The Hidden Hunter mask shard.', note: 'Watch for his barbed traps while tracking him.', chk: ['flag', 'defeatedAntTrapper'] },
+    { name: 'Pinstress', area: 'Mount Fay', act: 3, req: true, gives: 'Pin Badge (Fatal Resolve wish).', chk: ['quest', 'Pinstress Battle'] },
+    { name: 'Crust King Khann', area: 'Coral Tower memory', act: 3, heart: 1, safe: 1, gives: 'Encrusted Heart (Old Heart for the Everbloom).', note: 'Memory fight: losing does not end a Steel Soul run.', chk: ['flag', 'defeatedCoralKing'] },
+    { name: 'Skarrsinger Karmelita', area: 'Far Fields memory', act: 3, heart: 1, safe: 1, gives: 'Hunter’s Heart (Old Heart for the Everbloom).', note: 'Memory fight: losing does not end a Steel Soul run.', chk: ['flag', 'defeatedAntQueen'] },
+    { name: 'Clover Dancers', area: 'Lost Verdania memory', act: 3, heart: 1, safe: 1, gives: 'Conjoined Heart (Old Heart). Lost Verdania closes afterwards.', note: 'Memory fight: losing does not end a Steel Soul run.', chk: ['flag', 'defeatedCloverDancers'] },
+    { name: 'Shrine Guardian Seth', area: 'Shrine by the Grand Gate lift', act: 3, heart: 1, risk: 1, gives: 'Opens the way to Nyleth.', note: 'A normal fight: a death here ends the run. Skip Nyleth if you take the other three hearts.', chk: ['flag', 'defeatedSeth'] },
+    { name: 'Nyleth', area: 'Hidden shrine (heart of Shellwood)', act: 3, heart: 1, gives: 'Pollen Heart (Old Heart for the Everbloom).', chk: ['flag', 'defeatedFlowerQueen'] },
+    { name: 'Lost Lace', area: 'The Abyss (the Void)', act: 3, req: true, risk: 1, gives: 'Sister of the Void ending: the fight that awards Steel Heart.', note: 'Widely called the hardest fight, and a real death. Needs the Everbloom and no curse.', chk: ['bit', 'CompletedEndings', 8] },
+  ],
+};
+
+const ENDINGS = [
+  { bit: 1, name: 'Weaver Queen', act: 'Act 2', how: 'Defeat Grand Mother Silk and bind her power.' },
+  { bit: 2, name: 'Twisted Child', act: 'Act 2', how: 'Defeat Grand Mother Silk while cursed. Ends the game without Act 3, so avoid it until you have the Witch Crest.' },
+  { bit: 4, name: 'Snared Silk', act: 'Act 2', how: 'Defeat Grand Mother Silk and trap her with the Soul Snare.' },
+  { bit: 8, name: 'Sister of the Void', act: 'Act 3', how: 'Defeat Lost Lace and free Pharloom.' },
+];
+const ENDING_NOTE = 'Seven percent only exists in Act 3 (Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails), so 100% is only reachable in Act 3. Getting there means trapping Grand Mother Silk (Snared Silk). That makes Sister of the Void the ending that awards Steel Heart: beat Lost Lace at 100% without dying.';
+const SAMPLE = {"playerData":{"version":"1.0.30000","permadeathMode":1,"playTime":95040.0,"CompletedEndings":0,"maxHealthBase":7,"heartPieces":2,"silkMax":13,"silkSpoolParts":1,"silkRegenMax":2,"nailUpgrades":2,"ToolKitUpgrades":2,"ToolPouchUpgrades":2,"CaravanTroupeLocation":1,"Tools":{"savedData":[{"Name":"Bone Necklace","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Compass","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Silk Spear","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Straight Pin","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Bell Bind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Mosscreep Tool 1","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Thread Sphere","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Tri Pin","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Flea Brew","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Poison Pouch","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Weighted Anklet","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Rosary Magnet","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Quickbind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Parry","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Dead Mans Purse","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Fractured Mask","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Curve Claws","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Sting Shard","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Harpoon","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Multibind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Tack","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Brolly Spike","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Scuttlebrace","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Wallcling","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Spool Extender","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"White Ring","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Silk Charge","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Lava Charm","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Dazzle Bind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Cogwork Saw","Data":{"IsUnlocked":true,"IsHidden":false}}]},"ToolEquips":{"savedData":[{"Name":"Hunter","Data":{"IsUnlocked":true}},{"Name":"Reaper","Data":{"IsUnlocked":true}},{"Name":"Warrior","Data":{"IsUnlocked":true}},{"Name":"Wanderer","Data":{"IsUnlocked":true}},{"Name":"Toolmaster","Data":{"IsUnlocked":true}}]},"QuestCompletionData":{"savedData":[{"Name":"Beastfly Hunt","Data":{"IsCompleted":true}},{"Name":"Crow Feathers","Data":{"IsCompleted":true}}]},"Collectables":{"savedData":[]},"hasNeedolin":true,"hasDash":true,"hasWalljump":true,"hasHarpoonDash":true,"hasChargeSlash":true,"PurchasedBonebottomHeartPiece":true,"PurchasedBelltownSpoolSegment":true,"PurchasedForgeToolKit":true,"PurchasedPilgrimsRestToolPouch":true,"defeatedMossMother":true,"defeatedBellBeast":true,"defeatedSplinterQueen":true,"spinnerDefeated":true,"defeatedBoneFlyerGiant":true,"defeatedSongGolem":true,"defeatedLastJudge":true,"defeatedPhantom":true,"defeatedCoralDrillers":true,"defeatedCoralDrillerSolo":true,"defeatedCogworkDancers":true,"defeatedTrobbio":true,"wardBossDefeated":true,"defeatedBoneFlyerGiantGolemScene":true,"defeatedWispPyreEffigy":true,"completionPercentage":53},"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Crawl_02","ID":"Heart Piece","Value":true},{"SceneName":"Dock_08","ID":"Heart Piece","Value":true},{"SceneName":"Bone_East_20","ID":"Heart Piece","Value":true},{"SceneName":"Shellwood_14","ID":"Heart Piece","Value":true},{"SceneName":"Weave_05b","ID":"Heart Piece","Value":true},{"SceneName":"Song_09","ID":"Heart Piece","Value":true},{"SceneName":"Library_05","ID":"Heart Piece","Value":true},{"SceneName":"Shadow_13","ID":"Heart Piece","Value":true},{"SceneName":"Bone_11b","ID":"Silk Spool","Value":true},{"SceneName":"Bone_East_13","ID":"Silk Spool","Value":true},{"SceneName":"Greymoor_02","ID":"Silk Spool","Value":true},{"SceneName":"Weave_11","ID":"Silk Spool","Value":true},{"SceneName":"Peak_01","ID":"Silk Spool","Value":true},{"SceneName":"Song_19_entrance","ID":"Silk Spool","Value":true},{"SceneName":"Under_10","ID":"Silk Spool","Value":true},{"SceneName":"Cog_07","ID":"Silk Spool","Value":true}]},"persistentInts":{"serializedList":[{"SceneName":"Bone_12","ID":"Pin Challenge","Value":1}]}}};
+const SAMPLE_LABEL = "a made-up Steel Soul run";
+const PWA = true;
+
+/* ---------- what counts, read from the save ---------- */
+function contextOf(save) {
+  const pd = save.playerData || {};
+  const map = k => Object.fromEntries(((pd[k] && pd[k].savedData) || []).map(e => [e.Name, e.Data || {}]));
+  const bools = (((save.sceneData || {}).persistentBools || {}).serializedList) || [];
+  const ints = (((save.sceneData || {}).persistentInts || {}).serializedList) || [];
+  const tools = map('Tools'), crests = map('ToolEquips'), coll = map('Collectables'), quests = map('QuestCompletionData');
+  const c = {
+    pd,
+    num: n => Number(pd[n]) || 0,
+    flag: n => pd[n] === true,
+    tool: names => names.some(n => tools[n] && tools[n].IsUnlocked && !tools[n].IsHidden),
+    crest: n => !!(crests[n] && crests[n].IsUnlocked),
+    quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
+    has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
+    scene: (scene, id) => {
+      const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
+      return bools.some(e => e.SceneName === scene && e.Value === true && re.test(e.ID));
+    },
+  };
+  // A check is a small array: ['flag', name] | ['scene', room, id] | ['quest', name] | ['tool', [names]] | ['crest', name] | ['has', name] | ['min', field, n] | ['any', check, check...]
+  c.check = chk => {
+    if (!chk) return null;
+    const [k, a, b] = chk;
+    if (k === 'flag') return c.flag(a);
+    if (k === 'scene') return c.scene(a, b);
+    if (k === 'quest') return c.quest(a);
+    if (k === 'tool') return c.tool(a);
+    if (k === 'crest') return c.crest(a);
+    if (k === 'has') return c.has(a);
+    if (k === 'min') return c.num(a) >= b;
+    if (k === 'toolre') { const re = new RegExp(a, 'i'); return Object.keys(tools).some(n => re.test(n) && tools[n].IsUnlocked && !tools[n].IsHidden); }
+    if (k === 'bit') return (c.num(a) & b) !== 0;
+    if (k === 'sint') return ints.some(e => e.SceneName === a && e.ID === b && Number(e.Value) >= chk[3]);
+    if (k === 'any') { const r = chk.slice(1).map(c.check); return r.includes(true) ? true : r.includes(null) ? null : false; }
+    return null;
+  };
+  return c;
+}
+
+const CATS = [
+  { id: 'masks', title: 'Mask Shards', unit: 'shards', max: 20, pctMax: 5,
+    count: c => Math.max(0, c.num('maxHealthBase') - 5) * 4 + c.num('heartPieces'),
+    pct: c => c.num('maxHealthBase') - 5,
+    note: 'Four shards make one new mask. Only whole masks count, 1% each, so 20 shards = 5%.' },
+  { id: 'spools', title: 'Spool Fragments', unit: 'fragments', max: 18, pctMax: 9,
+    count: c => Math.max(0, c.num('silkMax') - 9) * 2 + c.num('silkSpoolParts'),
+    pct: c => c.num('silkMax') - 9,
+    note: 'Two fragments extend the silk spool by one. Each extension is 1%, so 18 fragments = 9%.' },
+  { id: 'hearts', title: 'Silk Hearts', unit: 'hearts', max: 3, pctMax: 3,
+    count: c => c.num('silkRegenMax'), pct: c => c.num('silkRegenMax'),
+    note: 'Each Silk Heart is 1%.' },
+  { id: 'needle', title: 'Needle Upgrades', unit: 'upgrades', max: 4, pctMax: 4,
+    count: c => c.num('nailUpgrades'), pct: c => c.num('nailUpgrades') },
+  { id: 'kits', title: 'Crafting Kits', unit: 'kits', max: 4, pctMax: 4,
+    count: c => c.num('ToolKitUpgrades'), pct: c => c.num('ToolKitUpgrades') },
+  { id: 'pouches', title: 'Tool Pouches', unit: 'pouches', max: 4, pctMax: 4,
+    count: c => c.num('ToolPouchUpgrades'), pct: c => c.num('ToolPouchUpgrades') },
+  { id: 'abilities', title: 'Abilities', unit: 'abilities', max: 6, pctMax: 6, fromItems: true },
+  { id: 'crests', title: 'Crests', unit: 'crests', max: 6, pctMax: 6, fromItems: true,
+    note: 'Hunter is your starting crest and does not count. The six others are 1% each.' },
+  { id: 'relics', title: 'Sylphsong & Everbloom', unit: 'items', max: 2, pctMax: 2, fromItems: true },
+  { id: 'tools', title: 'Tools & Silk Skills', unit: 'tools', max: 57, pctMax: 57, fromItems: true,
+    note: 'Each tool and silk skill is 1%. Upgraded versions (Curvesickle, Claw Mirrors, Druid’s Eyes) replace the original and still count once.' },
+];
+
+function evaluate(save) {
+  const c = contextOf(save);
+  const cats = CATS.map(def => {
+    const items = (DATA[def.id] || []).map(it => ({ ...it, status: c.check(it.chk) }));
+    const doneItems = items.filter(i => i.status === true).length;
+    const count = def.fromItems ? doneItems : def.count(c);
+    const pct = def.fromItems ? doneItems : def.pct(c);
+    const full = count >= def.max;
+    if (full) items.forEach(i => { if (i.status !== true && !i.optional) i.status = true; });
+    // sequential upgrades (needle): the first N are done
+    if (def.id === 'needle') items.forEach((i, n) => { i.status = n < count; });
+    return { ...def, items, count, pct, full };
+  });
+  const total = cats.reduce((s, k) => s + k.pct, 0);
+  const bosses = DATA.bosses.map(b => ({ ...b, status: c.check(b.chk) }));
+  const endingsBits = c.num('CompletedEndings');
+  return {
+    c, cats, total, bosses, endingsBits,
+    stored: Number(c.pd.completionPercentage) || 0,
+    perm: c.num('permadeathMode'),
+    hours: c.num('playTime') / 3600,
+    version: c.pd.version || '',
+    profile: c.pd.profileID,
+  };
+}
+
+/* ---------- page ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0 };
+try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
+
+function slotLabel(s) {
+  const m = s.model;
+  const mode = m.perm === 1 ? 'Steel Soul' : m.perm === 2 ? 'Steel Soul (shattered)' : 'Normal';
+  return `${s.label} · ${mode} · ${Math.round(m.total)}%`;
+}
+
+function render() {
+  const slot = state.slots[state.active];
+  const m = slot.model;
+  renderSlots();
+  renderRail(m);
+  renderLedger(m);
+  const st = $('#status');
+  if (state.sample) st.innerHTML = `Example: ${esc(SAMPLE_LABEL)}. <b>Open your save</b> to track your own.`;
+  else st.innerHTML = `<b>${esc(slot.name)}</b> · ${m.hours.toFixed(1)} h played · game ${esc(m.version)}`
+    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}`);
+}
+
+function renderSlots() {
+  const box = $('#slots');
+  if (state.slots.length < 2) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = state.slots.map((s, i) =>
+    `<button class="slot" type="button" data-i="${i}" aria-pressed="${i === state.active}">${esc(slotLabel(s))}</button>`).join('');
+}
+
+function renderRail(m) {
+  const pct = Math.min(100, m.total);
+  const C = 2 * Math.PI * 84;
+  $('#ring').innerHTML = `
+    <svg viewBox="0 0 190 190" aria-hidden="true">
+      <circle cx="95" cy="95" r="84" fill="none" stroke="var(--line)" stroke-width="8"/>
+      <circle cx="95" cy="95" r="84" fill="none" stroke="${pct >= 100 ? 'var(--steel)' : 'var(--brass)'}" stroke-width="8"
+        stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
+    </svg>
+    <div class="ring-center"><div class="num">${Math.round(m.total)}<small>%</small></div>
+      <div class="sub">completion${Math.round(m.stored) !== Math.round(m.total) ? `<br>game’s last save: ${Math.round(m.stored)}%` : ''}</div></div>`;
+
+  const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
+    : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
+    : ['bad', 'Not a Steel Soul save', 'Steel Heart needs a slot started in Steel Soul mode.'];
+  const full = m.total >= 100;
+  const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
+  const lace = (m.endingsBits & 8) !== 0;
+  const conds = [
+    steel,
+    [full ? 'ok' : 'wait', `100% completion (${Math.round(m.total)} / 100)`, full ? 'Everything that counts is collected.'
+      : `${100 - Math.round(m.total)}% to go.${act3 ? '' : ' 7% of it only appears in Act 3.'}`],
+    [lace && full && m.perm === 1 ? 'ok' : 'wait', 'Beat Lost Lace',
+      lace ? 'Sister of the Void is done on this save. Steel Heart unlocked if you were at 100% and alive at that moment.'
+        : `The Act 3 ending. Steel Heart pops on the completion screen after it, if you are at 100% and alive. ${act3 ? 'You are in Act 3.' : 'Act 3 starts after you trap Grand Mother Silk with the Soul Snare.'}`],
+  ];
+  $('#conds').innerHTML = conds.map(([k, t, d]) =>
+    `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
+
+  $('#gauges').innerHTML = m.cats.map(k => {
+    const w = Math.min(100, 100 * k.count / k.max);
+    return `<li class="gauge${k.full ? ' full' : ''}"><a href="#${k.id}"><span class="gname">${esc(k.title)}</span>
+      <span class="gval">${k.count} / ${k.max}</span><span class="bar"><i style="width:${w.toFixed(1)}%"></i></span></a></li>`;
+  }).join('') + (() => {
+    const b = m.bosses.filter(x => x.req), d = b.filter(x => x.status).length;
+    return `<li class="gauge${d === b.length ? ' full' : ''}"><a href="#bosses"><span class="gname">Required bosses</span>
+      <span class="gval">${d} / ${b.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, b.length)).toFixed(1)}%"></i></span></a></li>`;
+  })();
+}
+
+function matches(it) {
+  if (state.filter === 'missing' && it.status === true) return false;
+  if (!state.q) return true;
+  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function itemRow(it) {
+  const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
+  const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
+  const src = (it.source ? `<span class="chip">${esc(it.source)}</span>` : '')
+    + (it.act === 3 ? '<span class="chip act">Act 3</span>' : '')
+    + (it.risk ? '<span class="chip req">dangerous</span>' : '')
+    + (it.safe ? '<span class="chip blue">safe to lose</span>' : '');
+  return `<li class="item ${st}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(it.name)}${chip}${src}</div>
+      ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
+      ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
+      ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
+      ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}</div>
+    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}</div></li>`;
+}
+
+function renderLedger(m) {
+  let shown = 0;
+  const parts = m.cats.map(k => {
+    let body;
+    if (k.id === 'tools') {
+      body = ['skill', 'red', 'blue', 'yellow'].map(t => {
+        const rows = k.items.filter(i => i.type === t && matches(i));
+        shown += rows.length;
+        return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+      }).join('');
+    } else {
+      const rows = k.items.filter(matches);
+      shown += rows.length;
+      body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+    }
+    if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
+    return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
+      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%</span></div>
+      ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
+  });
+
+  const bossRows = m.bosses.filter(b => {
+    if (state.filter === 'missing' && b.status === true) return false;
+    if (!state.q) return true;
+    const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  });
+  shown += bossRows.length;
+  const reqN = m.bosses.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
+  const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
+  const brow = b => itemRow({
+    name: b.name, status: b.status, area: b.area, how: b.gives, act: b.act, risk: b.risk, safe: b.safe,
+    warn: b.risk ? b.note : null, note: b.risk ? null : b.note,
+  });
+  const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
+  parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
+    <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
+    <p class="cat-note">Bosses that give something that counts or stand in the way of the ending. In Steel Soul a death ends the run, except in memory fights. The tags mark which is which.</p>
+    ${mainRows.length ? `<ul class="items">${mainRows.map(brow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
+    <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
+    ${heartRows.length ? `<ul class="items">${heartRows.map(brow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`);
+
+  parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
+    <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
+    <p class="cat-note">${esc(ENDING_NOTE)}</p>
+    <ul class="items">${ENDINGS.map(e => itemRow({ name: e.name, status: !!(m.endingsBits & e.bit), how: e.how, area: e.act })).join('')}</ul></section>`);
+
+  $('#ledger').innerHTML = parts.join('');
+  $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
+}
+
+/* ---------- loading saves ---------- */
+function prettyName(name, perm) {
+  const m = /user(\d)/.exec(name);
+  return m ? `Slot ${m[1]}` : name;
+}
+
+function addSlot(name, bytes, handle) {
+  const save = SaveReader.read(bytes);
+  const model = evaluate(save);
+  const slot = { name, label: prettyName(name), model, handle, lastMod: 0, loadedAt: new Date().toLocaleTimeString() };
+  const i = state.slots.findIndex(s => s.name === name);
+  if (i >= 0) state.slots[i] = slot; else state.slots.push(slot);
+  return slot;
+}
+
+function pickBest() {
+  let best = 0, score = -1;
+  state.slots.forEach((s, i) => {
+    const v = (s.model.perm === 1 ? 1e6 : s.model.perm === 2 ? 5e5 : 0) + s.model.hours;
+    if (v > score) { score = v; best = i; }
+  });
+  state.active = best;
+}
+
+function showError(msg) {
+  const b = $('#banner');
+  b.hidden = false; b.className = 'banner err'; b.textContent = msg;
+}
+function clearBanner() { $('#banner').hidden = true; }
+
+async function loadFileList(files, handles) {
+  const errors = [];
+  const fresh = [];
+  if (state.sample) { state.slots = []; state.sample = false; }
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    if (!/\.(dat|json)$/i.test(f.name)) { errors.push(`${f.name}: pick a userN.dat file.`); continue; }
+    try {
+      const s = addSlot(f.name, await f.arrayBuffer(), handles ? handles[i] : null);
+      s.lastMod = f.lastModified;
+      fresh.push(s);
+    } catch (e) { errors.push(`${f.name}: ${e.message}`); }
+  }
+  if (!state.slots.length) { loadSample(); }
+  else {
+    if (fresh.length) state.active = state.slots.indexOf(fresh[0]);
+    if (fresh.length > 1) pickBest();
+  }
+  if (errors.length) showError(errors.join(' ')); else clearBanner();
+  render();
+  startWatch();
+}
+
+const canPickHandles = 'showOpenFilePicker' in window && window.self === window.top;
+async function openFiles() {
+  if (canPickHandles) {
+    try {
+      const hs = await window.showOpenFilePicker({ multiple: true, id: 'silksong-saves', startIn: 'documents' });
+      const files = await Promise.all(hs.map(h => h.getFile()));
+      HandleStore.save(hs);
+      return loadFileList(files, hs);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  $('#file').click();
+}
+
+function startWatch() {
+  clearInterval(state.timer);
+  if (!state.slots.some(s => s.handle)) return;
+  state.timer = setInterval(async () => {
+    let changed = false;
+    for (const s of state.slots) {
+      if (!s.handle) continue;
+      try {
+        const f = await s.handle.getFile();
+        if (f.lastModified === s.lastMod) continue;
+        const n = addSlot(s.name, await f.arrayBuffer(), s.handle);
+        n.lastMod = f.lastModified; changed = true;
+      } catch (e) { /* the game is mid-write; try again next tick */ }
+    }
+    if (changed) render();
+  }, 2000);
+}
+
+function loadSample() {
+  state.sample = true;
+  state.slots = [];
+  const s = { name: 'sample', label: 'Sample', model: evaluate(SAMPLE), handle: null, loadedAt: '' };
+  state.slots.push(s); state.active = 0;
+}
+
+function copyText(btn) {
+  const text = btn.previousElementSibling.textContent;
+  const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = o), 1200); };
+  try {
+    navigator.clipboard.writeText(text).then(done, () => selectText(btn.previousElementSibling));
+  } catch (e) { selectText(btn.previousElementSibling); }
+}
+function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+/* ---------- remember the last picked save (Chrome / Edge) ---------- */
+const HandleStore = {
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('steel-heart-tracker', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('handles');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async save(handles) {
+    try {
+      const db = await this.open();
+      db.transaction('handles', 'readwrite').objectStore('handles').put(handles, 'last');
+    } catch (e) { /* storage blocked: nothing to remember */ }
+  },
+  async load() {
+    try {
+      const db = await this.open();
+      return await new Promise(res => {
+        const r = db.transaction('handles').objectStore('handles').get('last');
+        r.onsuccess = () => res(r.result || null); r.onerror = () => res(null);
+      });
+    } catch (e) { return null; }
+  },
+};
+
+async function setupReopen() {
+  if (!canPickHandles) return;
+  const hs = await HandleStore.load();
+  if (!hs || !hs.length) return;
+  const btn = $('#reopen');
+  btn.textContent = `Reopen ${hs.map(h => h.name).join(', ')}`;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    const ok = [];
+    for (const h of hs) {
+      try {
+        let p = await h.queryPermission({ mode: 'read' });
+        if (p !== 'granted') p = await h.requestPermission({ mode: 'read' });
+        if (p === 'granted') ok.push(h);
+      } catch (e) { /* file moved or permission refused */ }
+    }
+    if (!ok.length) { showError('Could not reopen the last save. Use Open save file to pick it again.'); return; }
+    try {
+      await loadFileList(await Promise.all(ok.map(h => h.getFile())), ok);
+    } catch (e) { showError('The last save could not be read. Use Open save file to pick it again.'); }
+  });
+}
+
+/* ---------- install as an app, open .dat files with it ---------- */
+function setupApp() {
+  const web = /^https?:$/.test(location.protocol);
+  if (PWA && web) {
+    const l = document.createElement('link');
+    l.rel = 'manifest'; l.href = 'manifest.webmanifest';
+    document.head.appendChild(l);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  let deferred = null;
+  const btn = $('#install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) {}
+    deferred = null; btn.hidden = true;
+  });
+  const ua = navigator.userAgent;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const macSafari = /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR|Brave/.test(ua);
+  if (PWA && web && macSafari && !standalone) $('#install-hint').hidden = false;
+  // Opened from Finder / Explorer with "Open with > Steel Heart Tracker" (app installed from Chrome or Edge)
+  if ('launchQueue' in window) {
+    window.launchQueue.setConsumer(async params => {
+      if (!params.files || !params.files.length) return;
+      HandleStore.save(params.files);
+      await loadFileList(await Promise.all(params.files.map(h => h.getFile())), params.files);
+    });
+  }
+  // Show this computer's save folder first
+  if (/Macintosh|Mac OS X/.test(ua)) { const m = $('#path-mac'); m.parentNode.prepend(m); }
+}
+
+function init() {
+  loadSample();
+  $('#open').addEventListener('click', openFiles);
+  $('#file').addEventListener('change', e => { if (e.target.files.length) loadFileList(e.target.files); e.target.value = ''; });
+  $('#slots').addEventListener('click', e => {
+    const b = e.target.closest('.slot'); if (!b) return;
+    state.active = +b.dataset.i; render();
+  });
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => copyText(b)));
+  document.querySelectorAll('#filter button').forEach(b => b.addEventListener('click', () => {
+    state.filter = b.dataset.f;
+    try { localStorage.setItem('shk-filter', state.filter); } catch (e) {}
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderLedger(state.slots[state.active].model);
+  }));
+  document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === state.filter));
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); });
+  const drop = $('#drop');
+  ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
+  document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFileList(e.dataTransfer.files); });
+  if (canPickHandles) $('#live-note').hidden = false;
+  setupApp();
+  setupReopen();
+  render();
+}
+
+init();
+</script>
+
+</body>
+</html>
