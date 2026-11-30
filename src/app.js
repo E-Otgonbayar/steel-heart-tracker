@@ -64,10 +64,22 @@ const CATS = [
     note: 'Each tool and silk skill is 1%. Upgraded versions (Curvesickle, Claw Mirrors, Druid’s Eyes) replace the original and still count once.' },
 ];
 
+// Stable key per item, used to look up its wiki and map links in LINKS (src/links.js).
+function itemKey(cat, it) {
+  if (it.room && it.source === 'world') return `${cat}:${it.room}`;
+  if (cat === 'tools' || cat === 'bosses' || cat === 'endings' || !it.chk) return `${cat}:${it.name}`;
+  return `${cat}:${it.chk[0]}:${[].concat(it.chk[1]).join('+')}`;
+}
+function withLinks(cat, it) {
+  const key = itemKey(cat, it);
+  const l = (typeof LINKS !== 'undefined' && LINKS[key]) || {};
+  return { ...it, key, wiki: l.wiki || null, map: l.map || null };
+}
+
 function evaluate(save) {
   const c = contextOf(save);
   const cats = CATS.map(def => {
-    const items = (DATA[def.id] || []).map(it => ({ ...it, status: c.check(it.chk) }));
+    const items = (DATA[def.id] || []).map(it => ({ ...withLinks(def.id, it), status: c.check(it.chk) }));
     const doneItems = items.filter(i => i.status === true).length;
     const count = def.fromItems ? doneItems : def.count(c);
     const pct = def.fromItems ? doneItems : def.pct(c);
@@ -78,7 +90,7 @@ function evaluate(save) {
     return { ...def, items, count, pct, full };
   });
   const total = cats.reduce((s, k) => s + k.pct, 0);
-  const bosses = DATA.bosses.map(b => ({ ...b, status: c.check(b.chk) }));
+  const bosses = DATA.bosses.map(b => ({ ...withLinks('bosses', b), status: c.check(b.chk) }));
   const endingsBits = c.num('CompletedEndings');
   return {
     c, cats, total, bosses, endingsBits,
@@ -183,7 +195,14 @@ function itemRow(it) {
       ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
       ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
       ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}</div>
-    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}</div></li>`;
+    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
+}
+
+function linkRow(it) {
+  const a = [];
+  if (it.map) a.push(`<a class="lk map" href="${esc(it.map)}" target="_blank" rel="noopener" aria-label="Show ${esc(it.name)} on the map">Map ↗</a>`);
+  if (it.wiki) a.push(`<a class="lk" href="${esc(it.wiki)}" target="_blank" rel="noopener" aria-label="${esc(it.name)} on the wiki">Wiki ↗</a>`);
+  return a.length ? `<div class="links">${a.join('')}</div>` : '';
 }
 
 function renderLedger(m) {
@@ -218,7 +237,7 @@ function renderLedger(m) {
   const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
   const brow = b => itemRow({
     name: b.name, status: b.status, area: b.area, how: b.gives, act: b.act, risk: b.risk, safe: b.safe,
-    warn: b.risk ? b.note : null, note: b.risk ? null : b.note,
+    warn: b.risk ? b.note : null, note: b.risk ? null : b.note, wiki: b.wiki, map: b.map,
   });
   const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
   parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
@@ -231,7 +250,7 @@ function renderLedger(m) {
   parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
     <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
-    <ul class="items">${ENDINGS.map(e => itemRow({ name: e.name, status: !!(m.endingsBits & e.bit), how: e.how, area: e.act })).join('')}</ul></section>`);
+    <ul class="items">${ENDINGS.map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
 
   $('#ledger').innerHTML = parts.join('');
   $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;

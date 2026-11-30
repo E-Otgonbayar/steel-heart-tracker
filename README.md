@@ -18,7 +18,10 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    | Mac | `~/Library/Application Support/unity.Team-Cherry.Silksong` | Press **Cmd+Shift+G**, then paste |
 
    Then open the numbered folder (your Steam account) and pick the slot.
-3. Leave it open while you play. In Chrome and Edge it re-reads the save every time the game saves. It also remembers the file, so next time you just click **Reopen**.
+3. Each row has two buttons:
+   - **Map ↗** opens [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map) zoomed to that exact item, boss or merchant.
+   - **Wiki ↗** opens the [Hollow Knight Wiki](https://hollowknight.wiki) section on how to get it, which usually has a map picture and a screenshot of the room.
+4. Leave it open while you play. In Chrome and Edge it re-reads the save every time the game saves. It also remembers the file, so next time you just click **Reopen**.
 
 Your save never leaves your computer: it is read inside the page and nothing is uploaded.
 
@@ -72,6 +75,10 @@ Steel Heart is *"Achieve 100% game completion and finish the game in Steel Soul 
 - **The percentage** uses the game's own formula, read from the game code of version 1.0.30000. On real saves from 0% to 100% it matched the game's stored percentage.
 - **Shards and fragments**: each pickup is checked against the save's record of which rooms you collected it in.
 - **Where-to-find hints** are short summaries of the [Hollow Knight Wiki](https://hollowknight.wiki) and [PinDrop](https://pindrop.gg/hollow-knight-silksong). A few details may be off.
+- **Map and Wiki links**:
+  - Map links were matched to PinDrop's markers by room name (145 of 160 exact). The other 15, mostly memory bosses with no pin of their own, point to the nearest related marker.
+  - Wiki links go to each page's "How to Acquire" or "Location" section, checked to exist with the wiki's API.
+  - A future PinDrop update could move some markers.
 - **Dashed diamonds**: the save doesn't record that pickup on its own. The category total above it is still exact.
 
 ## For developers
@@ -81,6 +88,7 @@ The site in `docs/` is built from `src/`:
 ```
 py tools/make_icon.py   # app icons -> docs/icons/
 py tools/make_demo.py   # example save shown before you open yours -> src/demo-save.json
+py tools/merge_links.py # tools/links-wiki.json + tools/links-map.json -> src/links.js
 py tools/build.py       # docs/index.html, manifest, service worker
 ```
 

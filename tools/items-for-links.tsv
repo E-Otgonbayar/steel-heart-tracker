@@ -1,0 +1,161 @@
+key	name	room	area
+masks:Crawl_02	Mask Shard	Crawl_02	Wormways
+masks:Dock_08	Mask Shard	Dock_08	Deep Docks
+masks:Bone_East_20	Mask Shard	Bone_East_20	Far Fields
+masks:Shellwood_14	Mask Shard	Shellwood_14	Shellwood
+masks:Weave_05b	Mask Shard	Weave_05b	Weavenest Atla
+masks:Song_09	Mask Shard	Song_09	Cogwork Core (west)
+masks:Library_05	Mask Shard	Library_05	Whispering Vaults
+masks:Bone_East_LavaChallenge	Mask Shard	Bone_East_LavaChallenge	Far Fields (Skull Cave)
+masks:Peak_04c	Mask Shard	Peak_04c	Mount Fay
+masks:Slab_17	Mask Shard	Slab_17	The Slab
+masks:Shadow_13	Mask Shard	Shadow_13	Bilewater (east)
+masks:Wisp_07	Mask Shard	Wisp_07	Wisp Thicket
+masks:Coral_19b	Mask Shard	Coral_19b	Blasted Steps (west)
+masks:Peak_06	Mask Shard	Peak_06	Mount Fay (Brightvein)
+masks:flag:PurchasedBonebottomHeartPiece	Mask Shard (Pebb's shop, 300)		Bone Bottom
+masks:flag:MerchantEnclaveShellFragment	Mask Shard (Jubilana's shop, 750)		Songclave
+masks:quest:Beastfly Hunt	Mask Shard (wish: Savage Beastfly)		Bellhart wishwall
+masks:quest:Sprintmaster Race	Mask Shard (wish: Fastest in Pharloom, Sprintmaster Swift)		Far Fields (far east)
+masks:quest:Destroy Thread Cores	Mask Shard (wish: Dark Hearts, Void Masses)		Bellhart wishwall
+masks:quest:Ant Trapper	Mask Shard (wish: The Hidden Hunter, Gurr the Outcast)		Far Fields
+spools:Bone_11b	Spool Fragment	Bone_11b	Mosshome
+spools:Bone_East_13	Spool Fragment	Bone_East_13	Deep Docks (central, below Forge Daughter)
+spools:Greymoor_02	Spool Fragment	Greymoor_02	Greymoor
+spools:Weave_11	Spool Fragment	Weave_11	Weavenest Atla
+spools:Peak_01	Spool Fragment	Peak_01	The Slab (outdoor top)
+spools:Song_19_entrance	Spool Fragment	Song_19_entrance	Grand Gate
+spools:Under_10	Spool Fragment	Under_10	Underworks (central)
+spools:Ward_01	Spool Fragment	Ward_01	Whiteward
+spools:Cog_07	Spool Fragment	Cog_07	Cogwork Core (lower southeast)
+spools:Library_11b	Spool Fragment	Library_11b	Underworks (east of the Cauldron)
+spools:Dock_03c	Spool Fragment	Dock_03c	Deep Docks (southeast)
+spools:Hang_03_top	Spool Fragment	Hang_03_top	High Halls
+spools:Arborium_09	Spool Fragment	Arborium_09	Memorium (west)
+spools:flag:PurchasedBelltownSpoolSegment	Spool Fragment (Frey's shop, 270)		Bellhart
+spools:flag:MerchantEnclaveSpoolPiece	Spool Fragment (Jubilana's shop, 500)		Songclave
+spools:flag:purchasedGrindleSpoolPiece	Spool Fragment (Grindle's shop, 680)		Blasted Steps (Grindle's hideout)
+spools:min:CaravanTroupeLocation	Spool Fragment (gift from Fleamaster Mooshka, Flea Caravan)		Blasted Steps (Last Judge arena)
+spools:quest:Save Sherma	Spool Fragment (wish: Balm for the Wounded, Sherma)		Whiteward
+hearts:flag:defeatedBellBeast	Silk Heart (Bell Beast)	Bone_05	The Marrow
+hearts:flag:wardBossDefeated	Silk Heart (The Unravelled)	Ward_02	Whiteward
+hearts:flag:defeatedLaceTower	Silk Heart (Lace)	Song_Tower_01	The Cradle
+needle:Sharpened Needle	Sharpened Needle (Pinmaster Plinney)		Bellhart
+needle:Shining Needle	Shining Needle (Pinmaster Plinney, Pale Oil 1)		Bellhart
+needle:Hivesteel Needle	Hivesteel Needle (Pinmaster Plinney, Pale Oil 2)		Bellhart
+needle:Pale Steel Needle	Pale Steel Needle (Pinmaster Plinney, Pale Oil 3)		Shellwood (Act 3)
+kits:flag:PurchasedForgeToolKit	Crafting Kit (Forge Daughter, 180)		Deep Docks
+kits:quest:Crow Feathers	Crafting Kit (wish: Crawbug Clearing, Creige)		Halfway Home, Greymoor
+kits:flag:PurchasedArchitectToolKit	Crafting Kit (Twelfth Architect, 450)		Underworks (the Cauldron)
+kits:flag:purchasedGrindleToolKit	Crafting Kit (Grindle, 700)		Blasted Steps
+pouches:flag:PurchasedPilgrimsRestToolPouch	Tool Pouch (Mort, 220)		Pilgrim's Rest, Far Fields
+pouches:any:scene+Bone_12+Ladybug Craft Pickup	Tool Pouch (Loddie)	Bone_12	The Marrow
+pouches:quest:Journal	Tool Pouch (wish: Bugs of Pharloom, Nuu)		Halfway Home, Greymoor
+pouches:min:CaravanTroupeLocation	Tool Pouch (gift from Fleamaster Mooshka at Fleatopia)		Putrified Ducts
+abilities:flag:hasNeedolin	Needolin	Belltown_Shrine	Bellhart
+abilities:flag:hasDash	Swift Step	Bone_East_05	Deep Docks (north)
+abilities:flag:hasWalljump	Cling Grip	Shellwood_10	Shellwood
+abilities:flag:hasHarpoonDash	Clawline	Under_18	Underworks (the Cauldron)
+abilities:flag:hasSuperJump	Silk Soar	Abyss_08	The Abyss
+abilities:flag:hasChargeSlash	Needle Strike	Room_Pinstress	Blasted Steps
+crests:crest:Reaper	Reaper Crest	Greymoor_20c	Chapel of the Reaper, Greymoor
+crests:crest:Warrior	Beast Crest	Ant_19	Chapel of the Beast, Hunter's March
+crests:crest:Witch	Witch Crest		Greymoor (Yarnaby) / Shellwood (Greyroot)
+crests:crest:Toolmaster	Architect Crest	Under_20	Chapel of the Architect, Underworks
+crests:crest:Wanderer	Wanderer Crest	Chapel_Wanderer	Chapel of the Wanderer, Bonegrave
+crests:crest:Spell	Shaman Crest	Tut_04	Ruined Chapel, Moss Grotto
+relics:flag:HasBoundCrestUpgrader	Sylphsong	Weave_10	Weavenest Atla (Eva's shrine)
+relics:has:White Flower	Everbloom	Memory_Red	Ruined Chapel, Moss Grotto
+tools:Silkspear	Silkspear		Mosshome
+tools:Thread Storm	Thread Storm		Greymoor
+tools:Cross Stitch	Cross Stitch		Exhaust Organ
+tools:Sharpdart	Sharpdart		Weavenest Karn, Wormways
+tools:Rune Rage	Rune Rage		The Slab
+tools:Pale Nails	Pale Nails		The Cradle
+tools:Straight Pin	Straight Pin		The Marrow
+tools:Threefold Pin	Threefold Pin		Greymoor
+tools:Sting Shard	Sting Shard		Deep Docks
+tools:Tacks	Tacks		Sinner's Road
+tools:Longpin	Longpin		Shellwood
+tools:Curveclaw / Curvesickle	Curveclaw / Curvesickle		Hunter's March
+tools:Throwing Ring	Throwing Ring		Bilewater
+tools:Pimpillo	Pimpillo		Greymoor
+tools:Conchcutter	Conchcutter		Sands of Karak
+tools:Silkshot	Silkshot		Bilewater
+tools:Delver’s Drill	Delver's Drill		Underworks
+tools:Cogwork Wheel	Cogwork Wheel		Underworks
+tools:Cogfly	Cogfly		High Halls
+tools:Rosary Cannon	Rosary Cannon		High Halls
+tools:Voltvessels	Voltvessels		Memorium
+tools:Flintslate	Flintslate		Deep Docks
+tools:Flea Brew	Flea Brew		Greymoor
+tools:Plasmium Phial	Plasmium Phial		Wormways
+tools:Druid’s Eye / Druid’s Eyes	Druid's Eye / Druid's Eyes		Mosshome
+tools:Warding Bell	Warding Bell		Far Fields
+tools:Pollip Pouch	Pollip Pouch		Shellwood
+tools:Fractured Mask	Fractured Mask		Hunter's March
+tools:Multibinder	Multibinder		Bellhart
+tools:Weavelight	Weavelight		Weavenest Atla
+tools:Sawtooth Circlet	Sawtooth Circlet		Underworks
+tools:Injector Band	Injector Band		Whiteward
+tools:Spool Extender	Spool Extender		Songclave
+tools:Reserve Bind	Reserve Bind		High Halls
+tools:Claw Mirror / Claw Mirrors	Claw Mirror / Claw Mirrors		Whispering Vaults
+tools:Memory Crystal	Memory Crystal		Mount Fay
+tools:Snitch Pick	Snitch Pick		Blasted Steps
+tools:Volt Filament	Volt Filament		Sands of Karak
+tools:Quick Sling	Quick Sling		Bilewater
+tools:Wreath of Purity	Wreath of Purity		Putrified Ducts
+tools:Longclaw	Longclaw		Putrified Ducts
+tools:Magma Bell	Magma Bell		Deep Docks
+tools:Wispfire Lantern	Wispfire Lantern		Wisp Thicket
+tools:Egg of Flealia	Egg of Flealia		Putrified Ducts
+tools:Pin Badge	Pin Badge		Mount Fay
+tools:Compass	Compass		The Marrow (Shakra)
+tools:Shard Pendant	Shard Pendant		The Marrow
+tools:Magnetite Brooch	Magnetite Brooch		Bone Bottom
+tools:Weighted Belt	Weighted Belt		Far Fields
+tools:Barbed Bracelet	Barbed Bracelet		Sinner's Road
+tools:Dead Bug’s Purse / Shell Satchel	Dead Bug's Purse / Shell Satchel		Wormways
+tools:Magnetite Dice	Magnetite Dice		Blasted Steps
+tools:Scuttlebrace	Scuttlebrace		Underworks
+tools:Ascendant’s Grip	Ascendant's Grip		Songclave
+tools:Spider Strings	Spider Strings		Songclave
+tools:Silkspeed Anklets	Silkspeed Anklets		Far Fields
+tools:Thief’s Mark	Thief's Mark		Blasted Steps
+bosses:Moss Mother	Moss Mother		Moss Grotto
+bosses:Bell Beast	Bell Beast		The Marrow
+bosses:Sister Splinter	Sister Splinter		Shellwood
+bosses:Widow	Widow		Bellhart
+bosses:Savage Beastfly	Savage Beastfly (Chapel of the Beast)		Hunter's March
+bosses:Fourth Chorus	Fourth Chorus		Far Fields
+bosses:Last Judge	Last Judge		Blasted Steps
+bosses:Phantom	Phantom		Exhaust Organ
+bosses:Great Conchflies	Great Conchflies		Blasted Steps
+bosses:Raging Conchfly	Raging Conchfly		Sands of Karak
+bosses:Voltvyrm	Voltvyrm		Sands of Karak
+bosses:Father of the Flame	Father of the Flame		Wisp Thicket
+bosses:Moss Mother pair	Moss Mother pair (Weavelight fight)		Weavenest Atla
+bosses:Cogwork Dancers	Cogwork Dancers		Choral Chambers
+bosses:Trobbio	Trobbio		Whispering Vaults
+bosses:The Unravelled	The Unravelled		Whiteward
+bosses:First Sinner	First Sinner		The Slab
+bosses:Second Sentinel	Second Sentinel		High Halls
+bosses:Disgraced Chef Lugoli	Disgraced Chef Lugoli		Sinner's Road
+bosses:Savage Beastfly (second)	Savage Beastfly (second fight, Fourth Chorus arena)		Far Fields
+bosses:Groal the Great	Groal the Great		Bilewater
+bosses:Lace	Lace (Cradle fight)		The Cradle
+bosses:Grand Mother Silk	Grand Mother Silk		The Cradle
+bosses:Forebrothers Signis & Gron	Forebrothers Signis & Gron		Deep Docks
+bosses:Gurr the Outcast	Gurr the Outcast		Far Fields
+bosses:Pinstress	Pinstress		Mount Fay
+bosses:Crust King Khann	Crust King Khann		Coral Tower
+bosses:Skarrsinger Karmelita	Skarrsinger Karmelita		Far Fields
+bosses:Clover Dancers	Clover Dancers		Lost Verdania
+bosses:Shrine Guardian Seth	Shrine Guardian Seth		Grand Gate shrine
+bosses:Nyleth	Nyleth		Shellwood heart shrine
+bosses:Lost Lace	Lost Lace		The Abyss
+endings:Weaver Queen	Weaver Queen (ending)
+endings:Twisted Child	Twisted Child (ending)
+endings:Snared Silk	Snared Silk (ending)
+endings:Sister of the Void	Sister of the Void (ending)
