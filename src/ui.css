@@ -164,3 +164,9 @@ footer a { color: var(--thread); }
 @media (max-width: 640px) { .links { justify-content: flex-start; } }
 .rail-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .rail-h .lk { font-family: var(--body); letter-spacing: 0; }
+.brand-row { display: flex; align-items: center; gap: 14px; }
+.logo { width: clamp(44px, 7vw, 62px); height: auto; flex: none; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .25)); }
+@media (prefers-reduced-motion: no-preference) {
+  .logo { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .brand-row:hover .logo { transform: rotate(-8deg) scale(1.06); }
+}

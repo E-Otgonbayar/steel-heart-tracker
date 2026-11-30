@@ -410,10 +410,12 @@ async function setupReopen() {
 /* ---------- install as an app, open .dat files with it ---------- */
 function setupApp() {
   const web = /^https?:$/.test(location.protocol);
-  if (PWA && web) {
+  if (PWA && web && !document.querySelector('link[rel="manifest"]')) {
     const l = document.createElement('link');
     l.rel = 'manifest'; l.href = 'manifest.webmanifest';
     document.head.appendChild(l);
+  }
+  if (PWA && web) {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   let deferred = null;

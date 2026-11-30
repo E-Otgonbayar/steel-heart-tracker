@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+<defs>
+<linearGradient id="shtBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(40, 50, 66)"/><stop offset="1" stop-color="rgb(13, 16, 22)"/></linearGradient>
+<linearGradient id="shtBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(240, 206, 122)"/><stop offset="1" stop-color="rgb(190, 146, 58)"/></linearGradient>
+<linearGradient id="shtRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(240, 104, 122)"/><stop offset="1" stop-color="rgb(170, 36, 58)"/></linearGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="186" fill="url(#shtBg)"/>
+<circle cx="512" cy="512" r="262" fill="none" stroke="rgb(46, 56, 74)" stroke-width="58"/>
+<path d="M512 250 A262 262 0 1 1 285.1 381.0" fill="none" stroke="url(#shtBrass)" stroke-width="58" stroke-linecap="round"/>
+<path d="M512 362 L662 512 L512 662 L362 512 Z" fill="url(#shtRed)"/>
+</svg>

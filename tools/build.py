@@ -13,13 +13,20 @@ links = read('links.js')
 demo = json.loads(read('demo-save.json'))
 
 
+logo_svg = open(os.path.join(DOCS, 'icons', 'icon.svg'), encoding='utf-8').read().strip()
+logo = logo_svg.replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ', 1)
+
+
 def page(pwa):
     extra = ('const SAMPLE = ' + json.dumps(demo, separators=(',', ':')) + ';\n'
              'const SAMPLE_LABEL = "a made-up Steel Soul run";\n'
              f'const PWA = {"true" if pwa else "false"};\n')
-    head = ('<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">\n'
-            '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">') if pwa else ''
+    head = ('<link rel="icon" href="icons/favicon.ico" sizes="32x32">\n'
+            '<link rel="icon" href="icons/icon.svg" type="image/svg+xml">\n'
+            '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
+            '<link rel="manifest" href="manifest.webmanifest">') if pwa else ''
     return (shell.replace('<!--HEAD-->', head)
+                 .replace('<!--LOGO-->', logo)
                  .replace('<!--LINK-->', f'<a href="{REPO}">Source and install guide on GitHub</a>.')
                  .replace('/*CSS*/', css)
                  .replace('/*ENGINE*/', engine)
@@ -27,12 +34,14 @@ def page(pwa):
                  .replace('/*APP*/', app))
 
 
-body = page(True)
+# The site page: title, meta, icons, fonts and styles go in <head> (browsers ignore icon links in <body>).
+full = page(True)
+cut = full.index('<div class="wrap">')
 html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
-        'body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>\n</head>\n<body>\n'
-        + body + '\n</body>\n</html>\n')
+        'body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>\n'
+        + full[:cut].strip() + '\n</head>\n<body>\n' + full[cut:] + '\n</body>\n</html>\n')
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8', newline='\n').write(html)
 
 manifest = {
@@ -54,7 +63,7 @@ open(os.path.join(DOCS, 'manifest.webmanifest'), 'w', encoding='utf-8', newline=
 version = hashlib.sha256(html.encode('utf-8')).hexdigest()[:10]
 sw = f"""// Offline support for the installed app. Network first, so updates show up; cache when offline.
 const CACHE = 'steel-heart-{version}';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.ico', './icons/icon.svg'];
 self.addEventListener('install', e => {{
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 }});

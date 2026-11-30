@@ -80,8 +80,27 @@ def ico(pngs):
     return head + entries + blobs
 
 
+def svg():
+    """The same icon as a vector, for the browser tab and the page header."""
+    a0, alen, r = -math.pi / 2, math.radians(300), 262
+    ex, ey = 512 + r * math.cos(a0 + alen), 512 + r * math.sin(a0 + alen)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+<defs>
+<linearGradient id="shtBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb{BG_TOP}"/><stop offset="1" stop-color="rgb{BG_BOT}"/></linearGradient>
+<linearGradient id="shtBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb{BRASS_A}"/><stop offset="1" stop-color="rgb{BRASS_B}"/></linearGradient>
+<linearGradient id="shtRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb{RED_A}"/><stop offset="1" stop-color="rgb{RED_B}"/></linearGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="186" fill="url(#shtBg)"/>
+<circle cx="512" cy="512" r="{r}" fill="none" stroke="rgb{TRACK}" stroke-width="58"/>
+<path d="M512 {512 - r} A{r} {r} 0 1 1 {ex:.1f} {ey:.1f}" fill="none" stroke="url(#shtBrass)" stroke-width="58" stroke-linecap="round"/>
+<path d="M512 362 L662 512 L512 662 L362 512 Z" fill="url(#shtRed)"/>
+</svg>
+'''
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, 'icon.svg'), 'w', encoding='utf-8', newline='\n').write(svg())
     files = {
         'icon-1024.png': render(1024),
         'icon-512.png': render(512),
@@ -90,7 +109,9 @@ if __name__ == '__main__':
         'apple-touch-icon.png': render(180, True),
         'favicon-32.png': render(32),
     }
-    files['app.ico'] = ico({16: render(16), 32: files['favicon-32.png'], 48: render(48), 256: render(256)})
+    small = {16: render(16), 32: files['favicon-32.png'], 48: render(48)}
+    files['favicon.ico'] = ico(small)
+    files['app.ico'] = ico({**small, 256: render(256)})
     for name, data in files.items():
         open(os.path.join(OUT, name), 'wb').write(data)
         print(f'{name}: {len(data) // 1024} KB')
