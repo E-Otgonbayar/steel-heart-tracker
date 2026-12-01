@@ -73,7 +73,38 @@ function itemKey(cat, it) {
 function withLinks(cat, it) {
   const key = itemKey(cat, it);
   const l = (typeof LINKS !== 'undefined' && LINKS[key]) || {};
-  return { ...it, key, wiki: l.wiki || null, map: l.map || null };
+  const g = (typeof GUIDES !== 'undefined' && GUIDES[key]) || null;
+  return { ...it, key, cat, wiki: l.wiki || null, map: l.map || null, guide: g };
+}
+
+// What each "needs" code in a guide means, and how to read it from the save.
+const NEEDS = {
+  needolin: { label: 'Needolin', chk: ['flag', 'hasNeedolin'] },
+  swift_step: { label: 'Swift Step', chk: ['flag', 'hasDash'] },
+  cling_grip: { label: 'Cling Grip', chk: ['flag', 'hasWalljump'] },
+  drifters_cloak: { label: 'Drifter’s Cloak', chk: ['flag', 'hasBrolly'] },
+  clawline: { label: 'Clawline', chk: ['flag', 'hasHarpoonDash'] },
+  faydown_cloak: { label: 'Faydown Cloak', chk: ['flag', 'hasDoubleJump'] },
+  silk_soar: { label: 'Silk Soar', chk: ['flag', 'hasSuperJump'] },
+  act2: { label: 'Act 2', chk: ['any', ['flag', 'act2Started'], ['flag', 'act3_wokeUp'], ['flag', 'blackThreadWorld']] },
+  act3: { label: 'Act 3', chk: ['any', ['flag', 'act3_wokeUp'], ['flag', 'blackThreadWorld']] },
+};
+// Which item gives each ability, so "what to focus on" can point at it.
+const NEED_SOURCE = {
+  needolin: 'abilities:flag:hasNeedolin', swift_step: 'abilities:flag:hasDash', cling_grip: 'abilities:flag:hasWalljump',
+  clawline: 'abilities:flag:hasHarpoonDash', silk_soar: 'abilities:flag:hasSuperJump',
+};
+NEEDS.moss_mother = { label: 'Defeat Moss Mother', chk: ['flag', 'defeatedMossMother'] };
+NEED_SOURCE.moss_mother = 'bosses:Moss Mother';
+function withGate(c, it) {
+  const g = it.guide;
+  const needs = [...((g && g.needs) || [])];
+  // A guide's act is a gate too, and nothing outside the starting area is reachable before Moss Mother.
+  if (g && g.when === 'act3' && !needs.includes('act3')) needs.push('act3');
+  if (g && g.when === 'act2' && !needs.includes('act2') && !needs.includes('act3')) needs.push('act2');
+  if (g && it.key !== 'bosses:Moss Mother') needs.push('moss_mother');
+  const missing = needs.filter(n => NEEDS[n] && c.check(NEEDS[n].chk) !== true);
+  return { ...it, needs, missingNeeds: missing, ready: it.status !== true && missing.length === 0 };
 }
 
 function evaluate(save) {
@@ -87,13 +118,14 @@ function evaluate(save) {
     if (full) items.forEach(i => { if (i.status !== true && !i.optional) i.status = true; });
     // sequential upgrades (needle): the first N are done
     if (def.id === 'needle') items.forEach((i, n) => { i.status = n < count; });
-    return { ...def, items, count, pct, full };
+    return { ...def, items: items.map(i => withGate(c, i)), count, pct, full };
   });
   const total = cats.reduce((s, k) => s + k.pct, 0);
-  const bosses = DATA.bosses.map(b => ({ ...withLinks('bosses', b), status: c.check(b.chk) }));
+  const bosses = DATA.bosses.map(b => withGate(c, { ...withLinks('bosses', b), status: c.check(b.chk) }));
   const endingsBits = c.num('CompletedEndings');
+  const route = (typeof ROUTE !== 'undefined' ? ROUTE : []).map(r => ({ ...r, status: c.check(r.done) === true }));
   return {
-    c, cats, total, bosses, endingsBits,
+    c, cats, total, bosses, endingsBits, route,
     stored: Number(c.pd.completionPercentage) || 0,
     perm: c.num('permadeathMode'),
     hours: c.num('playTime') / 3600,
@@ -105,7 +137,7 @@ function evaluate(save) {
 /* ---------- page ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0 };
+const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set() };
 try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
 
 function slotLabel(s) {
@@ -177,8 +209,34 @@ function renderRail(m) {
 function matches(it) {
   if (state.filter === 'missing' && it.status === true) return false;
   if (!state.q) return true;
-  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source].join(' ').toLowerCase();
+  const g = it.guide ? [it.guide.steps.join(' '), it.guide.other, it.guide.tip].join(' ') : '';
+  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, g].join(' ').toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+const rowId = it => 'it-' + String(it.key || it.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+
+function gateLine(it) {
+  if (!it.guide || it.status === true || !it.needs) return '';
+  if (it.missingNeeds && it.missingNeeds.includes('moss_mother'))
+    return '<div class="gate locked">Locked until you beat Moss Mother</div>';
+  if (it.missingNeeds && it.missingNeeds.length)
+    return `<div class="gate locked">Locked until you have ${esc(it.missingNeeds.map(n => NEEDS[n].label).join(' + '))}</div>`;
+  return it.status === false ? '<div class="gate ready">You can get this now</div>' : '';
+}
+
+function guideBlock(it) {
+  const g = it.guide;
+  if (!g || !g.steps || !g.steps.length) return '';
+  const label = it.cat === 'bosses' ? 'How to reach and beat it' : it.cat === 'endings' ? 'How to get this ending' : 'How to get it';
+  const needs = (g.needs || []).filter(n => NEEDS[n]).map(n =>
+    `<span class="need ${it.missingNeeds && it.missingNeeds.includes(n) ? 'no' : 'yes'}">${esc(NEEDS[n].label)}</span>`).join('');
+  return `<details class="guide" data-key="${esc(it.key)}"${state.open.has(it.key) ? ' open' : ''}><summary>${label}</summary>
+    <div class="gbody">
+      ${needs || g.other ? `<div class="gneeds"><span class="glabel">You need</span>${needs}${g.other ? `<span class="gother">${esc(g.other)}</span>` : ''}</div>` : ''}
+      <ol class="gsteps">${g.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${g.tip ? `<p class="gtip"><b>Tip</b> ${esc(g.tip)}</p>` : ''}
+    </div></details>`;
 }
 
 function itemRow(it) {
@@ -188,14 +246,75 @@ function itemRow(it) {
     + (it.act === 3 ? '<span class="chip act">Act 3</span>' : '')
     + (it.risk ? '<span class="chip req">dangerous</span>' : '')
     + (it.safe ? '<span class="chip blue">safe to lose</span>' : '');
-  return `<li class="item ${st}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
+  return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chip}${src}</div>
+      ${gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
       ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
-      ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}</div>
+      ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}
+      ${guideBlock(it)}</div>
     <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
+}
+
+/* ---------- what to focus on next ---------- */
+const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10 };
+const CAT_LABEL = { abilities: 'Ability', bosses: 'Boss', crests: 'Crest', hearts: 'Silk Heart', needle: 'Needle', masks: 'Mask Shard',
+  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool' };
+
+function focusLink(it, text) {
+  return `<a class="jump" href="#${rowId(it)}" data-key="${esc(it.key)}">${esc(text || it.name)}</a>`;
+}
+
+function renderFocus(m) {
+  const all = [...m.cats.flatMap(k => k.items), ...m.bosses.filter(b => b.req || b.heart)];
+  const todo = all.filter(i => i.status === false && i.guide);
+  if (!todo.length && !m.route.some(r => !r.status)) return '';
+  const cards = [];
+
+  // 1. Next milestone on the main route
+  if (m.route.length) {
+    const next = m.route.find(r => !r.status);
+    const done = m.route.filter(r => r.status).length;
+    cards.push(`<div class="fcard"><h3>Next on the main route <span class="fcount">${done} / ${m.route.length}</span></h3>
+      ${next ? `<p class="ft">${esc(next.title)}</p><p class="fd">${esc(next.what || '')}</p>` : '<p class="ft">Main route complete</p>'}
+      <details class="route"><summary>See the whole route</summary><ol>${m.route.map(r =>
+        `<li class="${r.status ? 'rdone' : r === next ? 'rnext' : ''}">${esc(r.title)}</li>`).join('')}</ol></details></div>`);
+  }
+
+  // 2. The ability that would open the most missing items
+  const counts = {};
+  todo.forEach(i => (i.missingNeeds || []).forEach(n => { counts[n] = (counts[n] || 0) + 1; }));
+  const best = Object.entries(counts).filter(([n]) => !n.startsWith('act')).sort((a, b) => b[1] - a[1])[0];
+  const act = ['act2', 'act3'].filter(n => counts[n]).map(n => `${counts[n]} ${counts[n] === 1 ? 'thing waits' : 'things wait'} for ${NEEDS[n].label}`);
+  if (best || act.length) {
+    const src = best && NEED_SOURCE[best[0]] && all.find(i => i.key === NEED_SOURCE[best[0]]);
+    cards.push(`<div class="fcard"><h3>Biggest unlock</h3>
+      ${best ? `<p class="ft">${esc(NEEDS[best[0]].label)}</p>
+        <p class="fd">Opens the way to ${best[1]} more ${best[1] === 1 ? 'item' : 'items'} on your list.${src ? ` ${focusLink(src, src.cat === 'bosses' ? 'How to beat it' : 'How to get it')}` : ''}</p>` : ''}
+      ${act.length ? `<p class="fd">${esc(act.join('. '))}.</p>` : ''}</div>`);
+  }
+
+  // 3. Missing things you can get right now, in a sensible order
+  const whenN = i => ({ act1: 1, act2: 2, act3: 3 }[i.guide && i.guide.when] || 2);
+  const ready = todo.filter(i => i.ready).sort((a, b) => (whenN(a) - whenN(b)) || (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]));
+  if (ready.length) {
+    const shown = ready.slice(0, 10);
+    cards.push(`<div class="fcard wide"><h3>You can get these now <span class="fcount">${ready.length}</span></h3>
+      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}${i.area ? ' · ' + esc(i.area) : ''}</span>
+        ${i.risk ? '<span class="chip req">dangerous</span>' : ''}</li>`).join('')}</ul>
+      ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
+  }
+
+  // 4. Steel Soul warning for risky fights that are reachable
+  const risky = ready.filter(i => i.risk);
+  const warn = m.perm === 1 && risky.length
+    ? `<p class="fwarn"><b>Steel Soul:</b> ${risky.slice(0, 3).map(i => focusLink(i)).join(', ')} ${risky.length === 1 ? 'is' : 'are'} reachable and dangerous. Collect mask shards and upgrades first, and save these for when you are ready.</p>` : '';
+
+  return `<section class="focus" id="focus"><div class="cat-head"><h2>What to focus on next</h2>
+    <span class="tally">Based on what this save has</span></div>
+    <div class="fgrid">${cards.join('')}</div>${warn}</section>`;
 }
 
 function linkRow(it) {
@@ -235,10 +354,7 @@ function renderLedger(m) {
   shown += bossRows.length;
   const reqN = m.bosses.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
   const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
-  const brow = b => itemRow({
-    name: b.name, status: b.status, area: b.area, how: b.gives, act: b.act, risk: b.risk, safe: b.safe,
-    warn: b.risk ? b.note : null, note: b.risk ? null : b.note, wiki: b.wiki, map: b.map,
-  });
+  const brow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
   const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
   parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
     <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
@@ -252,7 +368,7 @@ function renderLedger(m) {
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
     <ul class="items">${ENDINGS.map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
 
-  $('#ledger').innerHTML = parts.join('');
+  $('#ledger').innerHTML = (state.q ? '' : renderFocus(m)) + parts.join('');
   $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
 }
 
@@ -466,6 +582,26 @@ function init() {
   ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
   document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFileList(e.dataTransfer.files); });
   if (canPickHandles) $('#live-note').hidden = false;
+  // Remember which guides are open across re-renders (filter, search, live updates)
+  $('#ledger').addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d.classList || !d.classList.contains('guide')) return;
+    if (d.open) state.open.add(d.dataset.key); else state.open.delete(d.dataset.key);
+  }, true);
+  // "What to focus on" links: open that item's guide and scroll to it
+  $('#ledger').addEventListener('click', e => {
+    const a = e.target.closest('a.jump');
+    if (!a) return;
+    e.preventDefault();
+    state.open.add(a.dataset.key);
+    renderLedger(state.slots[state.active].model);
+    const row = document.getElementById(a.getAttribute('href').slice(1));
+    if (row) {
+      row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      row.classList.add('flash');
+      setTimeout(() => row.classList.remove('flash'), 1600);
+    }
+  });
   setupApp();
   setupReopen();
   render();

@@ -11,7 +11,7 @@ tools = ['Bone Necklace', 'Compass', 'Silk Spear', 'Straight Pin', 'Bell Bind', 
          'Brolly Spike', 'Scuttlebrace', 'Wallcling', 'Spool Extender', 'White Ring', 'Silk Charge', 'Lava Charm',
          'Dazzle Bind', 'Cogwork Saw']
 crests = ['Hunter', 'Reaper', 'Warrior', 'Wanderer', 'Toolmaster']
-flags = ['hasNeedolin', 'hasDash', 'hasWalljump', 'hasHarpoonDash', 'hasChargeSlash',
+flags = ['hasNeedolin', 'hasDash', 'hasWalljump', 'hasHarpoonDash', 'hasChargeSlash', 'hasBrolly', 'act2Started',
          'PurchasedBonebottomHeartPiece', 'PurchasedBelltownSpoolSegment', 'PurchasedForgeToolKit',
          'PurchasedPilgrimsRestToolPouch',
          'defeatedMossMother', 'defeatedBellBeast', 'defeatedSplinterQueen', 'spinnerDefeated',

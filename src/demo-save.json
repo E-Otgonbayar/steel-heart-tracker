@@ -285,6 +285,8 @@
   "hasWalljump": true,
   "hasHarpoonDash": true,
   "hasChargeSlash": true,
+  "hasBrolly": true,
+  "act2Started": true,
   "PurchasedBonebottomHeartPiece": true,
   "PurchasedBelltownSpoolSegment": true,
   "PurchasedForgeToolKit": true,

@@ -10,6 +10,7 @@ read = lambda n: open(os.path.join(SRC, n), encoding='utf-8').read()
 
 shell, css, engine, data, app = (read(n) for n in ('shell.html', 'ui.css', 'engine.js', 'data.js', 'app.js'))
 links = read('links.js')
+guides = read('guides.js')
 demo = json.loads(read('demo-save.json'))
 
 
@@ -30,7 +31,7 @@ def page(pwa):
                  .replace('<!--LINK-->', f'<a href="{REPO}">Source and install guide on GitHub</a>.')
                  .replace('/*CSS*/', css)
                  .replace('/*ENGINE*/', engine)
-                 .replace('/*DATA*/', data + links + extra)
+                 .replace('/*DATA*/', data + links + guides + extra)
                  .replace('/*APP*/', app))
 
 

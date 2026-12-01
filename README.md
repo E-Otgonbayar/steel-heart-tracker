@@ -20,10 +20,16 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    | Mac | `~/Library/Application Support/unity.Team-Cherry.Silksong` | Press **Cmd+Shift+G**, then paste |
 
    Then open the numbered folder (your Steam account) and pick the slot.
-3. Each row has two buttons:
-   - **Map ↗** opens [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map) zoomed to that exact item, boss or merchant.
-   - **Wiki ↗** opens the [Hollow Knight Wiki](https://hollowknight.wiki) section on how to get it, which usually has a map picture and a screenshot of the room.
-4. Leave it open while you play. In Chrome and Edge it re-reads the save every time the game saves. It also remembers the file, so next time you just click **Reopen**.
+3. Start with **What to focus on next** at the top. It reads your save and shows:
+   - the next step on the main route to Lost Lace (20 milestones),
+   - the ability that would open the most items you're missing,
+   - what you can get **right now** with the abilities you have. Click any of these to jump to its guide.
+   - In Steel Soul, it also warns you about dangerous fights you can already reach.
+4. Every item, boss and ending has:
+   - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.
+   - **Map ↗**: [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map), zoomed to that exact item, boss or merchant.
+   - **Wiki ↗**: the [Hollow Knight Wiki](https://hollowknight.wiki) section on how to get it. It usually has a map picture and a screenshot of the room.
+5. Leave it open while you play. In Chrome and Edge it re-reads the save every time the game saves. It also remembers the file, so next time you just click **Reopen**.
 
 Your save never leaves your computer: it is read inside the page and nothing is uploaded.
 
@@ -70,13 +76,14 @@ Steel Heart is *"Achieve 100% game completion and finish the game in Steel Soul 
 
 - 7% only exists in **Act 3**: Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails. So 100% is only possible in Act 3.
 - That means the ending that awards it is **Sister of the Void**: beat **Lost Lace** at 100% without dying. The achievement pops on the completion screen after the credits.
-- Get the Witch Crest before you fight Grand Mother Silk. Fighting her while cursed gives the Twisted Child ending, and you never reach Act 3.
+- Get the curse cured (Witch Crest) before you fight Grand Mother Silk. A cursed Hornet can't heal or use tools. To reach Act 3 you must trap her with the Soul Snare (Snared Silk).
 
 ## How accurate is it?
 
 - **The percentage** uses the game's own formula, read from the game code of version 1.0.30000. On real saves from 0% to 100% it matched the game's stored percentage.
 - **Shards and fragments**: each pickup is checked against the save's record of which rooms you collected it in.
-- **Where-to-find hints** are short summaries of the [Hollow Knight Wiki](https://hollowknight.wiki) and [PinDrop](https://pindrop.gg/hollow-knight-silksong). A few details may be off.
+- **Where-to-find hints and guides** are written in our own words from the [Hollow Knight Wiki](https://hollowknight.wiki) and [PinDrop](https://pindrop.gg/hollow-knight-silksong). A few details may be off.
+- **"You can get this now"** only checks the movement abilities and the act your save has reached. Keys, rosaries and earlier wishes are listed in each guide but not checked.
 - **Map and Wiki links**:
   - Map links were matched to PinDrop's markers by room name (145 of 160 exact). The other 15, mostly memory bosses with no pin of their own, point to the nearest related marker.
   - Wiki links go to each page's "How to Acquire" or "Location" section, checked to exist with the wiki's API.
@@ -91,6 +98,7 @@ The site in `docs/` is built from `src/`:
 py tools/make_icon.py   # app icons -> docs/icons/
 py tools/make_demo.py   # example save shown before you open yours -> src/demo-save.json
 py tools/merge_links.py # tools/links-wiki.json + tools/links-map.json -> src/links.js
+py tools/merge_guides.py # tools/guides-*.json (step guides, needs, main route) -> src/guides.js
 py tools/build.py       # docs/index.html, manifest, service worker
 ```
 

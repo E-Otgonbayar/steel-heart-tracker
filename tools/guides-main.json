@@ -1,0 +1,862 @@
+{
+ "abilities:flag:hasNeedolin": {
+  "steps": [
+   "Reach Bellhart: through Greymoor's west exit after Moorwing, or from the east side of Shellwood.",
+   "With Cling Grip, enter the bellveins in upper-right Shellwood and climb to the room above Bellhart.",
+   "Defeat Widow, then bind her power to learn the Needolin."
+  ],
+  "needs": [
+   "cling_grip"
+  ],
+  "other": "Widow beaten",
+  "tip": "Widow is a real fight: aim for 6 masks. Heal in midair during her Debris Field, when she holds her attacks.",
+  "when": "act1"
+ },
+ "abilities:flag:hasDash": {
+  "steps": [
+   "Cut the Bell Beast free with the Silkspear and beat her; this opens the northern Marrow.",
+   "Take the Marrow's southeast exit into the Deep Docks and head to its northernmost part.",
+   "Bind the Weaver burial spire there for Swift Step."
+  ],
+  "needs": [],
+  "other": "Silkspear; Bell Beast beaten",
+  "tip": "Once you have Swift Step, Lace blocks the way to Far Fields: a real 250 HP duel. A Simple Key door south of Forge Daughter skips her.",
+  "when": "act1"
+ },
+ "abilities:flag:hasWalljump": {
+  "steps": [
+   "Reach Shellwood through Greymoor and Bellhart (Drifter's Cloak), or through the Wormways with a Simple Key and Swift Step.",
+   "Go to north Shellwood and defeat Sister Splinter.",
+   "Cross the platforming section to the Weaver burial spire beside her arena and bind it."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": "Sister Splinter beaten (the Wormways Simple Key route skips the cloak)",
+  "tip": "Sister Splinter is a real fight. Bring the Silkspear: it kills her Splinterbarks instantly and breaks the vine walls.",
+  "when": "act1"
+ },
+ "abilities:flag:hasHarpoonDash": {
+  "steps": [
+   "Enter the eastern Underworks by the side passage in Whiteward, or by the lift that opens after Trobbio.",
+   "Pass beneath Twelfth Architect and loop around the Cauldron to its one-way door on the east side.",
+   "Cross the lava course in the central room and bind the Weaver burial spire.",
+   "Use Clawline to climb to the northeast exit, which leads back to the bench by Twelfth Architect."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "White Key for the Whiteward route, or Trobbio beaten for the lift",
+  "tip": "The danger is the lava platforming: every slip costs health. Arrive at full masks; Magma Bell reduces lava damage.",
+  "when": "act2"
+ },
+ "abilities:flag:hasSuperJump": {
+  "steps": [
+   "In Act 3, beat Forebrothers Signis & Gron if needed and get the Diving Bell Key from Ballow in the Deep Docks.",
+   "Ride the diving bell down into the Abyss; it cannot take you back up yet.",
+   "Go to Weavenest Absolom in the lower east of the Abyss and open its Needolin door.",
+   "Bind the Weaver burial spire for Silk Soar, your only way out."
+  ],
+  "needs": [
+   "act3"
+  ],
+  "other": "Forebrothers Signis & Gron beaten; Diving Bell Key from Ballow",
+  "tip": "The descent is one-way until you hold Silk Soar: go down with full masks, silk and tools. Abyss enemies are real deaths.",
+  "when": "act3"
+ },
+ "abilities:flag:hasChargeSlash": {
+  "steps": [
+   "In the Blasted Steps, beat the Great Conchflies in the arena below the Bellway (blue banner with crossed pins).",
+   "Go west from their arena to the Pinstress's floating hut near the west edge of the big outdoor area.",
+   "Wake her, accept her training and learn Needle Strike."
+  ],
+  "needs": [
+   "cling_grip"
+  ],
+  "other": "Great Conchflies beaten",
+  "tip": "Learning the skill is not a fight. For the Great Conchflies, wall-slide into a corner: only their floor Drill Dash reaches you there.",
+  "when": "act1"
+ },
+ "crests:crest:Reaper": {
+  "steps": [
+   "In west Greymoor, enter the chapel door left of the huge windmill guarded by Silk Snippers.",
+   "Climb the chapel's platforming and clear the four-wave gauntlet: Silk Snippers, Dreg Catchers and a Thread Raker.",
+   "Bind the corpse at the top for the Reaper Crest."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": null,
+  "tip": "The gauntlet is a real death, so arrive at full health. The chapel door seals for good once you leave with the crest.",
+  "when": "act1"
+ },
+ "crests:crest:Warrior": {
+  "steps": [
+   "Enter Hunter's March from the Marrow, below the path up to Bellhart, past the Skarrgard.",
+   "At its east end, ride the updrafts with the Drifter's Cloak into the Chapel of the Beast.",
+   "Defeat the Savage Beastfly and take the Beast Crest."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": "Savage Beastfly beaten",
+  "tip": "Do it before Act 3, when the Beastfly gets black threads and double HP (1100). Use the Silkspear on the adds it summons.",
+  "when": "act1"
+ },
+ "crests:crest:Witch": {
+  "steps": [
+   "Finish Greyroot's Rite of the Pollip wish in Shellwood first.",
+   "Take the Twisted Bud in hidden Bilewater, dropping in from the secret east end of the Whispering Vaults.",
+   "Give it to Greyroot: you are cursed and wake up in the Chapel of the Witch.",
+   "Accept Yarnaby's Infestation Operation in Greymoor, buy Steel Spines from Crull and Benjin in Sinner's Road, and return to her."
+  ],
+  "needs": [
+   "act2",
+   "clawline"
+  ],
+  "other": "Rite of the Pollip done; Twisted Bud; 160 rosaries for the Steel Spines (free in Act 3)",
+  "tip": "While cursed you cannot heal, use tools or change crests. Save the 160 rosaries first and avoid fights until Yarnaby removes the curse.",
+  "when": "act2"
+ },
+ "crests:crest:Toolmaster": {
+  "steps": [
+   "Own 25 tools.",
+   "Buy the Architect's Key from Twelfth Architect in the Cauldron, Underworks, for 110 rosaries.",
+   "Unlock the Chapel of the Architect in the Underworks and claim the crest."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "25 tools; 110 rosaries",
+  "tip": "No fight needed: safe for Steel Soul.",
+  "when": "act2"
+ },
+ "crests:crest:Wanderer": {
+  "steps": [
+   "From Bone Bottom, go into Bonegrave, the pilgrim graveyard beyond the Ruined Chapel.",
+   "Enter the Chapel of the Wanderer and pick your way along its trapped path.",
+   "Drop below and clear the four-wave pilgrim gauntlet, including Pilgrim Hulks and Hornflies.",
+   "Bind the corpse there for the Wanderer Crest."
+  ],
+  "needs": [],
+  "other": null,
+  "tip": "The traps and the gauntlet are real deaths; Pilgrim Hulks hit hard, so come at full health. The chapel seals once you leave.",
+  "when": "act1"
+ },
+ "crests:crest:Spell": {
+  "steps": [
+   "In Act 3, go to the Snail Shamans' council room in the Ruined Chapel, Moss Grotto.",
+   "Just before the Flickering Flame lore tablet, Silk Soar up into the hidden area.",
+   "Break the walls along the path and claim the large snail shell."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": null,
+  "tip": "No fight: safe. The Shaman Crest boosts Silk Skills; Thread Storm with it is strong against Nyleth.",
+  "when": "act3"
+ },
+ "relics:flag:HasBoundCrestUpgrader": {
+  "steps": [
+   "Unlock 32 crest slots in total, not counting the Hunter Crest; Memory Lockets open the locked slots.",
+   "Visit Eva in southeast Weavenest Atla, through the Needolin door in east Moss Grotto.",
+   "Accept her offer and bind her to gain Sylphsong."
+  ],
+  "needs": [
+   "needolin"
+  ],
+  "other": "32 crest slots outside the Hunter Crest (the other crests plus Memory Lockets)",
+  "tip": "No fight. Don't spend Memory Lockets on Hunter Crest slots: they don't count toward the 32.",
+  "when": "act3"
+ },
+ "relics:has:White Flower": {
+  "steps": [
+   "After climbing out of the Abyss with Silk Soar, get the Elegy of the Deep from the Snail Shamans.",
+   "Win three Old Hearts inside memories: Crust King Khann, Skarrsinger Karmelita, the Clover Dancers, or Nyleth.",
+   "Give three hearts to the Snail Shamans in the Ruined Chapel to enter the Red Memory.",
+   "Cross the Red Memory; the White Lady gives you the Everbloom at its end."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Elegy of the Deep; any 3 of the 4 Old Hearts",
+  "tip": "Damage in the Red Memory can't kill you. Take Khann, Karmelita and Clover Dancers hearts (memory fights) and skip Seth, who is a real death.",
+  "when": "act3"
+ },
+ "bosses:Moss Mother": {
+  "steps": [
+   "From the start, climb Moss Grotto to the Ruined Chapel; break a chrysalis or hit her cocoon to start.",
+   "Swoop: jump or Needle-bounce over her skid across the floor, then hit her.",
+   "Headbutt: dust puffs on the ceiling mark falling stalactites or Mossgrubs; kill the grubs quickly for silk."
+  ],
+  "needs": [],
+  "other": null,
+  "tip": "Only 120 HP, so the five starting masks are plenty. Stay patient and punish after each swoop.",
+  "when": "act1"
+ },
+ "bosses:Bell Beast": {
+  "steps": [
+   "Get the Silkspear in Mosshome, then go to the Bellway station in the Marrow.",
+   "Cut her free from the silk with the Silkspear to start the fight.",
+   "She stays underground: dust clouds show where she bursts out. Jump her charges and leaps.",
+   "Bell Burst rolls bells both ways; below 75 HP extra bells also fall from the ceiling."
+  ],
+  "needs": [],
+  "other": "Silkspear",
+  "tip": "Only 150 HP, but her body and the bells hit for 2 masks. Hit her as she surfaces and heal while she is underground.",
+  "when": "act1"
+ },
+ "bosses:Sister Splinter": {
+  "steps": [
+   "Reach north Shellwood; thorny twigs seal you into her arena.",
+   "Triple Swipe: dash to the side opposite her glowing hand, and up-slash between slams.",
+   "Break vine walls (three hits, or Silkspear) and kill Splinterbarks fast; Silkspear one-shots them.",
+   "Heal during her stagger, while vines are telegraphed, or during the scream of her Summon."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": "Wormways Simple Key route skips the cloak",
+  "tip": "Real fight, 310 HP. Pollip Pouch venom does nothing to her; rely on the needle and Silkspear.",
+  "when": "act1"
+ },
+ "bosses:Widow": {
+  "steps": [
+   "Climb from upper-right Shellwood through the bellveins to the room above Bellhart.",
+   "Debris Field: stay airborne or heal in midair; she waits until the debris sinks.",
+   "Phase 3 (150 HP): stand between the two silk lines of Diagonal Bell Rain. After three projectile attacks she always charges.",
+   "Jump over her Frenzied Charge and heal in midair right after it."
+  ],
+  "needs": [
+   "cling_grip"
+  ],
+  "other": null,
+  "tip": "Aim for 6 masks. In phase 3 keep to one side and keep your distance: her charges start almost instantly.",
+  "when": "act1"
+ },
+ "bosses:Savage Beastfly": {
+  "steps": [
+   "Enter Hunter's March from the Marrow and ride the updrafts into the Chapel of the Beast at its east end.",
+   "Hovering low means Sweep (three charges): jump or Needle-bounce over it, or stand still and up-slash if it flies high.",
+   "Hovering high means three Slams: hit it after the third.",
+   "From 440 HP cages drop adds: kill them first with Silkspear or Thread Storm."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": null,
+  "tip": "Often called the hardest early fight. Do it before Act 3, when its HP doubles. Curveclaw and Silkspear help; bring every mask you have.",
+  "when": "act1"
+ },
+ "bosses:Fourth Chorus": {
+  "steps": [
+   "Get the Drifter's Cloak from the Seamstress; it wakes in central Far Fields when you come back through.",
+   "Only its head takes damage. A glowing hand shows the next Swipe or Slam.",
+   "Let swipes pass or float above them; avoid the gaps that Slams open over the lava.",
+   "At 200 HP, ride the new updrafts and hit both ceiling explosives to drop a finishing boulder."
+  ],
+  "needs": [
+   "drifters_cloak"
+  ],
+  "other": null,
+  "tip": "You aren't locked in: leave to reset. If you don't use the boulder, it can later deal 100 damage to the second Savage Beastfly here.",
+  "when": "act1"
+ },
+ "bosses:Last Judge": {
+  "steps": [
+   "Ring all five Bellshrines, then play the Needolin at the Grand Gate door in northeast Blasted Steps.",
+   "Punish the landings of Leap and Slam; dash past Thurible Throw and jump the ball as it is pulled back.",
+   "Phase 2: incense clouds mark where fire ignites. Jump the Pillar Charge and stand between the pillars.",
+   "Blazing Rings and Judgement (216 HP): move slowly and stay between the rings."
+  ],
+  "needs": [
+   "cling_grip",
+   "needolin"
+  ],
+  "other": "All five Bellshrines rung",
+  "tip": "After the kill, back away: the death explosion still hurts, and in Steel Soul it can end the run. Magma Bell halves fire damage.",
+  "when": "act1"
+ },
+ "bosses:Phantom": {
+  "steps": [
+   "Reach the Exhaust Organ through the Mist, from Sinner's Road (west) or Bilewater (east).",
+   "Don't attack from the front: Phantom blocks and counters with Cross Stitch. Use Needle bounces and hit-and-run.",
+   "Punish after Pin Rush and Flurry, and dash-strike right after a Lightfall landing.",
+   "At the end, press the Silk Skill button at the clash prompt to finish."
+  ],
+  "needs": [
+   "cling_grip",
+   "needolin"
+  ],
+  "other": null,
+  "tip": "Miss the final prompt and you take a hit while Phantom returns to 60 HP. Phase 2 opens with five Lightfalls in a row: keep moving.",
+  "when": "act1"
+ },
+ "bosses:Great Conchflies": {
+  "steps": [
+   "In the Blasted Steps, find the arena below the Bellway, west of the central tall room (blue crossed-pins banner).",
+   "Sand pillars show where a Conchfly will burst out.",
+   "Hit their spat conchs back at them for 15 damage each.",
+   "Jump at a corner wall and slide down: only the floor Drill Dash reaches you there, so jump it."
+  ],
+  "needs": [
+   "cling_grip"
+  ],
+  "other": null,
+  "tip": "The corner spot makes this one of the safest boss fights: Conch Spit and Drill Slam can't reach it.",
+  "when": "act1"
+ },
+ "bosses:Raging Conchfly": {
+  "steps": [
+   "With Clawline, swing along the rings from the Pinstress's hut into the Sands of Karak; the arena is in the northwest.",
+   "Phase 1 works like the Great Conchflies: sand pillars warn of Drill Dashes, and big conchs can be hit back.",
+   "From 574 HP it sends Conchfly swarms; treat them as projectiles and don't try to kill them.",
+   "In phase 2 don't stay behind it: it turns and Drill Dashes at you."
+  ],
+  "needs": [
+   "clawline"
+  ],
+  "other": "Great Conchflies beaten",
+  "tip": "Real fight, 820 HP. The swarms vanish after each attack, so spend your effort dodging, not chasing.",
+  "when": "act2"
+ },
+ "bosses:Voltvyrm": {
+  "steps": [
+   "Open the Sands of Karak shortcut to the Blasted Steps Bellway, then climb to the bridge at the top.",
+   "Use Faydown Cloak and Clawline to reach the secret path in the top-right corner and follow Voltnest to its end.",
+   "It pokes out of one of three ceiling holes; pink outlines show each zap before it fires.",
+   "Step out of the outlined zones first, then jump and hit it while it is exposed."
+  ],
+  "needs": [
+   "clawline",
+   "faydown_cloak"
+  ],
+  "other": null,
+  "tip": "Real fight. Never touch the barnacle ceiling: it shocks you. In Act 3, Silk Soar makes the climb to Voltnest easier.",
+  "when": "act2"
+ },
+ "bosses:Father of the Flame": {
+  "steps": [
+   "With the Faydown Cloak, enter Wisp Thicket through the hidden ceiling passage in far northwest Greymoor.",
+   "Go to the giant bell at its west end; the pyre lights up as you enter.",
+   "Needle-bounce off the hanging pouches to break the four arm lanterns, the lower ones last.",
+   "Then hit the exposed core, dodge its fireball rings, and stay clear when the dead core explodes."
+  ],
+  "needs": [
+   "faydown_cloak"
+  ],
+  "other": null,
+  "tip": "Needle hits give no silk here: bring Reserve Bind or Druid's Eye, plus Magma Bell. Reaper or Wanderer down-slashes help; avoid the Witch Crest.",
+  "when": "act2"
+ },
+ "bosses:Moss Mother pair": {
+  "steps": [
+   "Open the Needolin door in east Moss Grotto into Weavenest Atla and go to its western section.",
+   "One Moss Mother starts; below 313 HP her next Headbutt calls in the second one.",
+   "Hit her right after a Swoop: she repeats it, delaying the second mother until her stagger.",
+   "Each Headbutt now drops four stalactites; watch the dust puffs."
+  ],
+  "needs": [
+   "needolin"
+  ],
+  "other": null,
+  "tip": "Real fight with two 350 HP mothers. Do it before Act 3, when both get black threads, more HP and Void attacks.",
+  "when": "act1"
+ },
+ "bosses:Cogwork Dancers": {
+  "steps": [
+   "Climb through the upper halls of Choral Chambers to the centre of Cogwork Core.",
+   "Light beams from their heads show each dash: step off the beam lines.",
+   "Clash: both meet at the circle in the middle, so stay clear of it.",
+   "Four phases; after phase 3 one Dancer dies and the last one is slow."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": null,
+  "tip": "Ascendant's Grip (Jubilana, Songclave) lets you cling mid-wall and avoid nearly every attack except Cogwork Configuration.",
+  "when": "act2"
+ },
+ "bosses:Trobbio": {
+  "steps": [
+   "Beat the Cogwork Dancers, enter the Whispering Vaults from southeast Cogwork Core and find the Stage beside the Choral Chambers.",
+   "Jump over his whirlwinds; the smaller whirlwinds he sends out have larger hitboxes than they look.",
+   "Knock glitter bombs away only before they prime; primed ones explode when struck.",
+   "From 350 HP fire pillars erupt from the floor in random places."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "Cogwork Dancers beaten",
+  "tip": "Play the Needolin: he stops mid-fight to sing, giving you a breather. Real fight, 700 HP.",
+  "when": "act2"
+ },
+ "bosses:The Unravelled": {
+  "steps": [
+   "Unlock the Whiteward lift with the White Key and find the Surgeon's Key inside Whiteward.",
+   "Open the sluice in the operating theatre and drop into the disposal pit.",
+   "Clear two enemy waves; then dust shows where it surfaces for Dreg Rush and Cadaver Spit.",
+   "From 750 HP scalpels rise along glowing white lines and aim at you; keep moving."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "White Key; Surgeon's Key",
+  "tip": "Its mantle blocks hits from above. Tacks are excellent because it never leaves the floor; the Beast Crest's Bind also works well.",
+  "when": "act2"
+ },
+ "bosses:First Sinner": {
+  "steps": [
+   "Get the Key of Apostate (Wardenfly corpse, Putrified Ducts) and the Key of Heretic to reach her cell in the lower Slab.",
+   "Break the four silk runes on the cell and try to bind the body to start the memory.",
+   "She teleports twice before each attack: strike during her windup, then back off.",
+   "Interrupt her Bind (heals 130 HP) with Clawline or a thrown tool."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "Key of Apostate; Key of Heretic",
+  "tip": "Memory fight: losing doesn't end Steel Soul, but used tools aren't refunded. Clawline also lifts you over her horizontal needles.",
+  "when": "act2"
+ },
+ "bosses:Second Sentinel": {
+  "steps": [
+   "Find three Cogheart Pieces and place the Cogheart in the Sentinel in Cogwork Core.",
+   "Meet it twice around the Citadel (once if you hold the Everbloom), learn the Conductor's Melody, and finish two Songclave wishes including Building Up Songclave.",
+   "Accept Final Audience in Songclave and fight it in the newly opened High Halls room.",
+   "Don't swing when it braces up close: it blocks and ripostes. Punish after its lunges and Power Blade."
+  ],
+  "needs": [
+   "clawline"
+  ],
+  "other": "Cogheart; Conductor's Melody; Building Up Songclave plus one more Songclave wish",
+  "tip": "Real fight. Its Scissor Strike charges like your Needle Strike: back off while it charges, then counterattack.",
+  "when": "act2"
+ },
+ "bosses:Disgraced Chef Lugoli": {
+  "steps": [
+   "With the Faydown Cloak, reach the kitchen near the east end of Sinner's Road.",
+   "Ring the hanging gong, then kill the two Roachservers to start the fight.",
+   "Hit Muckmaggot globs to stop them; a Hunter, Reaper or Beast Needle Strike destroys them.",
+   "From 300 HP it dives into the muck: watch where it comes back up."
+  ],
+  "needs": [
+   "faydown_cloak"
+  ],
+  "other": null,
+  "tip": "Wear Wreath of Purity against infestation. Fight before Act 3: black-threaded Lugoli has 1200 HP and Void Blades.",
+  "when": "act2"
+ },
+ "bosses:Savage Beastfly (second)": {
+  "steps": [
+   "Accept the Savage Beastfly wish at the Bellhart wishwall (Fourth Chorus beaten or Act 3, and Songclave found).",
+   "Track it to the Fourth Chorus arena in Far Fields; it bursts out of the lava.",
+   "Its Slams break platforms: steer them so you aren't stranded, and move when lava spurts under you.",
+   "Kill the Tarmites it calls in; Magma Bell reduces lava and Tarmite damage."
+  ],
+  "needs": [
+   "drifters_cloak",
+   "act2"
+  ],
+  "other": "Savage Beastfly wish: Fourth Chorus beaten (or Act 3) and Songclave found",
+  "tip": "Do it in Act 2: in Act 3 it is black-threaded with 1300 HP. If the ceiling boulder is unused, drop it for 100 damage and a stun.",
+  "when": "act2"
+ },
+ "bosses:Groal the Great": {
+  "steps": [
+   "With the Faydown Cloak, climb to Bilehaven at the top of Bilewater.",
+   "Survive the five-wave Stilkin gauntlet; Groal then rises from the maggot pool.",
+   "Dodge the Spike Ball by standing against the wall on a side platform; heal while it swings.",
+   "Clawline over his head during Acid Spit, Great Inhale or Vengeful Soul and hit him from behind."
+  ],
+  "needs": [
+   "faydown_cloak"
+  ],
+  "other": null,
+  "tip": "The gauntlet counts too, so arrive full. Wear Wreath of Purity. A Pimpillo or Voltvessels thrown into his Great Inhale explodes inside him.",
+  "when": "act2"
+ },
+ "bosses:Lace": {
+  "steps": [
+   "Learn the Conductor's, Architect's and Vaultkeeper's Melodies and play them at the Cogwork Core statues.",
+   "Ride the lift into the Cradle; Lace waits at the top.",
+   "Never swing into her raised-pin parry, and don't hit her right after a Lunge: she answers with Balestra.",
+   "Moulinet: leave the white circle. From 320 HP she does it twice and chases you up walls."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "Threefold Melody",
+  "tip": "Real fight, 800 HP: bring every mask and needle upgrade you can. Clear the Silk Heart memory after the win.",
+  "when": "act2"
+ },
+ "bosses:Grand Mother Silk": {
+  "steps": [
+   "After beating Lace, climb to the top of the Cradle and challenge her.",
+   "Only her torso takes damage and she has no contact damage, so jump in close to hit her.",
+   "Silk Web: stand in the gaps between the glowing lines; Blade Rain also leaves gaps.",
+   "For Act 3, finish Silk and Soul first and play the Needolin at the final blow instead of binding her."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "Lace beaten in the Cradle",
+  "tip": "Never fight her cursed: you can't heal. Each attempt is a real death, so fight her once, with the Soul Snare ready, unless you also want Weaver Queen.",
+  "when": "act2"
+ },
+ "bosses:Forebrothers Signis & Gron": {
+  "steps": [
+   "In southern Deep Docks, hang on the Clawline hook to open the locked door.",
+   "Cross the lower Docks while Gron throws spears, and enter their arena.",
+   "Kill the workers Signis calls in at 648 and 504 HP; Tacks punish Signis, who stays on the ground.",
+   "Focus one brother: the survivor heals to 350 HP and keeps a lava column between you."
+  ],
+  "needs": [
+   "clawline"
+  ],
+  "other": null,
+  "tip": "Both ignore hits from above. Magma Bell and Weighted Belt protect against being knocked into the side lava.",
+  "when": "act2"
+ },
+ "bosses:Gurr the Outcast": {
+  "steps": [
+   "In Act 3, with Silk Soar and after meeting Karmelita, accept The Hidden Hunter at the Bellhart wishwall.",
+   "Track his bone-shard trail through Far Fields; the last pile cages you and drags you into his lair.",
+   "Break the cage fast; rumbling dust shows where he will slide or leap out.",
+   "Needle Strike destroys his barbed traps; dodge Floor Spikes by watching the rumbling ground."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "The Hidden Hunter wish; met Skarrsinger Karmelita",
+  "tip": "Real fight, 1000 HP. The barbed traps along his trail also hurt, so follow it at full health.",
+  "when": "act3"
+ },
+ "bosses:Pinstress": {
+  "steps": [
+   "In Act 3, accept Fatal Resolve from the note in her airship or at the Bellhart wishwall.",
+   "Track her up Mount Fay to the bench halfway up, where she sleeps.",
+   "Hit her to wake her and accept the duel.",
+   "Punish after Aerial Plunge and Golden Dash; let her charged Cross Strike fire close, then step away from it."
+  ],
+  "needs": [
+   "act3"
+  ],
+  "other": "Needle Strike learned",
+  "tip": "Real death, but you aren't locked in: walk away to reset if it goes badly.",
+  "when": "act3"
+ },
+ "bosses:Crust King Khann": {
+  "steps": [
+   "Once you have the Elegy of the Deep, go to Khann's body in the Coral Tower, northwest Sands of Karak.",
+   "Play the Elegy to enter the memory and clear the Coral Tower gauntlets.",
+   "Silk Soar up through the ceiling into his arena.",
+   "Hit him during Coral Pillar; when he leaps for Aerial Coral Strike, stand right under him."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Elegy of the Deep; Raging Conchfly beaten",
+  "tip": "Memory fight: safe to lose, gauntlets included. In the gauntlets, kill flying enemies first.",
+  "when": "act3"
+ },
+ "bosses:Skarrsinger Karmelita": {
+  "steps": [
+   "From her statue in Hunter's March, Silk Soar into the hidden passage leading to northeast Far Fields.",
+   "Play the Elegy of the Deep beside old Karmelita and clear the gauntlet in her memory.",
+   "Jump over Twirl Slash and Triple Slash, then hit; Needle-bounce on her after Razorspin Dive and Bone Charge.",
+   "From 500 HP she barely pauses: save Tacks and Cogfly for this phase."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Elegy of the Deep",
+  "tip": "Memory fight: losing doesn't end Steel Soul. Hits during her twirls get blocked, so wait until an attack ends.",
+  "when": "act3"
+ },
+ "bosses:Clover Dancers": {
+  "steps": [
+   "Free the Green Prince from his Sinner's Road cage (Simple Key); talk to him west of the Citadel Spa and beside the Cogwork Dancers arena.",
+   "In Act 3, enter Verdania through the rightmost wall of Craw Lake in east Greymoor.",
+   "Play the Elegy beside the Green Prince, then collect 12 memory orbs in Lost Verdania to open the top.",
+   "Only the Green Prince takes damage; dodge the beams as in the Cogwork Dancers fight."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Green Prince freed (Simple Key); Elegy of the Deep",
+  "tip": "Memory fight: safe to lose. Lost Verdania closes for good after you win.",
+  "when": "act3"
+ },
+ "bosses:Shrine Guardian Seth": {
+  "steps": [
+   "In Act 3, Silk Soar up the Grand Gate lift shaft and break through the wall to his hidden area.",
+   "Talk to him or walk past him to start; his cymbal blocks hits from the sides and above.",
+   "Strike in his attack recoveries, never while he is braced.",
+   "Phase 2 (474 HP) opens with three teleporting Cymbal Crashes; keep moving."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": null,
+  "tip": "Real fight: a death ends the run. You only need him for Nyleth, so skip him if you take the other three hearts.",
+  "when": "act3"
+ },
+ "bosses:Nyleth": {
+  "steps": [
+   "Beat Shrine Guardian Seth, then break the wall left of the Grand Gate lift shaft into her shrine.",
+   "Play the Elegy of the Deep at her fountain; she drops you into the arena.",
+   "Avoid the thorn walls; Clawline closes distance and gets you out of Pollen Screech.",
+   "From 875 HP the floor collapses: cling to the walls above the thorns."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Shrine Guardian Seth beaten; Elegy of the Deep",
+  "tip": "Memory fight: losing doesn't end Steel Soul (Seth, before her, is a real fight). Ascendant's Grip and Thread Storm work well.",
+  "when": "act3"
+ },
+ "bosses:Lost Lace": {
+  "steps": [
+   "Get the Everbloom, stay uncursed, and return to the Abyss by the reinforced diving bell.",
+   "Dive into the Void sea at the bottom with the Everbloom and challenge her inside the cocoon.",
+   "Reposition with short dashes, not long runs: she dives and surfaces near you. Take one or two hits after each attack.",
+   "Jump Triple Cut and Lashing Lunge, dash away from Balestra, and step out of Void Columns."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Everbloom; not cursed",
+  "tip": "Real death and the final test. Max masks, Pale Steel Needle, Plasmium Phial before diving, Druid's Eyes; save Tacks and Cogflies for the last phase.",
+  "when": "act3"
+ },
+ "endings:Weaver Queen": {
+  "steps": [
+   "Beat Lace in the Cradle and climb to Grand Mother Silk, uncursed and without the Soul Snare set.",
+   "Defeat her and choose to bind her power."
+  ],
+  "needs": [
+   "act2"
+  ],
+  "other": "Not cursed; only before Snared Silk",
+  "tip": "Not needed for Steel Heart. Reloading puts you back before the fight, but each Grand Mother Silk attempt is another real-death risk.",
+  "when": "act2"
+ },
+ "endings:Twisted Child": {
+  "steps": [
+   "Finish Rite of the Pollip and give Greyroot the Twisted Bud to become cursed.",
+   "Don't do Yarnaby's Infestation Operation.",
+   "Defeat Grand Mother Silk while cursed, before you get Snared Silk."
+  ],
+  "needs": [
+   "act2",
+   "clawline"
+  ],
+  "other": "Cursed Crest; Infestation Operation not done",
+  "tip": "Skip it in Steel Soul: cursed Hornet can't heal or use tools against Grand Mother Silk. Get this ending on a normal save.",
+  "when": "act2"
+ },
+ "endings:Snared Silk": {
+  "steps": [
+   "Unlock Silk and Soul: Faydown Cloak, Bellhome Key, Flea Caravan in Fleatopia, Lace beaten, six set wishes and 17 quest points.",
+   "Collect Maiden's Soul (Chapel Maid), Hermit's Soul (Bell Hermit), Seeker's Soul (after Groal) and the Snare Setter (hidden Weavenest Atla workshop).",
+   "Give them to the Caretaker in Songclave; he sets the trap in the Cradle.",
+   "Defeat Grand Mother Silk uncursed and play the Needolin at the final blow."
+  ],
+  "needs": [
+   "act2",
+   "faydown_cloak"
+  ],
+  "other": "Silk and Soul wish (needs Flexile Spines, A Lifesaving Bridge, Crawbug Clearing, Strengthening Songclave, Trail's End, Balm for the Wounded)",
+  "tip": "This starts Act 3 and locks out the first three endings. Finish the Witch Crest and Act 2-only tasks first.",
+  "when": "act2"
+ },
+ "endings:Sister of the Void": {
+  "steps": [
+   "Reach 100% first: Steel Heart is only awarded when an ending plays.",
+   "Get the Everbloom from the Red Memory and make sure you are not cursed.",
+   "Dive into the Void at the bottom of the Abyss and defeat Lost Lace without dying."
+  ],
+  "needs": [
+   "act3",
+   "silk_soar"
+  ],
+  "other": "Everbloom; not cursed; 100% for Steel Heart",
+  "tip": "If a hit would kill you, pause and quit to the menu first: the wiki notes reloading can keep the slot from being marked DEFEATED.",
+  "when": "act3"
+ },
+ "_route": [
+  {
+   "title": "Defeat Moss Mother",
+   "what": "Win the first boss fight in the Ruined Chapel to open the climb into Bone Bottom.",
+   "done": [
+    "flag",
+    "defeatedMossMother"
+   ]
+  },
+  {
+   "title": "Take the Silkspear",
+   "what": "Climb Mosshome above Bone Bottom to its Weaver spire; the Silkspear is needed to cut the Bell Beast free.",
+   "done": [
+    "tool",
+    [
+     "Silk Spear"
+    ]
+   ]
+  },
+  {
+   "title": "Defeat the Bell Beast",
+   "what": "Free and beat her at the Marrow Bellway to unlock Bellway travel and the road east to the Deep Docks.",
+   "done": [
+    "flag",
+    "defeatedBellBeast"
+   ]
+  },
+  {
+   "title": "Get Swift Step",
+   "what": "Bind the spire at the north end of the Deep Docks; the dash crosses the lava gap into Far Fields.",
+   "done": [
+    "flag",
+    "hasDash"
+   ]
+  },
+  {
+   "title": "Get the Drifter's Cloak",
+   "what": "Bring the Seamstress 25 Spine Cores for Flexile Spines; the cloak rides the updraft to Greymoor and into the Chapel of the Beast.",
+   "done": [
+    "flag",
+    "hasBrolly"
+   ]
+  },
+  {
+   "title": "Side: defeat Fourth Chorus",
+   "what": "Beat it in central Far Fields before Act 3 so the Savage Beastfly mask-shard wish opens while that fight is still normal.",
+   "done": [
+    "flag",
+    "defeatedSongGolem"
+   ]
+  },
+  {
+   "title": "Get Cling Grip",
+   "what": "Go through Greymoor and Bellhart to Shellwood, beat Sister Splinter and bind the spire; wall climbing opens the Blasted Steps and Sinner's Road.",
+   "done": [
+    "flag",
+    "hasWalljump"
+   ]
+  },
+  {
+   "title": "Defeat Widow for the Needolin",
+   "what": "Climb the bellveins above Bellhart and win; the Needolin opens Weavenest doors and the Grand Gate.",
+   "done": [
+    "flag",
+    "hasNeedolin"
+   ]
+  },
+  {
+   "title": "Get more masks, then defeat the Last Judge",
+   "what": "Collect easy mask shards, the Sharpened Needle and Needle Strike, ring all five Bellshrines, then win at the Grand Gate to start Act 2.",
+   "done": [
+    "flag",
+    "defeatedLastJudge"
+   ]
+  },
+  {
+   "title": "Side: defeat Phantom",
+   "what": "Reach the Exhaust Organ through the Mist from Sinner's Road; Phantom's Cross Stitch counts toward 100%.",
+   "done": [
+    "flag",
+    "defeatedPhantom"
+   ]
+  },
+  {
+   "title": "Defeat the Cogwork Dancers",
+   "what": "Climb the Choral Chambers to Cogwork Core; their defeat opens the Whispering Vaults and the Threefold Melody quest.",
+   "done": [
+    "flag",
+    "defeatedCogworkDancers"
+   ]
+  },
+  {
+   "title": "Defeat Trobbio",
+   "what": "Win on the Stage in the Whispering Vaults for the Vaultkeeper's Melody and the lift down to the Underworks.",
+   "done": [
+    "flag",
+    "defeatedTrobbio"
+   ]
+  },
+  {
+   "title": "Get Clawline",
+   "what": "Cross the Cauldron's lava course in the eastern Underworks; Clawline opens High Halls, Mount Fay, the Sands of Karak and the Forebrothers' door.",
+   "done": [
+    "flag",
+    "hasHarpoonDash"
+   ]
+  },
+  {
+   "title": "Get the Faydown Cloak",
+   "what": "Climb Mount Fay west of the Slab and play the Needolin at the peak; the double jump opens Wisp Thicket, Bilehaven and Silk and Soul.",
+   "done": [
+    "flag",
+    "hasDoubleJump"
+   ]
+  },
+  {
+   "title": "Defeat Lace in the Cradle",
+   "what": "Play the Threefold Melody at the Cogwork Core statues and ride up, after taking the Unravelled's Silk Heart and as many masks as you can.",
+   "done": [
+    "flag",
+    "defeatedLaceTower"
+   ]
+  },
+  {
+   "title": "Trap Grand Mother Silk (Act 3)",
+   "what": "Finish the Witch Crest and Act 2-only tasks, complete Silk and Soul (Groal's Seeker's Soul included), then play the Needolin at her final blow.",
+   "done": [
+    "flag",
+    "act3_wokeUp"
+   ]
+  },
+  {
+   "title": "Defeat the Forebrothers",
+   "what": "Open their door in south Deep Docks with the Clawline hook (possible in Act 2); they guard the diving bell to the Abyss.",
+   "done": [
+    "flag",
+    "defeatedDockForemen"
+   ]
+  },
+  {
+   "title": "Get Silk Soar",
+   "what": "Get the Diving Bell Key from Ballow, ride down one way, and bind the spire behind Weavenest Absolom's Needolin door to climb back out.",
+   "done": [
+    "flag",
+    "hasSuperJump"
+   ]
+  },
+  {
+   "title": "Get the Everbloom",
+   "what": "Take the Elegy of the Deep from the Snail Shamans, win three Old Hearts in memory fights, then cross the Red Memory.",
+   "done": [
+    "has",
+    "White Flower"
+   ]
+  },
+  {
+   "title": "Defeat Lost Lace at 100%",
+   "what": "Finish every remaining item first, then dive into the Void with the Everbloom and win without dying to earn Steel Heart.",
+   "done": [
+    "bit",
+    "CompletedEndings",
+    8
+   ]
+  }
+ ]
+}
