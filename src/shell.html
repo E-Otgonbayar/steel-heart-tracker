@@ -29,8 +29,8 @@
   </header>
 
   <div class="drop" id="drop">
-    <div><strong>Drop a save here</strong> or use Open save file. Pick <code>user1.dat</code> to <code>user4.dat</code> (one per slot; several at once works). The file stays on your computer: it is read in this page and never uploaded.
-      <span id="live-note" hidden> In this browser the page keeps watching the file and updates while you play, and remembers it for next time.</span></div>
+    <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
+      <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
     <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
       <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><button class="copy" type="button">Copy</button></div>
       <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
@@ -64,6 +64,7 @@
     Fan-made and not affiliated with Team Cherry. <!--LINK-->
   </footer>
 </div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script>
 /*ENGINE*/
 /*DATA*/

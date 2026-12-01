@@ -11,7 +11,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
 ## Use it
 
 1. Open the link above in any browser. Nothing to install.
-2. Click **Open save file** and pick your save, `user1.dat` to `user4.dat` (one file per save slot).
+2. Click **Open save file** and pick your save, `user1.dat` to `user4.dat` (one file per save slot). Pick **`shared.dat`** from the same folder too (Ctrl- or Cmd-click to select both). It holds the achievements your Steam account has unlocked.
    Your saves are in a hidden folder. Copy its path from the page and paste it into the file dialog:
 
    | Computer | Save folder | How to paste it in the file dialog |
@@ -29,9 +29,16 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.
    - **Map ↗**: [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map), zoomed to that exact item, boss or merchant.
    - **Wiki ↗**: the [Hollow Knight Wiki](https://hollowknight.wiki) section on how to get it. It usually has a map picture and a screenshot of the room.
-5. Leave it open while you play. In Chrome and Edge it re-reads the save every time the game saves. It also remembers the file, so next time you just click **Reopen**.
+5. **Achievements**: all 52 are listed, with progress (for example *12 / 20 shards*).
+   - With `shared.dat` open, each one shows **Unlocked** exactly as the game recorded it.
+   - Without it, they show what your save has done.
+6. Leave it open while you play. In Chrome and Edge it re-reads both files every time the game saves, so:
+   - completed items tick off by themselves,
+   - an **"Achievement unlocked"** notice pops up the moment a new one appears, Steel Heart included.
 
-Your save never leaves your computer: it is read inside the page and nothing is uploaded.
+   It also remembers the files, so next time you just click **Reopen**.
+
+Your files never leave your computer: they are read inside the page and nothing is uploaded.
 
 ## Install it as an app
 

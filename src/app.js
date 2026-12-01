@@ -12,6 +12,7 @@ function contextOf(save) {
     tool: names => names.some(n => tools[n] && tools[n].IsUnlocked && !tools[n].IsHidden),
     crest: n => !!(crests[n] && crests[n].IsUnlocked),
     quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
+    questsDone: Object.values(quests).filter(q => q.IsCompleted || q.WasEverCompleted).length,
     has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
     scene: (scene, id) => {
       const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
@@ -137,7 +138,8 @@ function evaluate(save) {
 /* ---------- page ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set() };
+const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+  record: null, achPrev: {}, fresh: new Set() };
 try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
 
 function slotLabel(s) {
@@ -146,16 +148,90 @@ function slotLabel(s) {
   return `${s.label} · ${mode} · ${Math.round(m.total)}%`;
 }
 
+/* ---------- achievements ---------- */
+// Status of each achievement: "unlocked" (in the game's record, shared.dat), "earned" (done on this save),
+// "locked", or "unknown" (the save alone can't tell and no shared.dat is open).
+function evalAchievements(m, record) {
+  const c = m.c, cat = id => m.cats.find(k => k.id === id);
+  const tools = cat('tools').items, plain = tools.filter(i => i.type !== 'skill'), skills = tools.filter(i => i.type === 'skill');
+  const n = arr => arr.filter(i => i.status === true).length;
+  const shards = cat('masks').count, frags = cat('spools').count, crests = cat('crests').count, hearts = c.num('silkRegenMax');
+  const fleas = Object.keys(c.pd).filter(k => k.startsWith('SavedFlea_') && c.pd[k] === true).length
+    + (c.flag('CaravanLechSaved') ? 1 : 0) + (c.flag('tamedGiantFlea') ? 1 : 0);
+  const tubes = Object.keys(c.pd).filter(k => /^Unlocked.*Tube$/.test(k) && c.pd[k] === true).length;
+  const bits = m.endingsBits, finished = (bits & 11) !== 0, lace = (bits & 8) !== 0;
+  const R = (done, prog) => ({ done, prog: prog || null });
+  const F = f => R(c.flag(f)), Q = q => R(c.quest(q));
+  const rules = {
+    STEEL_SOUL_FULL: R(m.perm >= 1 && lace && m.total >= 100, `${Math.round(m.total)}% · ${m.perm >= 1 ? 'Steel Soul save' : 'not a Steel Soul save'}`),
+    STEEL_SOUL: R(m.perm >= 1 && finished),
+    COMPLETION: R(m.total >= 100 && lace, `${Math.round(m.total)}%`),
+    SPEED_COMPLETION: R(m.total >= 100 && lace && m.hours < 30 ? true : null, `${m.hours.toFixed(1)} h played`),
+    SPEEDRUN_1: R(finished && m.hours < 5 ? true : null, `${m.hours.toFixed(1)} h played`),
+    FIRST_TOOL: R(n(plain) >= 1), ALL_TOOLS: R(n(plain) >= plain.length, `${n(plain)} / ${plain.length} tools`),
+    FIRST_SILK_SKILL: R(n(skills) >= 1), ALL_SILK_SKILLS: R(n(skills) >= skills.length, `${n(skills)} / ${skills.length} silk skills`),
+    FIRST_CREST: R(crests >= 1), ALL_CRESTS: R(crests >= 6, `${crests} / 6 crests`),
+    FIRST_MASK: R(shards >= 4, `${Math.min(shards, 4)} / 4 shards`), ALL_MASKS: R(shards >= 20, `${shards} / 20 shards`),
+    FIRST_SILK_SPOOL: R(frags >= 2, `${Math.min(frags, 2)} / 2 fragments`), ALL_SILK_SPOOLS: R(frags >= 18, `${frags} / 18 fragments`),
+    ALL_SILK_HEARTS: R(hearts >= 3, `${hearts} / 3 hearts`),
+    ALL_MAPS: R(null), BELLWAYS_FULL: R(null), BELLWAY_MELODY: R(null),
+    TUBES_FULL: R(null, tubes ? `${tubes} stations opened` : null),
+    JOURNAL_HALF: Q('Journal'), JOURNAL_FULL: F('nuuMementoAwarded'),
+    FLEAS_HALF: R(fleas >= 15, `${fleas} / 30 fleas`), FLEAS_ALL: R(c.tool(['Flea Charm']), `${fleas} / 30 fleas`),
+    DEFEATED_BELLBEAST: F('defeatedBellBeast'), DEFEATED_LACE_1: F('defeatedLace1'), DEFEATED_SONG_GOLEM: F('defeatedSongGolem'),
+    DEFEATED_WIDOW: F('spinnerDefeated'), DEFEATED_LAST_JUDGE_1: F('defeatedLastJudge'), DEFEATED_COGWORK_DANCERS: F('defeatedCogworkDancers'),
+    DEFEATED_TROBBIO: F('defeatedTrobbio'), DEFEATED_LACE_2: F('defeatedLaceTower'), DEFEATED_PHANTOM_1: F('defeatedPhantom'),
+    DEFEATED_FIRST_SINNER: F('defeatedFirstWeaver'), DEFEATED_CORAL_KING: F('defeatedCoralKing'), DEFEATED_FLOWER_QUEEN: F('defeatedFlowerQueen'),
+    DEFEATED_HUNTER_QUEEN: F('defeatedAntQueen'), DEFEATED_GREEN_PRINCE: F('defeatedCloverDancers'),
+    FIRST_WISH: R(c.questsDone >= 1), GOURMAND_WISH: Q('Great Gourmand'), SHAKRA_FINAL_QUEST: Q('Shakra Final Quest'),
+    GARMOND_FINAL_QUEST: F('garmondBlackThreadDefeated'), PINSTRESS_WISH: Q('Pinstress Battle'), EVA_FINAL_QUEST: F('HasBoundCrestUpgrader'),
+    BELLHOME: F('BelltownHouseUnlocked'),
+    CITADEL_SONG: R(c.flag('HasMelodyArchitect') && c.flag('HasMelodyLibrarian') && c.flag('HasMelodyConductor'),
+      `${['HasMelodyArchitect', 'HasMelodyLibrarian', 'HasMelodyConductor'].filter(f => c.flag(f)).length} / 3 melodies`),
+    WHITE_FLOWER_GAINED: R(c.has('White Flower')),
+    ENDING_A: R((bits & 1) !== 0), ENDING_C: R((bits & 4) !== 0), ENDING_D: R((bits & 2) !== 0), ENDING_E: R(lace),
+    HERALD_WISH: Q('Mr Mushroom'),
+  };
+  return ACHIEVEMENTS.map(a => {
+    const r = rules[a.id] || R(null);
+    const status = record && record.keys.has(a.id) ? 'unlocked' : r.done === true ? 'earned' : (r.done === null && !record) ? 'unknown' : 'locked';
+    return { ...a, status, prog: r.prog, got: status === 'unlocked' || status === 'earned' };
+  });
+}
+
+function toast(title, text) {
+  const box = $('#toasts');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="tmk" aria-hidden="true"></span><div><div class="tt">${esc(title)}</div><div class="td">${esc(text)}</div></div>`;
+  box.appendChild(t);
+  setTimeout(() => t.classList.add('out'), 7000);
+  setTimeout(() => t.remove(), 7600);
+}
+
 function render() {
   const slot = state.slots[state.active];
   const m = slot.model;
+  m.ach = evalAchievements(m, state.record);
+  // Pop a notice for every achievement that appeared since the last read of this slot (live watching).
+  const got = new Set(m.ach.filter(a => a.got).map(a => a.id));
+  const ctx = slot.name + '|' + (state.record ? state.record.name : '');
+  const prev = state.achPrev[ctx];
+  if (prev && !state.sample) {
+    for (const a of m.ach) if (a.got && !prev.has(a.id)) {
+      toast(a.id === 'STEEL_SOUL_FULL' ? 'Steel Heart unlocked!' : 'Achievement unlocked', `${a.name}: ${a.desc}`);
+      state.fresh.add(a.id);
+    }
+  }
+  state.achPrev[ctx] = got;
   renderSlots();
   renderRail(m);
   renderLedger(m);
   const st = $('#status');
   if (state.sample) st.innerHTML = `Example: ${esc(SAMPLE_LABEL)}. <b>Open your save</b> to track your own.`;
   else st.innerHTML = `<b>${esc(slot.name)}</b> · ${m.hours.toFixed(1)} h played · game ${esc(m.version)}`
-    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}`);
+    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}`)
+    + (state.record ? ` · achievements from ${esc(state.record.name)}${state.record.handle ? ' (live)' : ''}` : '');
 }
 
 function renderSlots() {
@@ -192,6 +268,8 @@ function renderRail(m) {
       lace ? 'Sister of the Void is done on this save. Steel Heart unlocked if you were at 100% and alive at that moment.'
         : `The Act 3 ending. Steel Heart pops on the completion screen after it, if you are at 100% and alive. ${act3 ? 'You are in Act 3.' : 'Act 3 starts after you trap Grand Mother Silk with the Soul Snare.'}`],
   ];
+  const sh = m.ach && m.ach.find(a => a.id === 'STEEL_SOUL_FULL');
+  if (sh && sh.status === 'unlocked') conds.unshift(['ok', 'Steel Heart unlocked', 'The game recorded the achievement on this account. Well done.']);
   $('#conds').innerHTML = conds.map(([k, t, d]) =>
     `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
 
@@ -203,6 +281,10 @@ function renderRail(m) {
     const b = m.bosses.filter(x => x.req), d = b.filter(x => x.status).length;
     return `<li class="gauge${d === b.length ? ' full' : ''}"><a href="#bosses"><span class="gname">Required bosses</span>
       <span class="gval">${d} / ${b.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, b.length)).toFixed(1)}%"></i></span></a></li>`;
+  })() + (() => {
+    const a = m.ach || [], d = a.filter(x => x.got).length;
+    return `<li class="gauge${d === a.length ? ' full' : ''}"><a href="#achievements"><span class="gname">Achievements</span>
+      <span class="gval">${d} / ${a.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, a.length)).toFixed(1)}%"></i></span></a></li>`;
   })();
 }
 
@@ -368,6 +450,36 @@ function renderLedger(m) {
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
     <ul class="items">${ENDINGS.map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
 
+  // Achievements
+  const ach = (m.ach || []).filter(a => {
+    if (state.filter === 'missing' && a.got) return false;
+    if (!state.q) return true;
+    const hay = [a.name, a.desc, a.prog].join(' ').toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  });
+  shown += ach.length;
+  const rec = state.record;
+  const achNote = rec
+    ? `Ticks come from the game’s own record of what this Steam account has unlocked (${esc(rec.name)}, read at ${esc(rec.loadedAt)}${rec.handle ? ', watched live' : ''}). New unlocks pop up here once the game saves.`
+    : 'Open <b>shared.dat</b> as well (same folder as your saves) to see what your account has really unlocked. Without it, ticks show what this save has done.';
+  const achRow = a => {
+    const chip = a.status === 'unlocked' ? '<span class="chip unl">Unlocked</span>'
+      : a.status === 'earned' ? '<span class="chip yellow">Done on this save</span>' : '';
+    const steel = a.id.startsWith('STEEL_SOUL') ? '<span class="chip req">Steel Soul</span>' : '';
+    const st = a.got ? 'done' : a.status === 'unknown' ? 'unknown' : 'missing';
+    return `<li class="item ${st}${state.fresh.has(a.id) ? ' fresh' : ''}" id="ach-${a.id.toLowerCase()}">
+      <span class="mk" aria-label="${st}"></span>
+      <div><div class="nm">${esc(a.name)}${steel}${chip}</div><div class="how">${esc(a.desc)}</div>
+        ${a.prog && !a.got ? `<div class="req">${esc(a.prog)}</div>` : ''}
+        ${a.status === 'unknown' ? '<div class="req">Only shared.dat can show this one.</div>' : ''}</div>
+      <div class="where"></div></li>`;
+  };
+  const gotN = (m.ach || []).filter(a => a.got).length;
+  parts.push(`<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
+    <span class="tally"><b>${gotN}</b> / ${(m.ach || []).length} ${rec ? 'unlocked' : 'done'}</span></div>
+    <p class="cat-note">${achNote}</p>
+    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`);
+
   $('#ledger').innerHTML = (state.q ? '' : renderFocus(m)) + parts.join('');
   $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
 }
@@ -378,8 +490,7 @@ function prettyName(name, perm) {
   return m ? `Slot ${m[1]}` : name;
 }
 
-function addSlot(name, bytes, handle) {
-  const save = SaveReader.read(bytes);
+function addSlot(name, save, handle) {
   const model = evaluate(save);
   const slot = { name, label: prettyName(name), model, handle, lastMod: 0, loadedAt: new Date().toLocaleTimeString() };
   const i = state.slots.findIndex(s => s.name === name);
@@ -400,27 +511,46 @@ function showError(msg) {
   const b = $('#banner');
   b.hidden = false; b.className = 'banner err'; b.textContent = msg;
 }
+function showInfo(msg) {
+  const b = $('#banner');
+  b.hidden = false; b.className = 'banner'; b.textContent = msg;
+}
 function clearBanner() { $('#banner').hidden = true; }
+
+// shared.dat holds the game's own record of achievements unlocked on this account.
+function setRecord(name, obj, handle, lastMod) {
+  const keys = new Set((obj.pairs || []).filter(p => String(p.Value) === '1').map(p => p.Key));
+  state.record = { name, keys, handle: handle || null, lastMod: lastMod || 0, loadedAt: new Date().toLocaleTimeString() };
+}
 
 async function loadFileList(files, handles) {
   const errors = [];
   const fresh = [];
-  if (state.sample) { state.slots = []; state.sample = false; }
+  const saves = [];
+  let gotRecord = false;
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
-    if (!/\.(dat|json)$/i.test(f.name)) { errors.push(`${f.name}: pick a userN.dat file.`); continue; }
+    if (!/\.(dat|json)$/i.test(f.name)) { errors.push(`${f.name}: pick userN.dat or shared.dat.`); continue; }
     try {
-      const s = addSlot(f.name, await f.arrayBuffer(), handles ? handles[i] : null);
-      s.lastMod = f.lastModified;
-      fresh.push(s);
+      const obj = SaveReader.read(await f.arrayBuffer());
+      if (obj && Array.isArray(obj.pairs)) { setRecord(f.name, obj, handles ? handles[i] : null, f.lastModified); gotRecord = true; continue; }
+      saves.push({ f, obj, handle: handles ? handles[i] : null });
     } catch (e) { errors.push(`${f.name}: ${e.message}`); }
   }
+  if (saves.length && state.sample) { state.slots = []; state.sample = false; }
+  for (const { f, obj, handle } of saves) {
+    const s = addSlot(f.name, obj, handle);
+    s.lastMod = f.lastModified;
+    fresh.push(s);
+  }
+  const info = gotRecord && !saves.length && state.sample
+    ? 'Achievements loaded from shared.dat. Now open your userN.dat too, to track a save.' : '';
   if (!state.slots.length) { loadSample(); }
   else {
     if (fresh.length) state.active = state.slots.indexOf(fresh[0]);
     if (fresh.length > 1) pickBest();
   }
-  if (errors.length) showError(errors.join(' ')); else clearBanner();
+  if (errors.length) showError(errors.join(' ')); else if (info) showInfo(info); else clearBanner();
   render();
   startWatch();
 }
@@ -442,7 +572,7 @@ async function openFiles() {
 
 function startWatch() {
   clearInterval(state.timer);
-  if (!state.slots.some(s => s.handle)) return;
+  if (!state.slots.some(s => s.handle) && !(state.record && state.record.handle)) return;
   state.timer = setInterval(async () => {
     let changed = false;
     for (const s of state.slots) {
@@ -450,9 +580,16 @@ function startWatch() {
       try {
         const f = await s.handle.getFile();
         if (f.lastModified === s.lastMod) continue;
-        const n = addSlot(s.name, await f.arrayBuffer(), s.handle);
+        const n = addSlot(s.name, SaveReader.read(await f.arrayBuffer()), s.handle);
         n.lastMod = f.lastModified; changed = true;
       } catch (e) { /* the game is mid-write; try again next tick */ }
+    }
+    const r = state.record;
+    if (r && r.handle) {
+      try {
+        const f = await r.handle.getFile();
+        if (f.lastModified !== r.lastMod) { setRecord(r.name, SaveReader.read(await f.arrayBuffer()), r.handle, f.lastModified); changed = true; }
+      } catch (e) { /* mid-write */ }
     }
     if (changed) render();
   }, 2000);
@@ -580,7 +717,25 @@ function init() {
   const drop = $('#drop');
   ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
-  document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFileList(e.dataTransfer.files); });
+  document.addEventListener('drop', async e => {
+    const dt = e.dataTransfer;
+    if (!dt || !dt.files.length) return;
+    const files = [...dt.files];
+    // Chromium can hand over a file handle for a dropped file, so it can be watched live like a picked one.
+    const items = [...(dt.items || [])].filter(i => i.kind === 'file');
+    const pending = items.length && typeof items[0].getAsFileSystemHandle === 'function'
+      ? items.map(i => { try { return i.getAsFileSystemHandle(); } catch (err) { return null; } }) : [];
+    if (pending.length && pending.every(Boolean)) {
+      try {
+        const hs = (await Promise.all(pending)).filter(h => h && h.kind === 'file');
+        if (hs.length === files.length) {
+          HandleStore.save(hs);
+          return loadFileList(await Promise.all(hs.map(h => h.getFile())), hs);
+        }
+      } catch (err) { /* not allowed here: read once instead */ }
+    }
+    loadFileList(files);
+  });
   if (canPickHandles) $('#live-note').hidden = false;
   // Remember which guides are open across re-renders (filter, search, live updates)
   $('#ledger').addEventListener('toggle', e => {
