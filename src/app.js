@@ -230,7 +230,7 @@ function render() {
   const st = $('#status');
   if (state.sample) st.innerHTML = `Example: ${esc(SAMPLE_LABEL)}. <b>Open your save</b> to track your own.`;
   else st.innerHTML = `<b>${esc(slot.name)}</b> · ${m.hours.toFixed(1)} h played · game ${esc(m.version)}`
-    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}`)
+    + (slot.handle ? ` · <span class="live">live, updated ${slot.loadedAt}</span>` : ` · read at ${slot.loadedAt}${canPickHandles ? ' (read once: open it again to refresh)' : ''}`)
     + (state.record ? ` · achievements from ${esc(state.record.name)}${state.record.handle ? ' (live)' : ''}` : '');
 }
 
@@ -556,17 +556,32 @@ async function loadFileList(files, handles) {
 }
 
 const canPickHandles = 'showOpenFilePicker' in window && window.self === window.top;
-async function openFiles() {
-  if (canPickHandles) {
-    try {
-      const hs = await window.showOpenFilePicker({ multiple: true, id: 'silksong-saves', startIn: 'documents' });
-      const files = await Promise.all(hs.map(h => h.getFile()));
-      HandleStore.save(hs);
-      return loadFileList(files, hs);
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;
+const isMac = () => /Macintosh|Mac OS X/.test(navigator.userAgent);
+async function pickHandles() {
+  try {
+    const hs = await window.showOpenFilePicker({ multiple: true, id: 'silksong-saves', startIn: 'documents' });
+    const files = await Promise.all(hs.map(h => h.getFile()));
+    HandleStore.save(hs);
+    return loadFileList(files, hs);
+  } catch (e) {
+    if (e && e.name === 'AbortError') {
+      // Chrome's "contains system files" refusal for ~/Library also lands here, looking like a cancel.
+      if (isMac()) showInfo('If the browser said the folder “contains system files”: that is its rule for ~/Library on a Mac. Pick from the live copy in ~/Silksong Steel Heart Saves, or use Read once.');
+      return;
     }
   }
+  $('#file').click();
+}
+function openFiles() {
+  // On a Mac, Chrome and Edge refuse to hand out files inside ~/Library, where the game saves. Offer the
+  // helper's live copy (watchable) or a plain one-off read from the game's folder instead.
+  if (canPickHandles && isMac()) {
+    const p = $('#macpick');
+    p.hidden = false;
+    p.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return;
+  }
+  if (canPickHandles) return pickHandles();
   $('#file').click();
 }
 
@@ -700,6 +715,9 @@ function setupApp() {
 function init() {
   loadSample();
   $('#open').addEventListener('click', openFiles);
+  $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
+  $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });
+  $('#mp-once').addEventListener('click', () => { $('#macpick').hidden = true; $('#file').click(); });
   $('#file').addEventListener('change', e => { if (e.target.files.length) loadFileList(e.target.files); e.target.value = ''; });
   $('#slots').addEventListener('click', e => {
     const b = e.target.closest('.slot'); if (!b) return;

@@ -60,6 +60,20 @@ code, .mono { font-family: var(--mono); font-size: 12px; }
 .path { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .path code { overflow-wrap: anywhere; padding: 3px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
 .copy { border: 0; background: none; color: var(--thread); cursor: pointer; padding: 2px 4px; font-size: 12px; flex: none; }
+.macpick { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--thread); border-radius: 10px; background: var(--panel); font-size: 13px; color: var(--muted); }
+.macpick h3 { font-size: 17px; color: var(--ink); }
+.macpick a { color: var(--thread); }
+.mp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mp-x { border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.mp-why { margin: 6px 0 12px; }
+.mp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.mp-opt { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.mp-opt b { color: var(--ink); font-size: 14px; }
+.mp-opt p { margin: 0; }
+.mp-opt .path { width: 100%; }
+.mp-small { margin: 10px 0 0; font-size: 12px; }
+.mp-opt .mp-small { margin: 4px 0 0; }
+@media (max-width: 760px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
 .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .slot { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
 .slot[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }

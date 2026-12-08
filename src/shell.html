@@ -37,6 +37,27 @@
       <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G), then open the numbered Steam folder.</div>
     </div>
   </div>
+  <div class="macpick" id="macpick" hidden>
+    <div class="mp-top"><h3>Open your save on a Mac</h3><button class="mp-x" id="mp-close" type="button" aria-label="Close">×</button></div>
+    <p class="mp-why">Chrome and Edge never let a web page open files inside <code>~/Library</code>, where the game keeps its saves. Pick one of these instead:</p>
+    <div class="mp-grid">
+      <div class="mp-opt">
+        <b>Live copy</b>
+        <p>Updates while you play. Open the numbered folder (your Steam account) in the copy the Mac helper keeps, and pick <code>user1.dat</code> and <code>shared.dat</code>:</p>
+        <div class="path"><code>~/Silksong Steel Heart Saves</code><button class="copy" type="button">Copy</button></div>
+        <button class="btn primary" id="mp-live" type="button">Open live copy</button>
+        <p class="mp-small">No copy yet? Paste this into Terminal once. It explains what it does and asks before changing anything:</p>
+        <div class="path"><code>curl -fsSL https://raw.githubusercontent.com/E-Otgonbayar/steel-heart-tracker/main/install/install-mac.sh | bash -s -- --live-only</code><button class="copy" type="button">Copy</button></div>
+      </div>
+      <div class="mp-opt">
+        <b>Read once</b>
+        <p>Straight from the game’s folder (then the numbered folder), with no setup. Open it again after you play to refresh.</p>
+        <div class="path"><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
+        <button class="btn" id="mp-once" type="button">Read once</button>
+      </div>
+    </div>
+    <p class="mp-small">In the file dialog press <b>Cmd+Shift+G</b> and paste the folder. Stuck on a permission message? <a href="https://github.com/E-Otgonbayar/steel-heart-tracker/blob/main/MAC.md" target="_blank" rel="noopener">Mac help ↗</a></p>
+  </div>
   <div class="slots" id="slots" hidden></div>
   <div class="banner" id="banner" hidden></div>
 
