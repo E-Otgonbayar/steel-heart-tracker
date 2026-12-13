@@ -119,3 +119,23 @@ for sc in {v['scene'] for v in voids}:
 json.dump(voids, open(V, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('rooms', len(out_rooms), 'regions', len(labels), 'journal without spots', len(nospots), nospots[:30])
 print('voids without spot', [v['room'] + ' ' + v['id'] for v in voids if 'spot' not in v])
+
+# Bosses: each boss's PinDrop pin (the tracker's Map link) as a map spot, for bosses whose fight room has no exact
+# journal spot in its region; the page prefers the journal spot. The Blueblood raid uses its own room.
+boss_pins = {}
+if len(pairs) > 20:
+    mk = {x['id']: x for x in markers}
+    for k, url in json.load(open('tools/links-map.json', encoding='utf-8')).items():
+        if not k.startswith('bosses:') or 'marker=' not in str(url): continue
+        m = mk.get(url.split('marker=')[-1])
+        if not m: continue
+        sc = m['scene']
+        boss_pins[k[len('bosses:'):]] = [sc_name(sc if sc in rooms else base(sc)), round((m['x'] - bx) / ax, 3), round((m['z'] - bz) / az, 3)] + ([1] if any(f[0] == 'Position' and 'entrance' in f[1] for f in m.get('f', [])) else [])   # a variant room keeps exact local positions
+    raid = [r for v in pos.get('bay_01_boss', {}).get('refs', {}).values() for r in v]
+    if raid:
+        mm = to_map('bay_01_boss', sum(r[0] for r in raid) / len(raid), sum(r[1] for r in raid) / len(raid))
+        if mm: boss_pins['Blueblood raid'] = [sc_name('bay_01'), mm[0], mm[1]]
+mr = json.load(open('tools/map-rooms.json', encoding='utf-8'))
+mr['bossPins'] = boss_pins
+json.dump(mr, open('tools/map-rooms.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('boss pins', len(boss_pins))

@@ -629,3 +629,5 @@ details.sl-more:not([open]) { grid-column: auto; }
 .mapbox.big .map-note { display: none; }
 body.map-open { overflow: hidden; }
 @media (max-width: 700px) { .mapbox.big { inset: 0; border-radius: 0; } .map-ctl button { width: 36px; height: 36px; } }
+.minimap .splabel { fill: #fff; font-weight: 600; font-family: system-ui, sans-serif; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0,0,0,.85); stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.minimap .sp[data-goto-row] { cursor: pointer; }

@@ -1309,7 +1309,9 @@ function miniMap(spots, label, key) {
   const labels = MAPD.regions.filter(([, x, y]) => x > x0 && x < x1 && y > y0 && y < y1)
     .map(([n, x, y]) => `<text x="${x}" y="${-y}" font-size="${fs.toFixed(3)}">${esc(n)}</text>`).join('');
   const r = (pxw < 500 ? 5 : 6) / ppu;
-  const dots = spots.map(s => `<g class="sp ${s.cls || ''}"><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('');
+  const named = ppu > 30;   // close enough in: write names next to the dots that have one
+  const dots = spots.map(s => `<g class="sp ${s.cls || ''}"${s.goto ? ` data-goto-row="${esc(s.goto)}"` : ''}><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('')
+    + (named ? spots.filter(s => s.label).map(s => `<text class="splabel" x="${(s.x + r * 1.9).toFixed(3)}" y="${(-s.y).toFixed(3)}" font-size="${(12 / ppu).toFixed(4)}">${esc(s.label)}</text>`).join('') : '');
   return `<svg class="minimap${MAPA ? ' has-art' : ''}" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid slice" tabindex="0" role="application" aria-label="${esc(label || 'Map')}. Drag to move, plus and minus or the mouse wheel to zoom, arrow keys to move.">
     ${mapArt(x0, y0, x1, y1, pxw)}<g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
 }
@@ -1355,7 +1357,7 @@ function setMapView(svg, v, redraw) {
   if (redraw) redrawMapSoon(svg.dataset.mapkey);
 }
 let mapRedrawT = 0;
-const mapDrag = { key: '', pts: new Map(), anchor: [], view: null, moved: false };
+const mapDrag = { key: '', pts: new Map(), anchor: [], view: null, moved: false, tap: null };
 function redrawMapSoon(key, now) { clearTimeout(mapRedrawT); mapRedrawT = setTimeout(() => redrawMap(key), now ? 0 : 180); }
 function redrawMap(key) {   // new tiles, dot and label sizes for the view
   if (mapDrag.pts.size) return redrawMapSoon(key);
@@ -1402,7 +1404,7 @@ function setupMaps() {
     mapDrag.pts.set(e.pointerId, [e.clientX, e.clientY]);
     mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]);
     mapDrag.view = viewOf(svg);
-    if (mapDrag.pts.size === 1) mapDrag.moved = false;
+    if (mapDrag.pts.size === 1) { mapDrag.moved = false; mapDrag.tap = e.target.closest('[data-goto-row]'); }
     svg.classList.add('grabbing');
   });
   document.addEventListener('pointermove', e => {
@@ -1432,6 +1434,15 @@ function setupMaps() {
     if (mapDrag.pts.size) { mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]); if (svg) mapDrag.view = viewOf(svg); return; }
     if (svg) svg.classList.remove('grabbing');
     if (mapDrag.moved) redrawMapSoon(mapDrag.key, true);
+    else if (mapDrag.tap) {   // a tap on a dot that has a row: go to it
+      const id = mapDrag.tap.dataset.gotoRow;
+      mapDrag.tap = null;
+      if (state.mapBig) toggleBigMap(state.mapBig);
+      // the search's jump: it switches to Everything when the row is hidden by To do, and to the right tab
+      const en = searchIndex(state.slots[state.active].model).find(x => x.target === id);
+      if (en) goTo(en);
+      else { const row = document.getElementById(id); if (row) { revealElement(row); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600); } }
+    }
   };
   document.addEventListener('pointerup', end);
   document.addEventListener('pointercancel', end);
@@ -1481,6 +1492,33 @@ function mapToggle(key, label, has) {
   return `<button type="button" class="lk map" data-maptoggle="${esc(key)}" aria-expanded="${open}">${open ? 'Hide map' : label || 'Map'}</button>`;
 }
 
+/* ---------- bosses on the map ---------- */
+// The exact spot from the boss's journal record in the boss's own region (a creature fought in several places, like
+// Lace, has one spot per fight), else the boss's PinDrop pin (MAPROOMS.bossPins, the tracker's Map link).
+const BOSS_JOURNAL = { 'Great Conchflies': 'Great Conchfly', 'Raging Conchfly': 'Great Conchfly', 'Moss Mother pair': 'Moss Mother', 'Savage Beastfly (second)': 'Savage Beastfly' };
+function bossSpot(b, m) {
+  const je = (m.journal || []).find(e => e.name === (BOSS_JOURNAL[b.name] || b.name));
+  const reg = regionsOf(b.area || '')[0];
+  const hit = je && je.spots.find(s => regionOfRoom(s[0]) === reg && !s[3]);
+  const pin = MAPD && MAPD.bossPins && MAPD.bossPins[b.name];
+  const s = hit || pin || (je && je.spots[0]);
+  return s ? { room: s[0], x: s[1], y: s[2], near: !!s[3] } : null;
+}
+function bossMap(m) {
+  if (!MAPD) return '';
+  const spots = m.bosses.map(b => {
+    const p = bossSpot(b, m);
+    if (!p) return null;
+    const st = b.status === true ? 'defeated' : b.ready ? 'you can fight it now' : `locked for now${b.missingNeeds && b.missingNeeds.length ? ': needs ' + b.missingNeeds.map(n => NEEDS[n] ? NEEDS[n].label : n).join(', ') : ''}`;
+    return { ...p, cls: b.status === true ? 'done' : b.ready ? '' : 'dim', label: b.name, goto: rowId(b),
+      title: `${b.name}, ${p.room}${regionOfRoom(p.room) ? ' (' + regionOfRoom(p.room) + ')' : ''}: ${st}${p.near ? '. Its arena is not on the game’s map, so the dot is the way in.' : ''}` };
+  }).filter(Boolean);
+  const done = m.bosses.filter(b => b.status === true).length;
+  return mapPanel('bosses:all', spots, { label: 'Where every boss is fought', rooms: false,
+    legend: `<span class="map-legend"><i class="lg done"></i>defeated (${done})<i class="lg"></i>can fight now (${m.bosses.filter(b => b.status !== true && b.ready).length})<i class="lg dim"></i>locked for now (${m.bosses.filter(b => b.status !== true && !b.ready).length})</span>`,
+    note: `Every boss where you fight it, Pharloom Bay included (${spots.length} of ${m.bosses.length}). Zoom in to see their names; tap a dot to go to that boss. Arenas that are not on the game’s map show the way in.` });
+}
+
 /* ---------- Void Masses ---------- */
 function voidRow(v) {
   const st = v.status ? 'done' : v.absent ? 'unknown' : 'missing';
@@ -1523,7 +1561,7 @@ function renderVoid(m) {
         ${je ? `<span class="fstat${je.status ? ' ok' : ''}">${je.status ? '✓' : '○'} Journal entry <i>${je.kills} / ${je.need} kills</i></span>` : ''}</div>
       <p class="fwait">${act3 ? `${list.filter(v => !v.status && !v.absent && v.seen).length} you have already passed are still standing; ${list.filter(v => !v.seen && !v.absent).length} rooms you have not been in during Act 3.`
         : 'Void Masses only appear in Act 3. This save is not there yet, so nothing can be destroyed now.'}</p></div>
-    ${MAPD && list.some(v => v.spot) ? mapPanel('void:all', list.filter(v => v.spot && !v.absent).map(v => ({ x: v.spot[0], y: v.spot[1], room: v.room,
+    ${MAPD && list.some(v => v.spot) ? mapPanel('void:all', list.filter(v => v.spot && !v.absent).map(v => ({ x: v.spot[0], y: v.spot[1], room: v.room, goto: rowId(v),
         cls: v.status ? 'done' : v.seen ? '' : 'dim', title: `Void Mass: ${v.room}, ${v.status ? 'destroyed' : v.seen ? 'still standing' : 'not seen yet'}` })), { label: 'All Void Masses', rooms: false,
         legend: '<span class="map-legend"><i class="lg"></i>still standing<i class="lg dim"></i>not seen in Act 3<i class="lg done"></i>destroyed</span>',
         note: 'Every Void Mass on the game’s own map. Drag to move, pinch or scroll (after clicking the map) to zoom; each row below also has its own closer map.' }) : ''}
@@ -1771,6 +1809,7 @@ function renderLedger(m) {
   add('bosses', `<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
     <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
     <p class="cat-note">Bosses that give something that counts or stand in the way of the ending. In Steel Soul a death ends the run, except in memory fights. The tags mark which is which.</p>
+    ${bossMap(m)}
     ${mainRows.length ? `<ul class="items">${mainRows.map(bossRow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
     <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
     ${heartRows.length ? `<ul class="items">${heartRows.map(bossRow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`,
