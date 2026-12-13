@@ -7357,11 +7357,10 @@ function renderVoid(m) {
         ${je ? `<span class="fstat${je.status ? ' ok' : ''}">${je.status ? '✓' : '○'} Journal entry <i>${je.kills} / ${je.need} kills</i></span>` : ''}</div>
       <p class="fwait">${act3 ? `${list.filter(v => !v.status && !v.absent && v.seen).length} you have already passed are still standing; ${list.filter(v => !v.seen && !v.absent).length} rooms you have not been in during Act 3.`
         : 'Void Masses only appear in Act 3. This save is not there yet, so nothing can be destroyed now.'}</p></div>
-    ${MAPD && list.some(v => v.spot) ? `<div class="map-all">${mapToggle('void:all', 'Show all on the map', true)}</div>
-      ${state.maps.has('void:all') ? mapPanel('void:all', list.filter(v => v.spot && !v.absent).map(v => ({ x: v.spot[0], y: v.spot[1], room: v.room,
+    ${MAPD && list.some(v => v.spot) ? mapPanel('void:all', list.filter(v => v.spot && !v.absent).map(v => ({ x: v.spot[0], y: v.spot[1], room: v.room,
         cls: v.status ? 'done' : v.seen ? '' : 'dim', title: `Void Mass: ${v.room}, ${v.status ? 'destroyed' : v.seen ? 'still standing' : 'not seen yet'}` })), { label: 'All Void Masses', rooms: false,
         legend: '<span class="map-legend"><i class="lg"></i>still standing<i class="lg dim"></i>not seen in Act 3<i class="lg done"></i>destroyed</span>',
-        note: 'Every Void Mass on the game’s own map. Click to zoom in; each row below also has its own closer map.' }) : ''}` : ''}
+        note: 'Every Void Mass on the game’s own map. Drag to move, pinch or scroll (after clicking the map) to zoom; each row below also has its own closer map.' }) : ''}
     <p class="cat-note">All ${list.length} Void Masses from the game’s own rooms${m.perm === 1 ? ' (45 in Steel Soul, where Styx’s nest is already gone)' : ''}, grouped by the region the game’s map puts each room in, so a few border rooms sit under a neighbour. They do not come back once destroyed.</p>
     ${groups || '<p class="empty">All destroyed. Choose Everything to see them.</p>'}</section>`;
 }
