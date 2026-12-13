@@ -3,284 +3,472 @@
 "scene": "coral_11",
 "id": "Black_Thread_Core",
 "room": "Coral_11",
-"area": "Blasted Steps"
+"area": "Blasted Steps",
+"spot": [
+-16.109,
+-1.915
+]
 },
 {
 "scene": "coral_12",
 "id": "Black_Thread_Core",
 "room": "Coral_12",
-"area": "Blasted Steps"
+"area": "Blasted Steps",
+"spot": [
+-12.869,
+-2.313
+]
 },
 {
 "scene": "coral_32",
 "id": "Black_Thread_Core",
 "room": "Coral_32",
-"area": "Blasted Steps"
+"area": "Blasted Steps",
+"spot": [
+-11.418,
+0.348
+]
 },
 {
 "scene": "bone_04",
 "id": "Black_Thread_Core",
 "room": "Bone_04",
-"area": "The Marrow"
+"area": "The Marrow",
+"spot": [
+-9.762,
+-9.772
+]
 },
 {
 "scene": "mosstown_02",
 "id": "Black_Thread_Core",
 "room": "Mosstown_02",
-"area": "Bone Bottom"
+"area": "Bone Bottom",
+"spot": [
+-10.164,
+-8.272
+]
 },
 {
 "scene": "song_01",
 "id": "Black_Thread_Core_Citadel",
 "room": "Song_01",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+-5.584,
+3.04
+]
 },
 {
 "scene": "song_04",
 "id": "Black_Thread_Core",
 "room": "Song_04",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+-4.842,
+5.33
+]
 },
 {
 "scene": "song_05",
 "id": "Black_Thread_Core_Citadel",
 "room": "Song_05",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+0.352,
+4.754
+]
 },
 {
 "scene": "song_15",
 "id": "Black_Thread_Core_Citadel",
 "room": "Song_15",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+-2.465,
+7.23
+]
 },
 {
 "scene": "song_17",
 "id": "Black_Thread_Core_Citadel",
 "room": "Song_17",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+-2.329,
+8.059
+]
 },
 {
 "scene": "song_27",
 "id": "Black_Thread_Core_Citadel",
 "room": "Song_27",
-"area": "Choral Chambers"
+"area": "Choral Chambers",
+"spot": [
+1.063,
+5.192
+]
 },
 {
 "scene": "cog_04",
 "id": "Black_Thread_Core",
 "room": "Cog_04",
-"area": "Cogwork Core"
+"area": "Cogwork Core",
+"spot": [
+3.23,
+5.813
+]
 },
 {
 "scene": "dock_04",
 "id": "Black_Thread_Core",
 "room": "Dock_04",
-"area": "Deep Docks"
+"area": "Deep Docks",
+"spot": [
+3.071,
+-13.116
+]
 },
 {
 "scene": "bone_east_02b",
 "id": "Black_Thread_Core",
 "room": "Bone_East_02b",
-"area": "Far Fields"
+"area": "Far Fields",
+"spot": [
+11.556,
+-11.568
+]
 },
 {
 "scene": "bone_east_03",
 "id": "Black_Thread_Core",
 "room": "Bone_East_03",
-"area": "Far Fields"
+"area": "Far Fields",
+"spot": [
+6.65,
+-10.649
+]
 },
 {
 "scene": "bone_east_05",
 "id": "Black_Thread_Core",
 "room": "Bone_East_05",
-"area": "Deep Docks"
+"area": "Deep Docks",
+"spot": [
+5.485,
+-10.418
+]
 },
 {
 "scene": "bone_east_17",
 "id": "Black_Thread_Core",
 "room": "Bone_East_17",
-"area": "Far Fields"
+"area": "Far Fields",
+"spot": [
+10.548,
+-9.787
+]
 },
 {
 "scene": "bone_east_26",
 "id": "Black_Thread_Core_Citadel",
 "room": "Bone_East_26",
-"area": "Grand Gate"
+"area": "Grand Gate",
+"spot": [
+19.128,
+-8.244
+]
 },
 {
 "scene": "greymoor_02",
 "id": "Black_Thread_Core",
 "room": "Greymoor_02",
-"area": "Greymoor"
+"area": "Greymoor",
+"spot": [
+14.413,
+-3.152
+]
 },
 {
 "scene": "greymoor_07",
 "id": "Black_Thread_Core",
 "room": "Greymoor_07",
-"area": "Greymoor"
+"area": "Greymoor",
+"spot": [
+2.852,
+-5.845
+]
 },
 {
 "scene": "greymoor_11",
 "id": "Black_Thread_Core",
 "room": "Greymoor_11",
-"area": "Greymoor"
+"area": "Greymoor",
+"spot": [
+4.071,
+-3.289
+]
 },
 {
 "scene": "greymoor_12",
 "id": "Black_Thread_Core",
 "room": "Greymoor_12",
-"area": "Greymoor"
+"area": "Greymoor",
+"spot": [
+9.681,
+-4.257
+]
 },
 {
 "scene": "greymoor_16",
 "id": "Black_Thread_Core",
 "room": "Greymoor_16",
-"area": "Greymoor"
+"area": "Greymoor",
+"spot": [
+5.126,
+-6.349
+]
 },
 {
 "scene": "hang_03",
 "id": "Black_Thread_Core_Citadel",
 "room": "Hang_03",
-"area": "High Halls"
+"area": "High Halls",
+"spot": [
+-4.424,
+2.12
+]
 },
 {
 "scene": "hang_13",
 "id": "Black_Thread_Core",
 "room": "Hang_13",
-"area": "High Halls"
+"area": "High Halls",
+"spot": [
+-3.192,
+3.824
+]
 },
 {
 "scene": "ant_04_left",
 "id": "Black_Thread_Core",
-"room": "Ant_04_Left",
-"area": "Hunter’s March"
+"room": "Ant_04_left",
+"area": "Hunter’s March",
+"spot": [
+2.284,
+-8.811
+]
 },
 {
 "scene": "ant_05b",
 "id": "Black_Thread_Core",
 "room": "Ant_05b",
-"area": "Hunter’s March"
+"area": "Hunter’s March",
+"spot": [
+6.608,
+-9.272
+]
 },
 {
 "scene": "shellwood_01b",
 "id": "Black_Thread_Core",
 "room": "Shellwood_01b",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-4.801,
+-5.414
+]
 },
 {
 "scene": "shellwood_02",
 "id": "Black_Thread_Core",
 "room": "Shellwood_02",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-5.813,
+-5.338
+]
 },
 {
 "scene": "shellwood_04b",
 "id": "Black_Thread_Core",
 "room": "Shellwood_04b",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-11.436,
+-6.206
+]
 },
 {
 "scene": "shellwood_15",
 "id": "Black_Thread_Core",
 "room": "Shellwood_15",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-3.684,
+-4.765
+]
 },
 {
 "scene": "shellwood_26",
 "id": "Black_Thread_Core",
 "room": "Shellwood_26",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-5.679,
+-2.385
+]
 },
 {
 "scene": "under_27",
 "id": "Black_Thread_Core",
 "room": "Under_27",
-"area": "Shellwood"
+"area": "Shellwood",
+"spot": [
+-7.732,
+-1.4
+]
 },
 {
 "scene": "dust_03",
 "id": "Black_Thread_Core",
 "room": "Dust_03",
-"area": "Sinner’s Road"
+"area": "Sinner’s Road",
+"spot": [
+12.83,
+-3.187
+]
 },
 {
 "scene": "dust_11",
 "id": "Black_Thread_Core",
 "room": "Dust_11",
 "area": "Sinner’s Road",
-"styx": 1
+"styx": 1,
+"spot": [
+16.42,
+-2.671
+]
 },
 {
 "scene": "dust_11",
 "id": "Black_Thread_Core (1)",
 "room": "Dust_11",
 "area": "Sinner’s Road",
-"styx": 1
+"styx": 1,
+"spot": [
+16.236,
+-2.613
+]
 },
 {
 "scene": "shadow_05",
 "id": "Black_Thread_Core",
 "room": "Shadow_05",
-"area": "Bilewater"
+"area": "Bilewater",
+"spot": [
+16.376,
+-0.844
+]
 },
 {
 "scene": "bone_02",
 "id": "Black_Thread_Core",
 "room": "Bone_02",
-"area": "The Marrow"
+"area": "The Marrow",
+"spot": [
+-7.002,
+-10.842
+]
 },
 {
 "scene": "bone_07",
 "id": "Black_Thread_Core",
 "room": "Bone_07",
-"area": "The Marrow"
+"area": "The Marrow",
+"spot": [
+-2.869,
+-8.717
+]
 },
 {
 "scene": "bone_09",
 "id": "Black_Thread_Core",
 "room": "Bone_09",
-"area": "The Marrow"
+"area": "The Marrow",
+"spot": [
+0.06,
+-10.864
+]
 },
 {
 "scene": "under_02",
 "id": "Black_Thread_Core",
 "room": "Under_02",
-"area": "Underworks"
+"area": "Underworks",
+"spot": [
+-4.329,
+-0.833
+]
 },
 {
 "scene": "under_05",
 "id": "Black_Thread_Core",
 "room": "Under_05",
-"area": "Underworks"
+"area": "Underworks",
+"spot": [
+0.568,
+0.087
+]
 },
 {
 "scene": "under_18",
 "id": "Black_Thread_Core",
 "room": "Under_18",
-"area": "Underworks"
+"area": "Underworks",
+"spot": [
+3.263,
+0.629
+]
 },
 {
 "scene": "weave_03",
 "id": "Black_Thread_Core",
 "room": "Weave_03",
-"area": "Weavenest Atla"
+"area": "Weavenest Atla",
+"spot": [
+-13.219,
+-13.59
+]
 },
 {
 "scene": "library_04",
 "id": "Black_Thread_Core_Citadel",
 "room": "Library_04",
-"area": "Whispering Vaults"
+"area": "Whispering Vaults",
+"spot": [
+8.911,
+6.236
+]
 },
 {
 "scene": "library_04",
 "id": "Black_Thread_Core_Citadel (1)",
 "room": "Library_04",
-"area": "Whispering Vaults"
+"area": "Whispering Vaults",
+"spot": [
+9.651,
+5.366
+]
 },
 {
 "scene": "library_06",
 "id": "Black_Thread_Core_Citadel",
 "room": "Library_06",
-"area": "Whispering Vaults"
+"area": "Whispering Vaults",
+"spot": [
+10.649,
+5.272
+]
 }
 ]

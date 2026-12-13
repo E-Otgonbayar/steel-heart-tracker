@@ -573,3 +573,31 @@ details.sl-more:not([open]) { grid-column: auto; }
 .chip.miss { background: color-mix(in srgb, var(--thread) 18%, transparent); color: var(--thread); }
 .item .gate.ok { font-size: 13px; color: var(--brass); margin-top: 4px; }
 @media (max-width: 560px) { .jpic { width: 40px; height: 40px; border-radius: 8px; } .jbody { gap: 10px; } }
+
+/* ---------- maps ---------- */
+.mapbox { grid-column: 1 / -1; margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--ink) 3%, var(--panel)); overflow: hidden; }
+.minimap { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 420px; background: color-mix(in srgb, #000 35%, var(--panel)); touch-action: manipulation; }
+.minimap .rooms rect { fill: color-mix(in srgb, var(--ink) 3.5%, transparent); stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.minimap .rooms rect:hover { stroke: var(--ink); }
+.minimap .rooms rect.hot { fill: color-mix(in srgb, var(--thread) 30%, transparent); stroke: var(--thread); }
+.minimap .rlabels text { fill: color-mix(in srgb, var(--ink) 70%, transparent); font-family: var(--display); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.minimap .sp circle { fill: var(--thread); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.minimap .sp .halo { fill: color-mix(in srgb, var(--thread) 30%, transparent); stroke: none; }
+.minimap .sp.done circle { fill: var(--brass); } .minimap .sp.done .halo { fill: color-mix(in srgb, var(--brass) 25%, transparent); }
+.minimap .sp.dim circle { fill: #8a8a93; } .minimap .sp.dim .halo { fill: rgba(138,138,147,.2); }
+.map-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px 0; }
+.map-foot .seg-btn { min-height: 34px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.map-foot .seg-btn:hover { border-color: var(--thread); }
+.map-rooms { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12.5px; color: var(--muted); }
+.map-rooms span { font-family: ui-monospace, Consolas, monospace; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 6px; padding: 1px 6px; }
+.map-foot .lk.map { margin-left: auto; }
+.map-note { margin: 8px 12px 12px; font-size: 13px; color: var(--muted); }
+.map-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.map-legend .lg { width: 10px; height: 10px; border-radius: 50%; background: var(--thread); display: inline-block; margin-left: 6px; }
+.map-legend .lg.dim { background: #8a8a93; } .map-legend .lg.done { background: var(--brass); }
+.map-all { margin: 12px 0 4px; }
+.jrow .where .links, .item .where .links { margin-top: 6px; }
+.minimap .sp.near circle { fill: var(--panel); stroke: var(--thread); stroke-width: 2.5px; } .minimap .sp.near .halo { fill: none; stroke: none; }
+.map-legend .lg.near { background: transparent; border: 2px solid var(--thread); width: 8px; height: 8px; }
+.minimap[data-mapkey] { cursor: zoom-in; }
+.map-tip { font-size: 13px; color: var(--muted); }

@@ -172,7 +172,8 @@ function evaluate(save) {
     const k = kills[r.key] || {}, n = Number(k.Kills) || 0;
     const e = { key: 'journal:' + r.key, cat: 'journal', n: i + 1, name: r.name, need: r.kills, kills: n, status: n >= r.kills,
       recorded: n > 0 || !!r.always, required: (r.req === 1 || (r.req === 2 && perm1)) && !r.always, steelOnly: r.req === 2, never: r.req === 0, always: !!r.always,
-      img: r.img || '', places: r.places || [], more: r.more || 0, area: (r.places || []).join(', ') };
+      img: r.img || '', places: r.places || [], more: r.more || 0, area: (r.places || []).join(', '),
+      spots: r.spots || [], spotsMore: r.spotsMore || 0, pd: r.pd || '' };
     return JOURNAL_SPECIAL[r.key] ? Object.assign(e, JOURNAL_SPECIAL[r.key](c, e)) : e;
   });
   const journal = journalList.filter(e => e.kills > 0).length;   // Hunter's Journal entries recorded (Bugs of Pharloom counts these)
@@ -180,7 +181,7 @@ function evaluate(save) {
   const act3 = c.flag('blackThreadWorld') || c.flag('act3_wokeUp');
   const voids = (typeof VOIDS !== 'undefined' ? VOIDS : []).map(v => {
     const r = c.boolOf(v.scene, v.id);   // Styx's nest is marked before Act 3 too, so "seen" only counts once Act 3 began
-    return withGate(c, { key: 'void:' + v.scene + ':' + v.id, cat: 'void', name: 'Void Mass', area: v.area, room: v.room, status: r === true,
+    return withGate(c, { key: 'void:' + v.scene + ':' + v.id, cat: 'void', name: 'Void Mass', area: v.area, room: v.room, spot: v.spot || null, status: r === true,
       seen: r !== undefined && act3, act3, styx: !!v.styx, absent: !!v.styx && perm1, warn: 'It fights back: a real fight in Steel Soul.', gateNeeds: ['act3'] });
   });
   const wishes = (typeof WISHES !== 'undefined' ? WISHES : []).map(w => {
@@ -206,7 +207,8 @@ function evaluate(save) {
 /* ---------- page ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+const state = {
+  maps: new Set(), mapWide: new Set(), mapView: new Map(), slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
   shut: new Set(),
   record: null, achPrev: {}, fresh: new Set() };
 try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
@@ -1155,7 +1157,11 @@ function journalRow(e) {
       ${e.how ? `<div class="how">${esc(e.how)}</div>` : ''}
       ${e.miss ? `<div class="warn">${esc(e.miss)}</div>` : ''}
       ${e.tip ? `<div class="gate ok">${esc(e.tip)}</div>` : ''}</div></div>
-    <div class="where"><span class="jn">#${e.n}</span></div></li>`;
+    <div class="where"><span class="jn">#${e.n}</span>
+      <div class="links">${mapToggle(e.key, 'Map', e.spots.length)}${!e.spots.length && e.pd ? `<a class="lk map" href="https://pindrop.gg/hollow-knight-silksong/map?marker=${esc(e.pd)}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div></div>
+    ${state.maps.has(e.key) && e.spots.length ? mapPanel(e.key, journalSpots(e), { label: `Where ${e.name} lives`, pd: e.pd,
+      legend: e.spots.some(x => x[3]) ? '<span class="map-legend"><i class="lg"></i>exact spot<i class="lg near"></i>entrance of a room not on the map</span>' : '',
+      note: `Each dot is one ${e.name} where the game places it${e.spotsMore ? ` (the first ${e.spots.length} of ${e.spots.length + e.spotsMore})` : ''}. Rooms with one are highlighted; hover a dot or room for its name.${e.spots.some(x => x[3]) ? ' Some of its rooms are not on the game’s map (arenas, memories), so a hollow dot marks where you enter them.' : ''}` }) : ''}</li>`;
 }
 
 function renderJournal(m) {
@@ -1215,6 +1221,82 @@ function journalPlaces(e) {
   return `<div class="place sm jpl">${e.places.map(r => `<a class="pl-r" href="#areas" data-area="${esc(r)}" title="Everything in ${esc(r)}">${esc(r)}</a>`).join('')}${e.more ? `<span class="pl-d">+${e.more} more</span>` : ''}</div>`;
 }
 
+/* ---------- the game's own map, drawn from its room outlines ---------- */
+// MAPROOMS.rooms: {Room: [centre x, centre y, width, height, region index]} from the pause map (Game_Map_Hornet);
+// spots are placed the way the game places Hornet on it (GameMap.GetMapPosition).
+const MAPD = typeof MAPROOMS !== 'undefined' ? MAPROOMS : null;
+let mapAll = null;
+function mapBounds() {
+  if (!mapAll) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const r of Object.values(MAPD.rooms)) {
+      x0 = Math.min(x0, r[0] - r[2] / 2); x1 = Math.max(x1, r[0] + r[2] / 2); y0 = Math.min(y0, r[1] - r[3] / 2); y1 = Math.max(y1, r[1] + r[3] / 2);
+    }
+    mapAll = [x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5];
+  }
+  return mapAll;
+}
+function regionOfRoom(room) {
+  const r = MAPD && MAPD.rooms[room];
+  return r && r[4] >= 0 ? MAPD.regions[r[4]][0] : '';
+}
+// spots: [{x, y, cls, title}]. Fits the spots with some of the map around them, or shows the whole map.
+function miniMap(spots, wide, label, key) {
+  if (!MAPD) return '';
+  let x0, y0, x1, y1;
+  const view = key && state.mapView.get(key);
+  if (view) [x0, y0, x1, y1] = view;
+  else if (wide || !spots.length) [x0, y0, x1, y1] = mapBounds();
+  else {
+    x0 = Math.min(...spots.map(s => s.x)); x1 = Math.max(...spots.map(s => s.x));
+    y0 = Math.min(...spots.map(s => s.y)); y1 = Math.max(...spots.map(s => s.y));
+    const pad = Math.max(1.6, 0.18 * Math.max(x1 - x0, y1 - y0));
+    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+    const minW = 9, ratio = 1.6;
+    let w = Math.max(x1 - x0, minW), h = Math.max(y1 - y0, minW / ratio);
+    if (w / h < ratio) w = h * ratio; else h = w / ratio;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    x0 = cx - w / 2; x1 = cx + w / 2; y0 = cy - h / 2; y1 = cy + h / 2;
+  }
+  const w = x1 - x0, h = y1 - y0, u = Math.max(w, h);
+  const hot = new Set(spots.map(s => s.room).filter(Boolean));
+  const rects = Object.entries(MAPD.rooms).filter(([, r]) => r[0] + r[2] / 2 > x0 && r[0] - r[2] / 2 < x1 && r[1] + r[3] / 2 > y0 && r[1] - r[3] / 2 < y1)
+    .map(([n, r]) => `<rect${hot.has(n) ? ' class="hot"' : ''} x="${(r[0] - r[2] / 2).toFixed(3)}" y="${(-r[1] - r[3] / 2).toFixed(3)}" width="${r[2]}" height="${r[3]}"><title>${esc(n)}</title></rect>`).join('');
+  const big = u > 22;   // far out: smaller labels and dots
+  const fs = u * (big ? 0.019 : 0.032);
+  const labels = MAPD.regions.filter(([, x, y]) => x > x0 && x < x1 && y > y0 && y < y1)
+    .map(([n, x, y]) => `<text x="${x}" y="${-y}" font-size="${fs.toFixed(3)}">${esc(n)}</text>`).join('');
+  const r = u * (big ? 0.0062 : 0.011);
+  const dots = spots.map(s => `<g class="sp ${s.cls || ''}"><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('');
+  return `<svg class="minimap" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label || 'Map')}">
+    <g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
+}
+function mapPanel(key, spots, opts = {}) {
+  const wide = state.mapWide.has(key);
+  const byRoom = [];
+  spots.forEach(s => { const g = byRoom.find(x => x.room === s.room); if (g) g.n++; else if (s.room) byRoom.push({ room: s.room, n: 1 }); });
+  return `<div class="mapbox" data-mapfor="${esc(key)}">
+    ${miniMap(spots, wide, opts.label, key)}
+    <div class="map-foot">
+      <button type="button" class="seg-btn" data-mapwide="${esc(key)}" aria-pressed="${wide}">${wide ? 'Zoom to the spots' : 'Whole map'}</button>
+      ${state.mapView.has(key) ? `<button type="button" class="seg-btn" data-mapout="${esc(key)}">Zoom out</button>` : '<span class="map-tip">Click the map to zoom in</span>'}
+      ${opts.legend || ''}
+      ${opts.rooms === false ? '' : `<span class="map-rooms">${byRoom.slice(0, 12).map(g => `<span title="${esc(regionOfRoom(g.room))}">${esc(g.room)}${g.n > 1 ? ` ×${g.n}` : ''}</span>`).join('')}${byRoom.length > 12 ? `<span>+${byRoom.length - 12} more rooms</span>` : ''}</span>`}
+      ${opts.pd ? `<a class="lk map" href="https://pindrop.gg/hollow-knight-silksong/map?marker=${esc(opts.pd)}" target="_blank" rel="noopener">PinDrop ↗</a>` : ''}
+    </div>
+    <p class="map-note">${esc(opts.note || 'Dots are where the game places them in each room, on the game’s own map. Rooms with a dot are highlighted.')}</p></div>`;
+}
+function journalSpots(e) {
+  // a 4th value marks a room that is not on the game's map: the dot is its entrance (from PinDrop's pin)
+  return e.spots.map(([room, x, y, near]) => ({ room, x, y, cls: near ? 'near' : '', near: !!near,
+    title: `${e.name}: ${room}${regionOfRoom(room) ? ', ' + regionOfRoom(room) : ''}${near ? ' (room not on the game’s map: the dot is its entrance)' : ''}` }));
+}
+function mapToggle(key, label, has) {
+  if (!has || !MAPD) return '';
+  const open = state.maps.has(key);
+  return `<button type="button" class="lk map" data-maptoggle="${esc(key)}" aria-expanded="${open}">${open ? 'Hide map' : label || 'Map'}</button>`;
+}
+
 /* ---------- Void Masses ---------- */
 function voidRow(v) {
   const st = v.status ? 'done' : v.absent ? 'unknown' : 'missing';
@@ -1226,7 +1308,10 @@ function voidRow(v) {
       ${v.status || v.absent ? '' : gateLine(v)}
       <div class="how">${v.status ? 'Destroyed.' : v.absent ? 'Styx’s nest is already destroyed in Steel Soul, so this one never appears.'
         : !v.act3 ? 'Appears in this room in Act 3.' : v.seen ? 'You have been in this room in Act 3 and it is still there.' : 'You have not been in this room since Act 3 began.'}</div></div>
-    <div class="where"><code title="Room name in the game files">${esc(v.room)}</code></div></li>`;
+    <div class="where"><code title="Room name in the game files">${esc(v.room)}</code>
+      <div class="links">${mapToggle(v.key, 'Map', !!v.spot)}</div></div>
+    ${state.maps.has(v.key) && v.spot ? mapPanel(v.key, [{ x: v.spot[0], y: v.spot[1], room: v.room, cls: v.status ? 'done' : '', title: `Void Mass: ${v.room}` }], { label: 'Void Mass location', rooms: false,
+      note: 'The dot is this Void Mass on the game’s own map.' }) : ''}</li>`;
 }
 
 function renderVoid(m) {
@@ -1254,6 +1339,11 @@ function renderVoid(m) {
         ${je ? `<span class="fstat${je.status ? ' ok' : ''}">${je.status ? '✓' : '○'} Journal entry <i>${je.kills} / ${je.need} kills</i></span>` : ''}</div>
       <p class="fwait">${act3 ? `${list.filter(v => !v.status && !v.absent && v.seen).length} you have already passed are still standing; ${list.filter(v => !v.seen && !v.absent).length} rooms you have not been in during Act 3.`
         : 'Void Masses only appear in Act 3. This save is not there yet, so nothing can be destroyed now.'}</p></div>
+    ${MAPD && list.some(v => v.spot) ? `<div class="map-all">${mapToggle('void:all', 'Show all on the map', true)}</div>
+      ${state.maps.has('void:all') ? mapPanel('void:all', list.filter(v => v.spot && !v.absent).map(v => ({ x: v.spot[0], y: v.spot[1], room: v.room,
+        cls: v.status ? 'done' : v.seen ? '' : 'dim', title: `Void Mass: ${v.room}, ${v.status ? 'destroyed' : v.seen ? 'still standing' : 'not seen yet'}` })), { label: 'All Void Masses', rooms: false,
+        legend: '<span class="map-legend"><i class="lg"></i>still standing<i class="lg dim"></i>not seen in Act 3<i class="lg done"></i>destroyed</span>',
+        note: 'Every Void Mass on the game’s own map. Click to zoom in; each row below also has its own closer map.' }) : ''}` : ''}
     <p class="cat-note">All ${list.length} Void Masses from the game’s own rooms${m.perm === 1 ? ' (45 in Steel Soul, where Styx’s nest is already gone)' : ''}, grouped by the region the game’s map puts each room in, so a few border rooms sit under a neighbour. They do not come back once destroyed.</p>
     ${groups || '<p class="empty">All destroyed. Choose Everything to see them.</p>'}</section>`;
 }
@@ -2100,6 +2190,46 @@ function init() {
   });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
   $('#ledger').addEventListener('click', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    const mt = e.target.closest('[data-maptoggle], [data-mapwide], [data-mapout]');
+    if (svg && !mt) {   // zoom in 2x around the click
+      const key = svg.dataset.mapkey, [x0, y0, x1, y1] = svg.dataset.view.split(',').map(Number), b = svg.getBoundingClientRect();
+      const w = x1 - x0, h = y1 - y0, sc = Math.min(b.width / w, b.height / h);
+      const mx = x0 + (e.clientX - b.left - (b.width - w * sc) / 2) / sc, my = y1 - (e.clientY - b.top - (b.height - h * sc) / 2) / sc;
+      if (w < 2.5) return;
+      state.mapView.set(key, [mx - w / 4, my - h / 4, mx + w / 4, my + h / 4]);
+      const box = svg.closest('.mapbox'), y = box.getBoundingClientRect().top;
+      renderLedger(state.slots[state.active].model);
+      const again = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
+      if (again) window.scrollBy(0, again.getBoundingClientRect().top - y);
+      return;
+    }
+    if (mt && mt.dataset.mapout) {
+      const key = mt.dataset.mapout, v = state.mapView.get(key), whole = mapBounds();
+      const w = (v[2] - v[0]) * 2, h = (v[3] - v[1]) * 2, cx = (v[0] + v[2]) / 2, cy = (v[1] + v[3]) / 2;
+      if (w >= whole[2] - whole[0] && h >= whole[3] - whole[1]) state.mapView.delete(key);
+      else state.mapView.set(key, [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]);
+    }
+    if (mt) {
+      const key = mt.dataset.maptoggle || mt.dataset.mapwide || mt.dataset.mapout;
+      if (!mt.dataset.mapout) {
+        const set = mt.dataset.maptoggle ? state.maps : state.mapWide;
+        if (set.has(key)) set.delete(key); else set.add(key);
+        state.mapView.delete(key);
+      }
+      if (mt.dataset.mapout || mt.dataset.mapwide) {   // keep the map where it was on screen
+        const y0 = mt.closest('.mapbox').getBoundingClientRect().top;
+        renderLedger(state.slots[state.active].model);
+        const box = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
+        if (box) window.scrollBy(0, box.getBoundingClientRect().top - y0);
+        return;
+      }
+      const y = mt.getBoundingClientRect().top;
+      renderLedger(state.slots[state.active].model);
+      const again = document.querySelector(`[data-maptoggle="${CSS.escape(key)}"]`);
+      if (again) { window.scrollBy(0, again.getBoundingClientRect().top - y); again.focus({ preventScroll: true }); }
+      return;
+    }
     const j = e.target.closest('#jsort button');
     if (j) { state.jsort = j.dataset.s; try { localStorage.setItem('shk-jsort', state.jsort); } catch (err) {} renderLedger(state.slots[state.active].model); return; }
     const b = e.target.closest('#fishtier button');
