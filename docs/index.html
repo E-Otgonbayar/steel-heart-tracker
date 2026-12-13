@@ -5872,6 +5872,7 @@ function evaluate(save) {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+  shut: new Set(),
   record: null, achPrev: {}, fresh: new Set() };
 try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
 
@@ -5896,10 +5897,10 @@ function evalAchievements(m, record) {
   const R = (done, prog) => ({ done, prog: prog || null });
   const F = f => R(c.flag(f)), Q = q => R(c.quest(q));
   const rules = {
-    STEEL_SOUL_FULL: R(m.perm >= 1 && lace && m.total >= 100, `${Math.round(m.total)}% · ${m.perm >= 1 ? 'Steel Soul save' : 'not a Steel Soul save'}`),
+    STEEL_SOUL_FULL: R(m.perm >= 1 && finished && m.total >= 100, `${Math.round(m.total)}% · ${m.perm >= 1 ? 'Steel Soul save' : 'not a Steel Soul save'}`),
     STEEL_SOUL: R(m.perm >= 1 && finished),
-    COMPLETION: R(m.total >= 100 && lace, `${Math.round(m.total)}%`),
-    SPEED_COMPLETION: R(m.total >= 100 && lace && m.hours < 30 ? true : null, `${m.hours.toFixed(1)} h played`),
+    COMPLETION: R(m.total >= 100 && finished, `${Math.round(m.total)}%`),
+    SPEED_COMPLETION: R(m.total >= 100 && finished && m.hours < 30 ? true : null, `${m.hours.toFixed(1)} h played`),
     SPEEDRUN_1: R(finished && m.hours < 5 ? true : null, `${m.hours.toFixed(1)} h played`),
     FIRST_TOOL: R(n(plain) >= 1), ALL_TOOLS: R(n(plain) >= plain.length, `${n(plain)} / ${plain.length} tools`),
     FIRST_SILK_SKILL: R(n(skills) >= 1), ALL_SILK_SKILLS: R(n(skills) >= skills.length, `${n(skills)} / ${skills.length} silk skills`),
@@ -5966,25 +5967,45 @@ function showUpdate() {
 // earlier visits. Nothing leaves the browser. A save that suddenly lost many things or play time is treated as a
 // different save (another account's user1.dat, a restored backup) and starts fresh.
 const PROG_KEY = 'shk-progress';
-const progress = { base: {}, sid: Date.now() };
+const progress = { base: {}, rec: {}, sid: Date.now() };
+// open or closed state of a fold, by key, with a default when the user has not touched it
+const foldAttr = (key, dflt) => ` data-key="${key}"${state.open.has(key) || (dflt && !state.shut.has(key)) ? ' open' : ''}`;
 function snapOf(m) {
   const got = [...m.cats.flatMap(k => k.items), ...m.bosses].filter(i => i.status === true).map(i => i.key);
-  (m.ach || []).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
-  return { at: Date.now(), pct: Math.round(m.total), play: Math.round(m.c.num('playTime')), got };
+  // achievements as this save alone shows them: shared.dat is account-wide and would look like progress
+  evalAchievements(m, null).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
+  // A fingerprint: the game appends new tools, items and wishes to the end of these lists, so the first few names
+  // stay the same for one save over time and differ between two runs (two accounts' user1.dat).
+  const first = k => ((m.c.pd[k] && m.c.pd[k].savedData) || []).slice(0, 5).map(e => e.Name);
+  const fp = { t: first('Tools'), c: first('Collectables'), q: first('QuestCompletionData') };
+  return { at: Date.now(), pct: Math.round(m.total), play: Math.round(m.c.num('playTime')), got, fp };
 }
+const sameRun = (a, b) => !a || !b || ['t', 'c', 'q'].every(k => {
+  const x = a[k] || [], y = b[k] || [], n = Math.min(x.length, y.length);
+  return x.slice(0, n).join('|') === y.slice(0, n).join('|');
+});
 function trackProgress(slot) {
   if (state.sample || !slot || !slot.model) return null;
-  const id = slot.name, now = snapOf(slot.model);
+  const now = snapOf(slot.model), have = new Set(now.got);
   let db = {};
   try { db = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch (e) { db = {}; }
-  let rec = db[id] || { log: [] };
-  if (!(id in progress.base)) progress.base[id] = rec.last || null;      // how it stood when this visit began
-  let base = progress.base[id];
-  if (base) {
-    const have = new Set(now.got);
-    const lost = base.got.filter(k => !have.has(k)).length;
-    if (lost > 5 || now.play + 60 < base.play) { rec = { log: [] }; base = progress.base[id] = null; }
+  // Up to 4 saves can share a file name (user1.dat on two Steam accounts, a restored backup): keep each apart and
+  // continue the one this save fits (nothing much lost, no play time lost).
+  let recs = db[slot.name];
+  recs = Array.isArray(recs) ? recs : recs ? [recs] : [];
+  const fits = r => r && r.last && sameRun(r.last.fp, now.fp) && r.last.got.filter(k => !have.has(k)).length <= 5 && now.play + 60 >= r.last.play;
+  const prev = progress.rec[slot.name];
+  let rec = recs.find(r => prev && r.born === prev.born && fits(r))
+    || recs.filter(fits).sort((x, y) => y.last.at - x.last.at)[0];
+  if (!rec) {
+    rec = { born: now.at, log: [] };
+    recs = [rec, ...recs.sort((x, y) => ((y.last || {}).at || 0) - ((x.last || {}).at || 0))].slice(0, 4);
   }
+  if (!rec.born) rec.born = rec.last ? rec.last.at : now.at;
+  const key = slot.name + '|' + rec.born;
+  if (!(key in progress.base)) progress.base[key] = rec.last || null;      // how it stood when this visit began
+  progress.rec[slot.name] = rec;
+  const base = progress.base[key];
   const had = new Set(base ? base.got : []);
   const gained = base ? now.got.filter(k => !had.has(k)) : [];
   if (gained.length) {
@@ -5994,12 +6015,12 @@ function trackProgress(slot) {
     rec.log = rec.log.slice(-30);
   }
   rec.last = now;
-  db[id] = rec;
+  db[slot.name] = recs;
   try { localStorage.setItem(PROG_KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked: show this visit only */ }
   return { base, now, gained, log: rec.log.filter(e => e.sid !== progress.sid).reverse() };
 }
 
-const fmtPlay = sec => { const h = Math.floor(sec / 3600), mn = Math.round((sec % 3600) / 60); return h ? `${h} h ${String(mn).padStart(2, '0')} m` : `${mn} m`; };
+const fmtPlay = sec => { const t = Math.round(sec / 60), h = Math.floor(t / 60), mn = t % 60; return h ? `${h} h ${String(mn).padStart(2, '0')} m` : `${mn} m`; };
 const fmtWhen = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 function ago(t) {
   const d = (Date.now() - t) / 1000;
@@ -6031,11 +6052,11 @@ function renderSince(m) {
   if (!pr) return '';
   if (!pr.base) return `<div class="since first"><p class="fd"><b>Progress log is on.</b> This browser now remembers this save. Next time you open it, you’ll see here what you collected in between, session by session.</p></div>`;
   const log = pr.log;
-  const logHtml = log.length ? `<details class="since-log"><summary>Earlier sessions (${log.length})</summary><ol>${log.map(e => `<li>
+  const logHtml = log.length ? `<details class="since-log"${foldAttr('since-log')}><summary>Earlier sessions (${log.length})</summary><ol>${log.map(e => `<li>
       <span class="sl-when">${esc(fmtWhen(e.to))}</span>
       <span class="sl-bar" title="${e.pctTo}%"><i style="width:${(100 * e.pctTo / MAX_PCT).toFixed(1)}%"></i></span>
       <span class="sl-what"><b>+${e.gained.length}</b> · ${e.pctFrom}% → ${e.pctTo}%${e.playTo > e.playFrom ? ` · ${fmtPlay(e.playTo - e.playFrom)} played` : ''}</span>
-      <details class="sl-more"><summary>What</summary>${gainedList(m, e.gained, 30)}</details></li>`).join('')}</ol></details>` : '';
+      <details class="sl-more"${foldAttr('sl-' + e.sid)}><summary>What</summary>${gainedList(m, e.gained, 30)}</details></li>`).join('')}</ol></details>` : '';
   const played = pr.now.play - pr.base.play;
   if (!pr.gained.length) return `<div class="since quiet"><div class="since-head"><h3>Since last time</h3><span class="since-when">${esc(fmtWhen(pr.base.at))} · ${esc(ago(pr.base.at))}</span></div>
       <p class="fd">Nothing new on this save since then.${log[0] ? ` Last session (${esc(fmtWhen(log[0].to))}) you got ${log[0].gained.length} ${log[0].gained.length === 1 ? 'thing' : 'things'}, ${log[0].pctFrom}% → ${log[0].pctTo}%.` : ''}</p>${logHtml}</div>`;
@@ -6049,6 +6070,7 @@ function render() {
   const slot = state.slots[state.active];
   const m = slot.model;
   m.ach = evalAchievements(m, state.record);
+  SEARCH_IDX.delete(m);                            // achievement marks may have changed
   // Pop a notice for every achievement that appeared since the last read of this slot (live watching).
   const got = new Set(m.ach.filter(a => a.got).map(a => a.id));
   const ctx = slot.name + '|' + (state.record ? state.record.name : '');
@@ -6101,8 +6123,9 @@ function renderRail(m) {
     [full ? 'ok' : 'wait', `100% completion (${Math.round(m.total)} / 100)`, full
       ? `Enough for Steel Heart.${m.total < MAX_PCT ? ` ${MAX_PCT - Math.round(m.total)}% more exists if you want it all.` : ' Everything that counts is collected.'}`
       : `${100 - Math.round(m.total)}% to go. ${MAX_PCT}% exists (7% only in Act 3, 7% in Pharloom Bay), so you can leave out any ${spare}%.`],
-    [finished && full && m.perm === 1 ? 'ok' : 'wait', 'Finish the game at 100%',
+    [lace && full && m.perm === 1 ? 'ok' : 'wait', 'Finish the game at 100%',
       lace ? 'Sister of the Void is done on this save. Steel Heart unlocked if you were at 100% and alive at that moment.'
+        : finished && full ? 'An ending is on this save and it is at 100% now. If you were at 100% and alive when its credits rolled, Steel Heart is yours: open shared.dat to confirm. If not, finish an ending again at 100%.'
         : `Steel Heart pops on the completion screen of an ending that rolls the credits (see Endings) if you are at 100% and alive. ${act3 ? 'In Act 3 that is Lost Lace.' : full ? 'You are at 100% before Act 3, so the Weaver Queen ending (bind Grand Mother Silk) would award it now. Or go on to Act 3 and Lost Lace.' : 'Before Act 3 that means the Weaver Queen ending with everything outside Act 3 plus all of Pharloom Bay (nothing to spare); otherwise Lost Lace in Act 3.'}`],
   ];
   const sh = m.ach && m.ach.find(a => a.id === 'STEEL_SOUL_FULL');
@@ -6173,8 +6196,8 @@ function matches(it) {
 const fold = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'`]/g, '')
   .toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
 function hit(hay) {
-  const h = fold(hay);
-  return fold(state.q).split(' ').filter(Boolean).every(w => h.includes(w));
+  const h = fold(hay), words = fold(state.q).split(' ').filter(Boolean);
+  return words.length > 0 && words.every(w => h.includes(w));
 }
 
 // Everything the search box can jump to: items, bosses, endings, achievements and the sections themselves.
@@ -6274,6 +6297,7 @@ function renderSuggest() {
   $('#q').setAttribute('aria-activedescendant', sug.active >= 0 ? 'qo-' + sug.active : '');
 }
 function closeSuggest() {
+  sug.list = []; sug.active = -1;
   $('#qlist').hidden = true;
   $('#q').setAttribute('aria-expanded', 'false');
   $('#q').removeAttribute('aria-activedescendant');
@@ -6310,6 +6334,8 @@ function goTo(e) {
   $('#q').blur();
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   if (e.kind === 'item') { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 }
 
 const rowId = it => 'it-' + String(it.key || it.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
@@ -6428,7 +6454,7 @@ function placeTag(str, small) {
 
 // The regions a place belongs to: "Sinner's Road" and "Sinner’s Road" are one, "Coral Tower memory" is in the
 // Sands of Karak, and an item listed in several regions shows in each.
-const AREA_ALIAS = { 'coral tower': 'Sands of Karak', voltnest: 'Sands of Karak', 'open sea': 'Pharloom Bay', 'reelers raft': 'Pharloom Bay' };
+const AREA_ALIAS = { 'coral tower': 'Sands of Karak', voltnest: 'Sands of Karak', 'open sea': 'Pharloom Bay', 'reelers raft': 'Pharloom Bay', shakra: 'The Marrow' };
 function regionsOf(str) {
   const p = splitPlace(str);
   if (!p) return [];
@@ -6516,6 +6542,7 @@ function openArea(name, near) {
   renderLedger(state.slots[state.active].model);
   showTab('areas');
   const d = $('#area-detail');
+  if (d && !near) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); }
   if (d) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: near ? 'nearest' : 'start' });
 }
 
@@ -6554,8 +6581,9 @@ function purchasesOf(it) {
     if ((x = st.match(RE_STEP_BUY))) add(x[2], x[3], x[1], st, true);
     if ((x = st.match(RE_STEP_PAY))) add(x[1], x[2], '', st, true);
   });
-  const alt = /Act 3/.test(how) && how.match(/([A-Z][\w’']+) sells (?:it|one)\b[^.()]*?(?:for (\d+))?[^.()]*/);
-  if (alt && out[0]) out[0].alt = { merchant: alt[1], price: Number(alt[2]) || out[0].price };
+  const alt = /Act 3/.test(how) && how.match(/([A-Z][\w’']+) sells (?:it|one)\b([^.()]*)/);
+  if (alt && out[0]) { const pr = (alt[2] || '').match(/for (\d+)/); out[0].alt = { merchant: alt[1], price: pr ? Number(pr[1]) : out[0].price }; }
+  if (out[0] && /In Act 3 (?:it|they) lies?\b/.test(how)) out[0].act3Free = true;     // e.g. Weighted Belt: on Mort's body
   return out;
 }
 
@@ -6565,6 +6593,7 @@ function shopList(m) {
   const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
   const entries = [];
   m.cats.forEach(k => k.items.forEach(it => purchasesOf(it).forEach(p => {
+    if (act3 && p.act3Free) return;                  // a free pickup by then, not a purchase
     const use = act3 && p.alt ? { ...p, merchant: p.alt.merchant, price: p.alt.price, movedFrom: p.merchant } : p;
     entries.push({ ...use, it, done: it.status === true, ready: !!it.ready });
   })));
@@ -6602,6 +6631,7 @@ function renderShops(m) {
       <div class="buy-main">${focusLink(e.it, e.it.name)}${e.what && e.what !== e.it.name ? ` <span class="rmeta">${esc(e.what)}</span>` : ''}
         ${e.craftmetal ? `<span class="chip">+ ${e.craftmetal} Craftmetal</span>` : ''}
         ${e.done ? '<div class="gate">Bought</div>' : gateLine(e.it)}
+        ${e.act3Free && !e.done ? '<div class="req">Free in Act 3: it lies on the merchant’s body.</div>' : ''}
         ${e.movedFrom ? `<div class="req">In Act 3 ${esc(e.merchant)} sells this instead of ${esc(e.movedFrom)}.</div>` : e.alt && !e.done ? `<div class="req">In Act 3 ${esc(e.alt.merchant)} sells it${e.alt.price !== e.price ? ` for ${fmt(e.alt.price)}` : ''}.</div>` : ''}</div>
       <span class="price">${fmt(e.price)}</span></li>`;
   const card = mc => {
@@ -6699,7 +6729,7 @@ function renderFocus(m) {
     const done = m.route.filter(r => r.status).length;
     cards.push(`<div class="fcard"><h3>Next on the main route <span class="fcount">${done} / ${m.route.length}</span></h3>
       ${next ? `<p class="ft">${esc(next.title)}</p><p class="fd">${esc(next.what || '')}</p>` : '<p class="ft">Main route complete</p>'}
-      <details class="route"><summary>See the whole route</summary><ol>${m.route.map(r =>
+      <details class="route"${foldAttr('route')}><summary>See the whole route</summary><ol>${m.route.map(r =>
         `<li class="${r.status ? 'rdone' : r === next ? 'rnext' : ''}">${esc(r.title)}</li>`).join('')}</ol></details></div>`);
   }
 
@@ -6850,7 +6880,7 @@ function catSection(k) {
     body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
   }
   if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined' && !state.q) {
-    const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fold"><summary>${esc(title)}</summary><div class="gbody">
+    const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fold"${foldAttr('fold' + key)}><summary>${esc(title)}</summary><div class="gbody">
       <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
     body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
   }
@@ -6887,11 +6917,12 @@ function renderLedger(m) {
     ${mainRows.length ? `<ul class="items">${mainRows.map(bossRow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
     <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
     ${heartRows.length ? `<ul class="items">${heartRows.map(bossRow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`,
-    reqN.length - reqD);
+    todo(base));                                  // every boss still to beat on this tab (the tally above says how many are required)
   add('bosses', `<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
     <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
-    <ul class="items">${ENDINGS.filter(e => !state.q || matches({ name: e.name, how: e.how })).map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
+    <ul class="items">${ENDINGS.filter(e => matches({ name: e.name, how: e.how, status: !!(m.endingsBits & e.bit) })).map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`,
+    ENDINGS.filter(e => !(m.endingsBits & e.bit)).length);
   const bayRows = bay.filter(bossMatch);
   add('bay', `<section class="cat" id="baybosses"><div class="cat-head"><h2>Pharloom Bay bosses</h2>
     <span class="tally"><b>${bay.filter(b => b.status).length}</b> / ${bay.length} beaten · not part of completion</span></div>
@@ -6936,8 +6967,16 @@ function renderLedger(m) {
   add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
+  const ae = document.activeElement;
+  let refocus = null;
+  if (ae && ae !== document.body && (ae.closest('#ledger') || ae.closest('#tabs'))) {
+    const tag = ae.tagName.toLowerCase() + (ae.classList[0] ? '.' + CSS.escape(ae.classList[0]) : '');
+    const attr = ['data-area', 'data-tab', 'data-tier', 'data-key', 'data-goto'].find(x => ae.hasAttribute(x));
+    refocus = ae.id ? '#' + CSS.escape(ae.id) : attr ? `${tag}[${attr}="${CSS.escape(ae.getAttribute(attr))}"]` : null;
+  }
   $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
   $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
+  if (refocus) { const el = document.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
   $('#tabs').classList.toggle('searching', !!state.q);
   updateCount();
   scrollTabIntoView();
@@ -6991,8 +7030,8 @@ function renderFishing(m, rk) {
   const steps = [['Get the Linecaster', fx.linecaster], ['Cast and reel', fx.basics], ['Hand them in', fx.board], ['Lures', fx.lures], ['The Reeler’s Memento', fx.memento]]
     .filter(([, t]) => t).map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('');
   const guide = state.q ? '' : `<div class="fishguide">
-    <details class="guide fold" ${n === 0 ? 'open' : ''}><summary>How to fish, step by step</summary><div class="gbody"><ol class="gsteps">${steps}</ol></div></details>
-    <details class="guide fold"><summary>Tips for rare catches</summary><div class="gbody"><ul class="gsteps">${fishTips().map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details></div>`;
+    <details class="guide fold"${foldAttr('fish-how', n === 0)}><summary>How to fish, step by step</summary><div class="gbody"><ol class="gsteps">${steps}</ol></div></details>
+    <details class="guide fold"${foldAttr('fish-tips')}><summary>Tips for rare catches</summary><div class="gbody"><ul class="gsteps">${fishTips().map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details></div>`;
 
   // Where to fish next: areas ranked by how many missing species you can catch there now.
   const areas = {};
@@ -7194,6 +7233,7 @@ const HandleStore = {
     try {
       const db = await this.open();
       db.transaction('handles', 'readwrite').objectStore('handles').put(handles, 'last');
+      if (canPickHandles) setTimeout(reopenLabel, 50);
     } catch (e) { /* storage blocked: nothing to remember */ }
   },
   async load() {
@@ -7207,14 +7247,18 @@ const HandleStore = {
   },
 };
 
-async function setupReopen() {
-  if (!canPickHandles) return;
+async function reopenLabel() {
   const hs = await HandleStore.load();
-  if (!hs || !hs.length) return;
   const btn = $('#reopen');
+  if (!hs || !hs.length) { btn.hidden = true; return; }
   btn.textContent = `Reopen ${hs.map(h => h.name).join(', ')}`;
   btn.hidden = false;
-  btn.addEventListener('click', async () => {
+}
+async function setupReopen() {
+  if (!canPickHandles) return;
+  await reopenLabel();
+  $('#reopen').addEventListener('click', async () => {
+    const hs = (await HandleStore.load()) || [];
     const ok = [];
     for (const h of hs) {
       try {
@@ -7285,9 +7329,10 @@ function init() {
   $('#scale').addEventListener('mouseover', showTip);
   $('#scale').addEventListener('focusin', showTip);
   $('#scale').addEventListener('mouseleave', showTip);
-  $('#scale').addEventListener('focusout', showTip);
+  $('#scale').addEventListener('focusout', e => showTip({ target: e.relatedTarget && $('#scale').contains(e.relatedTarget) ? e.relatedTarget : document.body }));
   const scaleRO = new ResizeObserver(() => fitScale());
   scaleRO.observe($('#scale'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitScale());
   // "/" jumps to search, Esc clears it.
   if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search, then Enter to jump (press / to start)';
   else if (matchMedia('(max-width: 640px)').matches) $('#q').placeholder = 'Search';
@@ -7304,6 +7349,7 @@ function init() {
       e.preventDefault();
     } else if (e.key === 'Enter') {
       e.preventDefault();
+      if (!$('#q').value.trim()) return;
       if (!sug.list.length && $('#q').value.trim()) sug.list = suggest($('#q').value.trim());
       if (sug.list.length) goTo(sug.list[Math.max(0, sug.active)]);
     } else if (e.key === 'Escape') {
@@ -7375,8 +7421,8 @@ function init() {
   // Remember which guides are open across re-renders (filter, search, live updates)
   $('#ledger').addEventListener('toggle', e => {
     const d = e.target;
-    if (!d.classList || !d.classList.contains('guide')) return;
-    if (d.open) state.open.add(d.dataset.key); else state.open.delete(d.dataset.key);
+    if (!d.tagName || d.tagName !== 'DETAILS' || !d.dataset.key) return;
+    if (d.open) { state.open.add(d.dataset.key); state.shut.delete(d.dataset.key); } else { state.open.delete(d.dataset.key); state.shut.add(d.dataset.key); }
   }, true);
   // "What to focus on" links: open that item's guide and scroll to it
   $('#ledger').addEventListener('click', e => {
