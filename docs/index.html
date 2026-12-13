@@ -8220,7 +8220,7 @@ function init() {
   let touch = null;
   $('#ledger').addEventListener('touchstart', e => {
     const t = e.touches[0];
-    touch = e.touches.length === 1 && !e.target.closest('input, textarea, select, .tabs, .track, pre, .scroll') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+    touch = e.touches.length === 1 && !e.target.closest('input, textarea, select, .tabs, .track, pre, .scroll, .minimap') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
   }, { passive: true });
   $('#ledger').addEventListener('touchend', e => {
     if (!touch) return;
