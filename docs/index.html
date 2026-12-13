@@ -273,6 +273,56 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
 }
 @media (prefers-reduced-motion: reduce) { .item.fresh { animation: none; background: var(--brass-soft); } }
 
+/* ---------- tabs ---------- */
+.tabs { flex: 1 0 100%; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: -2px 0 4px;
+  border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 0; background: none; color: var(--muted); font: 600 14px/1 var(--body); padding: 10px 12px 11px;
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 40px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--thread); }
+.tab-n { display: inline-block; margin-left: 6px; min-width: 20px; padding: 2px 6px; border-radius: 999px; font-size: 11px;
+  background: var(--line); color: var(--ink); text-align: center; }
+.tabs.searching .tab { opacity: .45; }
+.tabpane > .cat:first-child, .tabpane > .focus:first-child { margin-top: 18px; }
+
+/* ---------- fishing ---------- */
+.fishhead { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 16px 18px 12px; margin-top: 12px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 22px; align-items: center; }
+.fh-num b { font-family: var(--body); font-weight: 600; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fh-num span { display: block; color: var(--muted); font-size: 12px; }
+.fh-bar { position: relative; padding-bottom: 46px; }
+.bar.big { height: 10px; border-radius: 5px; }
+.ms-list { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 0; }
+.ms { position: absolute; top: -2px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 92px; }
+.ms:last-child { transform: translateX(-88%); align-items: flex-end; }
+.ms-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+.ms.got .ms-dot { border-color: var(--brass); background: var(--brass); }
+.ms-l { margin-top: 6px; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.25; }
+.ms:last-child .ms-l { text-align: right; }
+.ms.got .ms-l { color: var(--ink); }
+.fh-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.fstat { color: var(--muted); }
+.fstat.ok { color: var(--ink); }
+.fstat i { font-style: normal; color: var(--muted); font-size: 12px; }
+.fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--brass-soft); font-size: 13px; }
+.fishguide { display: grid; gap: 8px; margin-top: 12px; }
+.guide.fold > summary { font-weight: 600; }
+.fgrid.spots .fcard h3 { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); font-family: var(--display); }
+.fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.fishlist-head .sub-h { margin: 0; }
+ul.spots { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+ul.spots li { padding: 2px 0; }
+ul.spots b { display: inline-block; min-width: 38px; font-variant-numeric: tabular-nums; }
+ul.spots .sa { color: var(--muted); margin-right: 4px; }
+@media (max-width: 640px) {
+  .fishhead { grid-template-columns: minmax(0, 1fr); }
+  .ms { width: 40px; }
+  .ms-t { display: none; }
+  .fh-bar { padding-bottom: 28px; }
+  .fgrid.spots { grid-template-columns: minmax(0, 1fr); }
+}
+
 </style>
 </head>
 <body>
@@ -346,6 +396,7 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
     </aside>
     <main>
       <div class="tools-bar">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
         <div class="seg" id="filter" role="group" aria-label="Show">
           <button type="button" data-f="missing" aria-pressed="true">To do</button>
           <button type="button" data-f="all" aria-pressed="false">Everything</button>
@@ -469,7 +520,7 @@ const SaveReader = (() => {
   return { read };
 })();
 
-const REELBUGS = [{"key":"reelbugs:Reelbug Mosquito Spit Larva","item":"Reelbug Mosquito Spit Larva","name":"Spit Squittle","tier":0,"region":"Aqueduct","hint":"Within once flowing waters turned sick and stagnant.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Swamp Aqueduct High",38.5],["Swamp Aqueduct Low",33.3]]},{"key":"reelbugs:Reelbug Tar Slug","item":"Reelbug Tar Slug","name":"Lavaslig","tier":0,"region":"Docks","hint":"Near steel structures, built to mine blazing stone.","lure":"Lava","difficulty":"Easy","size":"Small","spots":[["Lava Dock Low",28.6],["Lava Dock Mid",26.3],["Lava Dock High",20.0],["Lava",11.1],["Lava Fields Left",5.6]]},{"key":"reelbugs:Reelbug Bone Urchin","item":"Reelbug Bone Urchin","name":"Skurklin","tier":0,"region":"Far Fields","hint":"Across cindered fields at Pharloom's base.","lure":"Lava","difficulty":"Easy","size":"Small","spots":[["Lava Fields Right",23.8],["Lava Fields_Mid",23.8],["Lava Fields Left",13.9],["Lava",11.1]]},{"key":"reelbugs:Reelbug Redleaf","item":"Reelbug Redleaf","name":"Greyleaf","tier":0,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Greymoor High",28.6],["Greymoor Low",26.7],["Greymoor Craw",20.8],["Greymoor Wisp",8.7]]},{"key":"reelbugs:Reelbug Greyrag","item":"Reelbug Greyrag","name":"Raggle","tier":0,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Greymoor Low",33.3],["Greymoor High",28.6],["Greymoor Craw Room",20.8],["Greymoor Craw",20.8]]},{"key":"reelbugs:Reelbug Seahorse","item":"Reelbug Seahorse","name":"Sorsha","tier":0,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Normal","size":"Large","spots":[["Bay Kelp Entrance",21.7],["Bay Kelp Upper",20.8],["Bay Kelp West",19.6],["Bay Kelp Lower",18.9],["Bay Kelp East",16.9]]},{"key":"reelbugs:Reelbug Bone Worm Tiny","item":"Reelbug Bone Worm Tiny","name":"Chask","tier":0,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Moss Crawl",29.6],["Lava Marrow Right",22.2],["Lava Marrow Left",14.3],["Lava Marrow Weave",13.6],["Lava Fields Left",11.1]]},{"key":"reelbugs:Reelbug Bone Basic","item":"Reelbug Bone Basic","name":"Marrowmunda","tier":0,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Easy","size":"Medium","spots":[["Lava Marrow Left",28.6],["Lava",11.1],["Lava Marrow Right",11.1],["Lava Dock High",7.5]]},{"key":"reelbugs:Reelbug Moss","item":"Reelbug Moss","name":"Mosspuggle","tier":0,"region":"Moss","hint":"In vibrant moss, far from these waters.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Moss Crawl",22.2],["Moss",19.4],["Moss Weave",16.7],["Bonegrave",12.8]]},{"key":"reelbugs:Reelbug Dragonfly","item":"Reelbug Dragonfly","name":"Pendralin","tier":0,"region":"Moss","hint":"In vibrant moss, far from these waters.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Moss Weave Low",36.4],["Moss",32.3],["Moss Weave",27.8],["Bonegrave",25.6],["Memorium Verdania",23.8]]},{"key":"reelbugs:Reelbug Iceshard","item":"Reelbug Iceshard","name":"Okara-kara","tier":0,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Peak Low",45.5],["Peak Mid",34.8],["Peak Core",20.8],["Peak High",11.8]]},{"key":"reelbugs:Reelbug Pondskater","item":"Reelbug Pondskater","name":"Pondpollo","tier":0,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Shellwood Low",37.0],["Memorium Shellwood",34.8],["Shellwood Under",34.5]]},{"key":"reelbugs:Reelbug Stick Insect","item":"Reelbug Stick Insect","name":"Splinterswim","tier":0,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Shellwood Under",34.5],["Shellwood High",28.6],["Memorium Shellwood",21.7],["Shellwood Low",7.4]]},{"key":"reelbugs:Reelbug Scuttler","item":"Reelbug Scuttler","name":"Scutter","tier":0,"region":"Sinners Road","hint":"Cast beside the many cages.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Greymoor Wisp",34.8],["Slab",20.0],["Memorium Shellwood",17.4],["Shellwood Under",17.2],["Moss Weave",13.9]]},{"key":"reelbugs:Reelbug Coralnut","item":"Reelbug Coralnut","name":"Crust Urchin","tier":0,"region":"Slab","hint":"In the fortress prison, where crust meets stone.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Slab",40.0]]},{"key":"reelbugs:Reelbug Swamp Worm","item":"Reelbug Swamp Worm","name":"Morg","tier":0,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Swamp Sinners Mid",35.7],["Swamp Sinners High",29.4],["Swamp Bilewater Pens Outer",21.7],["Swamp Sinners Low",18.2],["Swamp Bilewater Low",18.2],["Swamp Bilewater High",17.9]]},{"key":"reelbugs:Reelbug Mosquito Larva","item":"Reelbug Mosquito Larva","name":"Squittle","tier":0,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Swamp Bilewater Low",36.4],["Swamp Bilewater High",35.7],["Swamp Bilewater Weavehome",27.6],["Swamp Bilewater Pens Outer",13.0]]},{"key":"reelbugs:Reelbug Cucumber","item":"Reelbug Cucumber","name":"Cuegong","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Bay Mansion",28.2],["Bay Pillars",25.0]]},{"key":"reelbugs:Reelbug Urchin","item":"Reelbug Urchin","name":"Salt Urchin","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Clam",32.3],["Bay Tavern",30.3]]},{"key":"reelbugs:Reelbug Sea Crab","item":"Reelbug Sea Crab","name":"Sea Criggle","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Clam",32.3],["Bay Town",16.1]]},{"key":"reelbugs:Reelbug Hermit Basic","item":"Reelbug Hermit Basic","name":"Shell Hermit","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Reef Left",52.6],["Bay Reef Mid",29.6],["Bay Reef Right",19.0]]},{"key":"reelbugs:Reelbug Sea Slug","item":"Reelbug Sea Slug","name":"Slig","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Left",38.5],["Bay Town",32.3],["Bay Tavern",30.3],["Swamp Bilewater Weavehome Salt",22.7],["Bay Twins",22.2],["Bay Kelp Entrance",21.7]]},{"key":"reelbugs:Reelbug Spindle","item":"Reelbug Spindle","name":"Spindlefin","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Twins",27.8],["Bay Pillars",25.0],["Bay Tavern",15.2]]},{"key":"reelbugs:Reelbug Prawn Baby","item":"Reelbug Prawn Baby","name":"Squibble","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Fort Inside",40.0],["Bay Left",38.5],["Bay Fort",34.5],["Bay Town",32.3],["Bay Mansion",28.2],["Swamp Bilewater Weavehome Salt",22.7]]},{"key":"reelbugs:Reelbug Cauldron Bug","item":"Reelbug Cauldron Bug","name":"Smelg","tier":0,"region":"Understore","hint":"In smelting pools buried below the gilded capital.","lure":"Lava","difficulty":"Normal","size":"Small","spots":[["Lava Cauldron Core",29.4],["Lava Cauldron",13.2]]},{"key":"reelbugs:Reelbug Redwing","item":"Reelbug Redwing","name":"Whitewing","tier":0,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Normal","size":"Small","spots":[["White Lake Descent",40.0],["Shakra Master Cave Outer",35.3],["Sprintmaster Cave",27.8],["White Lake",22.7],["Shakra Master Cave",11.1]]},{"key":"reelbugs:Reelbug Gourd","item":"Reelbug Gourd","name":"Gorrag","tier":1,"region":"Aqueduct","hint":"Within once flowing waters turned sick and stagnant.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Swamp Aqueduct High",23.1],["Swamp Aqueduct Low",20.8]]},{"key":"reelbugs:Reelbug Gold Spindle","item":"Reelbug Gold Spindle","name":"Gildspindle","tier":1,"region":"Citadel","hint":"Atop the grand citadel, in waters flowing fast.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Citadel Towers High",30.3],["Citadel Towers Low",28.6]]},{"key":"reelbugs:Reelbug Blue Prawn","item":"Reelbug Blue Prawn","name":"Plasmified Squibble","tier":1,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Mansion Basement",50.0],["Bay Raft",35.7],["Bay Blue Island Left",33.3],["Bay Treasure Island",29.4],["Bay Blue Island Right",27.6],["Bay Blue Island Basement",26.3]]},{"key":"reelbugs:Reelbug Chunky","item":"Reelbug Chunky","name":"Squarb","tier":1,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Greymoor Craw Room",41.7],["Greymoor Craw",41.7],["Greymoor Low",3.3]]},{"key":"reelbugs:Reelbug Kelp Jelly","item":"Reelbug Kelp Jelly","name":"Laoma","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Bay Kelp West",19.6],["Bay Kelp East",16.9],["Bay Kelp Upper",8.3],["Bay Kelp Lower",7.5],["Bay Kelp Entrance",4.3]]},{"key":"reelbugs:Reelbug Worm","item":"Reelbug Worm","name":"Lydra","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Kelp Entrance",21.7],["Bay Kelp Upper",20.8],["Bay Kelp Lower",18.9],["Bay Kelp East",16.9],["Bay Kelp West",9.8]]},{"key":"reelbugs:Reelbug Jelly","item":"Reelbug Jelly","name":"Sea Gel","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Kelp Upper",20.8],["Bay Kelp East",13.6],["Bay Kelp West",9.8],["Bay Kelp Lower",9.4]]},{"key":"reelbugs:Reelbug Deep Worm","item":"Reelbug Deep Worm","name":"Plasmamor","tier":1,"region":"Kelp Caves Plasmified","hint":"In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Kelp Lower",15.1],["Bay Kelp Deep",13.6],["Bay Kelp West",9.8],["Bay Kelp East",8.5],["Bay Kelp Entrance",6.5],["Bay Kelp Upper",6.3]]},{"key":"reelbugs:Reelbug Bone Worm","item":"Reelbug Bone Worm","name":"Borne","tier":1,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Hard","size":"Medium","spots":[["Lava Marrow Right",22.2],["Lava Marrow Left",17.9],["Lava Marrow Weave",13.6],["Lava",11.1],["Lava Dock High",7.5]]},{"key":"reelbugs:Reelbug Rock","item":"Reelbug Rock","name":"Chuttle","tier":1,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Normal","size":"Medium","spots":[["Lava Marrow Weave",22.7],["Lava Dock Mid",21.1],["Lava Dock Low",14.3],["Lava Fields Left",13.9],["Lava Dock High",12.5]]},{"key":"reelbugs:Reelbug Iceflake","item":"Reelbug Iceflake","name":"Mneminite","tier":1,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Peak High",39.2],["Peak Mid",21.7],["Peak Core",20.8],["Peak Low",9.1]]},{"key":"reelbugs:Reelbug Kite","item":"Reelbug Kite","name":"Mandara","tier":1,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Shellwood High",28.6],["Shellwood Low",18.5]]},{"key":"reelbugs:Reelbug Mucklip","item":"Reelbug Mucklip","name":"Mucklip","tier":1,"region":"Sinners Road","hint":"Cast beside the many cages.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Swamp Sinners Low",30.3],["Swamp Sinners Mid",28.6],["Swamp Sinners High",23.5],["Swamp Bilewater Low",10.9]]},{"key":"reelbugs:Reelbug Muckbaby","item":"Reelbug Muckbaby","name":"Scradlug","tier":1,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Swamp Bilewater Pens",62.5],["Swamp Bilewater Pens Outer",26.1]]},{"key":"reelbugs:Reelbug Hermit Point","item":"Reelbug Hermit Point","name":"Cone Hermit","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Bay Reef Right",47.6],["Bay Reef Mid",29.6],["Bay Reef Left",21.1]]},{"key":"reelbugs:Reelbug Hermit Pod","item":"Reelbug Hermit Pod","name":"Pod Hermit","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Reef Right",23.8],["Bay Reef Mid",18.5],["Bay Reef Left",15.8]]},{"key":"reelbugs:Reelbug Red Crab","item":"Reelbug Red Crab","name":"Red Grendis","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Bay Treasure Island",29.4],["Bay Pillars",25.0],["Bay Clam",16.1]]},{"key":"reelbugs:Reelbug Shardswimmer","item":"Reelbug Shardswimmer","name":"Shardfin","tier":1,"region":"Understore","hint":"In smelting pools buried below the gilded capital.","lure":"Lava","difficulty":"Normal","size":"Medium","spots":[["Lava Cauldron Core",29.4],["Lava Fields Right",23.8],["Lava Fields_Mid",23.8],["Lava Cauldron",13.2]]},{"key":"reelbugs:Reelbug Cloverleaf","item":"Reelbug Cloverleaf","name":"Greenleaf","tier":1,"region":"Verdania","hint":"Once alive in green caves lost to time. Could it still exist?","lure":null,"difficulty":"Normal","size":"Small","spots":[["Memorium Verdania",47.6]]},{"key":"reelbugs:Reelbug White Flit","item":"Reelbug White Flit","name":"Fleur","tier":1,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["White Lake",45.5],["White Lake Descent",20.0]]},{"key":"reelbugs:Reelbug Angel","item":"Reelbug Angel","name":"Engel","tier":2,"region":"Citadel","hint":"Atop the grand citadel, in waters flowing fast.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Citadel Towers High",24.2],["Citadel Towers Low",8.6]]},{"key":"reelbugs:Reelbug Grand Jelly","item":"Reelbug Grand Jelly","name":"Grand Sea Gel","tier":2,"region":"Deep Cave","hint":"They wait in the dark at the sea's deepest depth.","lure":null,"difficulty":"Normal","size":"Large","spots":[["Bay Kelp Deep",22.7]]},{"key":"reelbugs:Reelbug Deep Fly","item":"Reelbug Deep Fly","name":"Lady's Veil","tier":2,"region":"Deep Cave","hint":"They wait in the dark at the sea's deepest depth.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Bay Kelp Deep",36.4]]},{"key":"reelbugs:Reelbug Rock Glow","item":"Reelbug Rock Glow","name":"Gem Chuttle","tier":2,"region":"Docks","hint":"Near steel structures, built to mine blazing stone.","lure":"Lava","difficulty":"Hard","size":"Medium","spots":[["Lava Dock Low",28.6],["Lava Dock Mid",13.2],["Lava",11.1],["Lava Marrow Weave",4.5]]},{"key":"reelbugs:Reelbug Deep Jelly","item":"Reelbug Deep Jelly","name":"Plasmella","tier":2,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Easy","size":"Medium","spots":[["Bay Blue Island Right",24.1],["Bay Blue Island Left",13.3],["Bay Blue Island",10.7],["Bay Blue Island Basement",7.9]]},{"key":"reelbugs:Reelbug Blue Tock","item":"Reelbug Blue Tock","name":"Watertokk","tier":2,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Blue Island",35.7],["Bay Blue Island Left",20.0],["Bay Blue Island Right",13.8],["Bay Blue Island Basement",13.2]]},{"key":"reelbugs:Reelbug Blue Jelly","item":"Reelbug Blue Jelly","name":"Plasmified Gel","tier":2,"region":"Kelp Caves Plasmified","hint":"In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Easy","size":"Small","spots":[["Bay Kelp West",19.6],["Bay Kelp Lower",18.9],["Bay Kelp East",16.9],["Bay Kelp Entrance",10.9],["Bay Kelp Upper",10.4]]},{"key":"reelbugs:Reelbug Grand Iceflake","item":"Reelbug Grand Iceflake","name":"Mnemonodite","tier":2,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Easy","size":"Medium","spots":[["Peak Core",41.7],["Peak High",9.8]]},{"key":"reelbugs:Reelbug Sail","item":"Reelbug Sail","name":"Salornia","tier":2,"region":"Sprintmaster Cave","hint":"Through sparkling waters in the bones of an ancient beast.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Sprintmaster Cave",55.6]]},{"key":"reelbugs:Reelbug Goldsack","item":"Reelbug Goldsack","name":"Golsac","tier":2,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Swamp Bilewater High",14.3],["Swamp Aqueduct Low",8.3],["Swamp Aqueduct High",3.8],["Swamp Bilewater Low",1.8]]},{"key":"reelbugs:Reelbug Flit","item":"Reelbug Flit","name":"Flinnlin","tier":2,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Open Sea",100.0],["Bay Mansion",28.2],["Bay Raft",21.4],["Bay Fort",20.7],["Bay Treasure Island",5.9]]},{"key":"reelbugs:Reelbug Servitor","item":"Reelbug Servitor","name":"Servitor Lis","tier":2,"region":"Weave","hint":"Beside the moss, in a shrine of spiders.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Moss Weave Low",45.5],["Swamp Bilewater Weavehome Salt",36.4],["Swamp Bilewater Weavehome",34.5]]},{"key":"reelbugs:Reelbug Long Kite","item":"Reelbug Long Kite","name":"Floonid","tier":2,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Shakra Master Cave Outer",35.3],["White Lake Descent",32.0],["Shakra Master Cave",27.8],["White Lake",22.7]]},{"key":"reelbugs:Reelbug Wispcroak","item":"Reelbug Wispcroak","name":"Ooglig","tier":2,"region":"Wisp","hint":"Above the grey plains, in a grove grown thick.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Greymoor Wisp",43.5]]}];
+const REELBUGS = [{"key":"reelbugs:Reelbug Mosquito Spit Larva","item":"Reelbug Mosquito Spit Larva","name":"Spit Squittle","tier":0,"region":"Aqueduct","hint":"Within once flowing waters turned sick and stagnant.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Swamp Aqueduct High",38.5,"Putrified Ducts","Muck pool right of the Bellway"],["Swamp Aqueduct Low",33.3,"Putrified Ducts","Lower muck pools"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Tar Slug","item":"Reelbug Tar Slug","name":"Lavaslig","tier":0,"region":"Docks","hint":"Near steel structures, built to mine blazing stone.","lure":"Lava","difficulty":"Easy","size":"Small","spots":[["Lava Dock Low",28.6,"Deep Docks","Lava below Ballow's Diving Bell"],["Lava Dock Mid",26.3,"Deep Docks","Middle Docks lava, including the forge"],["Lava Dock High",20.0,"Far Fields","Lava where the Far Fields meet the Docks"],["Lava",11.1,"Deep Docks","Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"],["Lava Fields Left",5.6,"Far Fields","West Far Fields lava"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Bone Urchin","item":"Reelbug Bone Urchin","name":"Skurklin","tier":0,"region":"Far Fields","hint":"Across cindered fields at Pharloom's base.","lure":"Lava","difficulty":"Easy","size":"Small","spots":[["Lava Fields Right",23.8,"Far Fields","East Far Fields lava (Fourth Chorus arena)"],["Lava Fields_Mid",23.8,"Far Fields","Middle Far Fields lava"],["Lava Fields Left",13.9,"Far Fields","West Far Fields lava"],["Lava",11.1,"Deep Docks","Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Redleaf","item":"Reelbug Redleaf","name":"Greyleaf","tier":0,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Greymoor High",28.6,"Greymoor","Pools around Halfway Home"],["Greymoor Low",26.7,"Greymoor","Lower pools, first room past Bellhart's Greymoor exit"],["Greymoor Craw",20.8,"Greymoor","Craw Lake rooms, east Greymoor"],["Greymoor Wisp",8.7,"Wisp Thicket","Pool in the room by the giant bell"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Greyrag","item":"Reelbug Greyrag","name":"Raggle","tier":0,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Greymoor Low",33.3,"Greymoor","Lower pools, first room past Bellhart's Greymoor exit"],["Greymoor High",28.6,"Greymoor","Pools around Halfway Home"],["Greymoor Craw Room",20.8,"Greymoor","Craw Lake, the big lake in east Greymoor"],["Greymoor Craw",20.8,"Greymoor","Craw Lake rooms, east Greymoor"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Seahorse","item":"Reelbug Seahorse","name":"Sorsha","tier":0,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Normal","size":"Large","spots":[["Bay Kelp Entrance",21.7,"Drowned Depths","Pool where the Seaswimmer surfaces"],["Bay Kelp Upper",20.8,"Drowned Depths","Upper pools"],["Bay Kelp West",19.6,"Drowned Depths","Western caves"],["Bay Kelp Lower",18.9,"Drowned Depths","Lower caves, pool by the bench"],["Bay Kelp East",16.9,"Drowned Depths","Eastern caves"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Bone Worm Tiny","item":"Reelbug Bone Worm Tiny","name":"Chask","tier":0,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Moss Crawl",29.6,"Wormways","Pool in the long Craggler room west of Mosshome"],["Lava Marrow Right",22.2,"The Marrow","Lava one room east of the lift, toward the Docks"],["Lava Marrow Left",14.3,"The Marrow","Lava by the bone-carriage lift"],["Lava Marrow Weave",13.6,"Weavenest Atla","Lava pool on the nest's east side"],["Lava Fields Left",11.1,"Far Fields","West Far Fields lava"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Bone Basic","item":"Reelbug Bone Basic","name":"Marrowmunda","tier":0,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Easy","size":"Medium","spots":[["Lava Marrow Left",28.6,"The Marrow","Lava by the bone-carriage lift"],["Lava",11.1,"Deep Docks","Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"],["Lava Marrow Right",11.1,"The Marrow","Lava one room east of the lift, toward the Docks"],["Lava Dock High",7.5,"Far Fields","Lava where the Far Fields meet the Docks"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Moss","item":"Reelbug Moss","name":"Mosspuggle","tier":0,"region":"Moss","hint":"In vibrant moss, far from these waters.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Moss Crawl",22.2,"Wormways","Pool in the long Craggler room west of Mosshome"],["Moss",19.4,"Moss Grotto","Pool left of the starting room"],["Moss Weave",16.7,"Weavenest Atla","Lower nest pool"],["Bonegrave",12.8,"Bone Bottom","Bonegrave pool"]],"bait":["Druid’s Eyes"],"repel":[]},{"key":"reelbugs:Reelbug Dragonfly","item":"Reelbug Dragonfly","name":"Pendralin","tier":0,"region":"Moss","hint":"In vibrant moss, far from these waters.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Moss Weave Low",36.4,"Weavenest Atla","Pool beside the bench"],["Moss",32.3,"Moss Grotto","Pool left of the starting room"],["Moss Weave",27.8,"Weavenest Atla","Lower nest pool"],["Bonegrave",25.6,"Bone Bottom","Bonegrave pool"],["Memorium Verdania",23.8,"Memorium","Verdania spool chamber"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Iceshard","item":"Reelbug Iceshard","name":"Okara-kara","tier":0,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Peak Low",45.5,"Mount Fay","Icy pool by the south-east bench (Shakra's map stop)"],["Peak Mid",34.8,"Mount Fay","Middle icy pools"],["Peak Core",20.8,"Mount Fay","Brightvein, the coldshard cave (Silk Soar)"],["Peak High",11.8,"Mount Fay","Upper icy pool west of the south-east bench"]],"bait":["Memory Crystal"],"repel":[]},{"key":"reelbugs:Reelbug Pondskater","item":"Reelbug Pondskater","name":"Pondpollo","tier":0,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Shellwood Low",37.0,"Shellwood","Pond in the first room west of Bellhart"],["Memorium Shellwood",34.8,"Memorium","Shellwood memory room"],["Shellwood Under",34.5,"Shellwood","Pool under Shellwood"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Stick Insect","item":"Reelbug Stick Insect","name":"Splinterswim","tier":0,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Shellwood Under",34.5,"Shellwood","Pool under Shellwood"],["Shellwood High",28.6,"Shellwood","Upper pools, by the Bellway station"],["Memorium Shellwood",21.7,"Memorium","Shellwood memory room"],["Shellwood Low",7.4,"Shellwood","Pond in the first room west of Bellhart"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Scuttler","item":"Reelbug Scuttler","name":"Scutter","tier":0,"region":"Sinners Road","hint":"Cast beside the many cages.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Greymoor Wisp",34.8,"Wisp Thicket","Pool in the room by the giant bell"],["Slab",20.0,"The Slab","Pools at the bottom of the Slab"],["Memorium Shellwood",17.4,"Memorium","Shellwood memory room"],["Shellwood Under",17.2,"Shellwood","Pool under Shellwood"],["Moss Weave",13.9,"Weavenest Atla","Lower nest pool"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Coralnut","item":"Reelbug Coralnut","name":"Crust Urchin","tier":0,"region":"Slab","hint":"In the fortress prison, where crust meets stone.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Slab",40.0,"The Slab","Pools at the bottom of the Slab"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Swamp Worm","item":"Reelbug Swamp Worm","name":"Morg","tier":0,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Swamp Sinners Mid",35.7,"Sinner's Road","Muck pools in the west bench room"],["Swamp Sinners High",29.4,"Sinner's Road","Upper pools (toward Wisp Thicket)"],["Swamp Bilewater Pens Outer",21.7,"Bilewater","Around the Slubberlug pens"],["Swamp Sinners Low",18.2,"Sinner's Road","Muck pool by the bench in Styx's nest"],["Swamp Bilewater Low",18.2,"Bilewater","Lower muck pools and the tunnel west from Pharloom Bay"],["Swamp Bilewater High",17.9,"Bilewater","Upper muck pools (by the bench in Groal's area)"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Mosquito Larva","item":"Reelbug Mosquito Larva","name":"Squittle","tier":0,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Swamp Bilewater Low",36.4,"Bilewater","Lower muck pools and the tunnel west from Pharloom Bay"],["Swamp Bilewater High",35.7,"Bilewater","Upper muck pools (by the bench in Groal's area)"],["Swamp Bilewater Weavehome",27.6,"Bilewater","Weavenest Murglin"],["Swamp Bilewater Pens Outer",13.0,"Bilewater","Around the Slubberlug pens"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Cucumber","item":"Reelbug Cucumber","name":"Cuegong","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Bay Mansion",28.2,"Saltbreak Manor","Sea around Saltbreak Manor (landing or gazebo)"],["Bay Pillars",25.0,"The Pillars","Beside the landing at the Pillars"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Urchin","item":"Reelbug Urchin","name":"Salt Urchin","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Clam",32.3,"Clambite Cove","Beside the Clambite Cove landing"],["Bay Tavern",30.3,"Salty Shell","Around the Salty Shell tavern"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Sea Crab","item":"Reelbug Sea Crab","name":"Sea Criggle","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Clam",32.3,"Clambite Cove","Beside the Clambite Cove landing"],["Bay Town",16.1,"Pharloom Bay","Pharloom Bay town shore"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Hermit Basic","item":"Reelbug Hermit Basic","name":"Shell Hermit","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Reef Left",52.6,"Sharpshoal Reef","Sharpshoal Reef, west landing"],["Bay Reef Mid",29.6,"Sharpshoal Reef","Sharpshoal Reef, middle"],["Bay Reef Right",19.0,"Sharpshoal Reef","Sharpshoal Reef, far east end"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Sea Slug","item":"Reelbug Sea Slug","name":"Slig","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Left",38.5,"Pharloom Bay","West end of the town, below the wishwall"],["Bay Town",32.3,"Pharloom Bay","Pharloom Bay town shore"],["Bay Tavern",30.3,"Salty Shell","Around the Salty Shell tavern"],["Swamp Bilewater Weavehome Salt",22.7,"Bilewater","Weavenest Murglin, salt pool"],["Bay Twins",22.2,"Twin Isles","Beside the Twin Isles landing"],["Bay Kelp Entrance",21.7,"Drowned Depths","Pool where the Seaswimmer surfaces"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Spindle","item":"Reelbug Spindle","name":"Spindlefin","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Twins",27.8,"Twin Isles","Beside the Twin Isles landing"],["Bay Pillars",25.0,"The Pillars","Beside the landing at the Pillars"],["Bay Tavern",15.2,"Salty Shell","Around the Salty Shell tavern"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Prawn Baby","item":"Reelbug Prawn Baby","name":"Squibble","tier":0,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Fort Inside",40.0,"Scourer's Fort","Water inside Scourer's Fort"],["Bay Left",38.5,"Pharloom Bay","West end of the town, below the wishwall"],["Bay Fort",34.5,"Scourer's Fort","Sea outside Scourer's Fort"],["Bay Town",32.3,"Pharloom Bay","Pharloom Bay town shore"],["Bay Mansion",28.2,"Saltbreak Manor","Sea around Saltbreak Manor (landing or gazebo)"],["Swamp Bilewater Weavehome Salt",22.7,"Bilewater","Weavenest Murglin, salt pool"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Cauldron Bug","item":"Reelbug Cauldron Bug","name":"Smelg","tier":0,"region":"Understore","hint":"In smelting pools buried below the gilded capital.","lure":"Lava","difficulty":"Normal","size":"Small","spots":[["Lava Cauldron Core",29.4,"Underworks","The Cauldron chamber"],["Lava Cauldron",13.2,"Underworks","Lava around the Cauldron"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Redwing","item":"Reelbug Redwing","name":"Whitewing","tier":0,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Normal","size":"Small","spots":[["White Lake Descent",40.0,"Pale Lake","Clear pools on the way down to the Chapel of the Seafarer"],["Shakra Master Cave Outer",35.3,"Bilewater","Outside Shakra's cave, upper-east Bilewater"],["Sprintmaster Cave",27.8,"Far Fields","Sprintmaster Swift's race-track cave, far east"],["White Lake",22.7,"Pale Lake","Pale Lake itself, by Fleatopia"],["Shakra Master Cave",11.1,"Bilewater","Shakra's cave, upper-east Bilewater (opens in Trail's End)"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Gourd","item":"Reelbug Gourd","name":"Gorrag","tier":1,"region":"Aqueduct","hint":"Within once flowing waters turned sick and stagnant.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Swamp Aqueduct High",23.1,"Putrified Ducts","Muck pool right of the Bellway"],["Swamp Aqueduct Low",20.8,"Putrified Ducts","Lower muck pools"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Gold Spindle","item":"Reelbug Gold Spindle","name":"Gildspindle","tier":1,"region":"Citadel","hint":"Atop the grand citadel, in waters flowing fast.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Citadel Towers High",30.3,"High Halls","Fast water in the Cogfly workshop at the top"],["Citadel Towers Low",28.6,"High Halls","Lower High Halls waters"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Blue Prawn","item":"Reelbug Blue Prawn","name":"Plasmified Squibble","tier":1,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Mansion Basement",50.0,"Saltbreak Manor","Saltbreak Manor's hidden basement"],["Bay Raft",35.7,"Reelers' Raft","Reelers' Raft (gone after the Bugs Adrift wish)"],["Bay Blue Island Left",33.3,"Gamorga","Gamorga landing"],["Bay Treasure Island",29.4,"Hatchery Rock","Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"],["Bay Blue Island Right",27.6,"Gamorga","Just right of Gamorga's landing"],["Bay Blue Island Basement",26.3,"Gamorga","Gamorga laboratory basement"]],"bait":["Deep Pearl"],"repel":[]},{"key":"reelbugs:Reelbug Chunky","item":"Reelbug Chunky","name":"Squarb","tier":1,"region":"Greymoor","hint":"Upon the moors, in still, dark pools.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Greymoor Craw Room",41.7,"Greymoor","Craw Lake, the big lake in east Greymoor"],["Greymoor Craw",41.7,"Greymoor","Craw Lake rooms, east Greymoor"],["Greymoor Low",3.3,"Greymoor","Lower pools, first room past Bellhart's Greymoor exit"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Kelp Jelly","item":"Reelbug Kelp Jelly","name":"Laoma","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Bay Kelp West",19.6,"Drowned Depths","Western caves"],["Bay Kelp East",16.9,"Drowned Depths","Eastern caves"],["Bay Kelp Upper",8.3,"Drowned Depths","Upper pools"],["Bay Kelp Lower",7.5,"Drowned Depths","Lower caves, pool by the bench"],["Bay Kelp Entrance",4.3,"Drowned Depths","Pool where the Seaswimmer surfaces"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Worm","item":"Reelbug Worm","name":"Lydra","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Kelp Entrance",21.7,"Drowned Depths","Pool where the Seaswimmer surfaces"],["Bay Kelp Upper",20.8,"Drowned Depths","Upper pools"],["Bay Kelp Lower",18.9,"Drowned Depths","Lower caves, pool by the bench"],["Bay Kelp East",16.9,"Drowned Depths","Eastern caves"],["Bay Kelp West",9.8,"Drowned Depths","Western caves"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Jelly","item":"Reelbug Jelly","name":"Sea Gel","tier":1,"region":"Kelp Caves","hint":"In wet caves choked with salt and kelp.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Kelp Upper",20.8,"Drowned Depths","Upper pools"],["Bay Kelp East",13.6,"Drowned Depths","Eastern caves"],["Bay Kelp West",9.8,"Drowned Depths","Western caves"],["Bay Kelp Lower",9.4,"Drowned Depths","Lower caves, pool by the bench"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Deep Worm","item":"Reelbug Deep Worm","name":"Plasmamor","tier":1,"region":"Kelp Caves Plasmified","hint":"In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Kelp Lower",15.1,"Drowned Depths","Lower caves, pool by the bench"],["Bay Kelp Deep",13.6,"Drowned Depths","Deepest pool, far-left room off the lowest cave"],["Bay Kelp West",9.8,"Drowned Depths","Western caves"],["Bay Kelp East",8.5,"Drowned Depths","Eastern caves"],["Bay Kelp Entrance",6.5,"Drowned Depths","Pool where the Seaswimmer surfaces"],["Bay Kelp Upper",6.3,"Drowned Depths","Upper pools"]],"bait":["Volt Filament"],"repel":[]},{"key":"reelbugs:Reelbug Bone Worm","item":"Reelbug Bone Worm","name":"Borne","tier":1,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Hard","size":"Medium","spots":[["Lava Marrow Right",22.2,"The Marrow","Lava one room east of the lift, toward the Docks"],["Lava Marrow Left",17.9,"The Marrow","Lava by the bone-carriage lift"],["Lava Marrow Weave",13.6,"Weavenest Atla","Lava pool on the nest's east side"],["Lava",11.1,"Deep Docks","Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"],["Lava Dock High",7.5,"Far Fields","Lava where the Far Fields meet the Docks"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Rock","item":"Reelbug Rock","name":"Chuttle","tier":1,"region":"Marrow","hint":"Beneath the bone, in lava lakes.","lure":"Lava","difficulty":"Normal","size":"Medium","spots":[["Lava Marrow Weave",22.7,"Weavenest Atla","Lava pool on the nest's east side"],["Lava Dock Mid",21.1,"Deep Docks","Middle Docks lava, including the forge"],["Lava Dock Low",14.3,"Deep Docks","Lava below Ballow's Diving Bell"],["Lava Fields Left",13.9,"Far Fields","West Far Fields lava"],["Lava Dock High",12.5,"Far Fields","Lava where the Far Fields meet the Docks"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Iceflake","item":"Reelbug Iceflake","name":"Mneminite","tier":1,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Peak High",39.2,"Mount Fay","Upper icy pool west of the south-east bench"],["Peak Mid",21.7,"Mount Fay","Middle icy pools"],["Peak Core",20.8,"Mount Fay","Brightvein, the coldshard cave (Silk Soar)"],["Peak Low",9.1,"Mount Fay","Icy pool by the south-east bench (Shakra's map stop)"]],"bait":["Memory Crystal"],"repel":[]},{"key":"reelbugs:Reelbug Kite","item":"Reelbug Kite","name":"Mandara","tier":1,"region":"Shellwood","hint":"It hides within the tangled wood.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Shellwood High",28.6,"Shellwood","Upper pools, by the Bellway station"],["Shellwood Low",18.5,"Shellwood","Pond in the first room west of Bellhart"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Mucklip","item":"Reelbug Mucklip","name":"Mucklip","tier":1,"region":"Sinners Road","hint":"Cast beside the many cages.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Swamp Sinners Low",30.3,"Sinner's Road","Muck pool by the bench in Styx's nest"],["Swamp Sinners Mid",28.6,"Sinner's Road","Muck pools in the west bench room"],["Swamp Sinners High",23.5,"Sinner's Road","Upper pools (toward Wisp Thicket)"],["Swamp Bilewater Low",10.9,"Bilewater","Lower muck pools and the tunnel west from Pharloom Bay"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Muckbaby","item":"Reelbug Muckbaby","name":"Scradlug","tier":1,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Swamp Bilewater Pens",62.5,"Bilewater","Slubberlug pens, the long east tunnel"],["Swamp Bilewater Pens Outer",26.1,"Bilewater","Around the Slubberlug pens"]],"bait":[],"repel":["Wreath of Purity"]},{"key":"reelbugs:Reelbug Hermit Point","item":"Reelbug Hermit Point","name":"Cone Hermit","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Bay Reef Right",47.6,"Sharpshoal Reef","Sharpshoal Reef, far east end"],["Bay Reef Mid",29.6,"Sharpshoal Reef","Sharpshoal Reef, middle"],["Bay Reef Left",21.1,"Sharpshoal Reef","Sharpshoal Reef, west landing"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Hermit Pod","item":"Reelbug Hermit Pod","name":"Pod Hermit","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Bay Reef Right",23.8,"Sharpshoal Reef","Sharpshoal Reef, far east end"],["Bay Reef Mid",18.5,"Sharpshoal Reef","Sharpshoal Reef, middle"],["Bay Reef Left",15.8,"Sharpshoal Reef","Sharpshoal Reef, west landing"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Red Crab","item":"Reelbug Red Crab","name":"Red Grendis","tier":1,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Normal","size":"Medium","spots":[["Bay Treasure Island",29.4,"Hatchery Rock","Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"],["Bay Pillars",25.0,"The Pillars","Beside the landing at the Pillars"],["Bay Clam",16.1,"Clambite Cove","Beside the Clambite Cove landing"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Shardswimmer","item":"Reelbug Shardswimmer","name":"Shardfin","tier":1,"region":"Understore","hint":"In smelting pools buried below the gilded capital.","lure":"Lava","difficulty":"Normal","size":"Medium","spots":[["Lava Cauldron Core",29.4,"Underworks","The Cauldron chamber"],["Lava Fields Right",23.8,"Far Fields","East Far Fields lava (Fourth Chorus arena)"],["Lava Fields_Mid",23.8,"Far Fields","Middle Far Fields lava"],["Lava Cauldron",13.2,"Underworks","Lava around the Cauldron"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Cloverleaf","item":"Reelbug Cloverleaf","name":"Greenleaf","tier":1,"region":"Verdania","hint":"Once alive in green caves lost to time. Could it still exist?","lure":null,"difficulty":"Normal","size":"Small","spots":[["Memorium Verdania",47.6,"Memorium","Verdania spool chamber"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug White Flit","item":"Reelbug White Flit","name":"Fleur","tier":1,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["White Lake",45.5,"Pale Lake","Pale Lake itself, by Fleatopia"],["White Lake Descent",20.0,"Pale Lake","Clear pools on the way down to the Chapel of the Seafarer"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Angel","item":"Reelbug Angel","name":"Engel","tier":2,"region":"Citadel","hint":"Atop the grand citadel, in waters flowing fast.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Citadel Towers High",24.2,"High Halls","Fast water in the Cogfly workshop at the top"],["Citadel Towers Low",8.6,"High Halls","Lower High Halls waters"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Grand Jelly","item":"Reelbug Grand Jelly","name":"Grand Sea Gel","tier":2,"region":"Deep Cave","hint":"They wait in the dark at the sea's deepest depth.","lure":null,"difficulty":"Normal","size":"Large","spots":[["Bay Kelp Deep",22.7,"Drowned Depths","Deepest pool, far-left room off the lowest cave"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Deep Fly","item":"Reelbug Deep Fly","name":"Lady's Veil","tier":2,"region":"Deep Cave","hint":"They wait in the dark at the sea's deepest depth.","lure":null,"difficulty":"Hard","size":"Large","spots":[["Bay Kelp Deep",36.4,"Drowned Depths","Deepest pool, far-left room off the lowest cave"]],"bait":["Volt Filament"],"repel":[]},{"key":"reelbugs:Reelbug Rock Glow","item":"Reelbug Rock Glow","name":"Gem Chuttle","tier":2,"region":"Docks","hint":"Near steel structures, built to mine blazing stone.","lure":"Lava","difficulty":"Hard","size":"Medium","spots":[["Lava Dock Low",28.6,"Deep Docks","Lava below Ballow's Diving Bell"],["Lava Dock Mid",13.2,"Deep Docks","Middle Docks lava, including the forge"],["Lava",11.1,"Deep Docks","Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"],["Lava Marrow Weave",4.5,"Weavenest Atla","Lava pool on the nest's east side"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Deep Jelly","item":"Reelbug Deep Jelly","name":"Plasmella","tier":2,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Easy","size":"Medium","spots":[["Bay Blue Island Right",24.1,"Gamorga","Just right of Gamorga's landing"],["Bay Blue Island Left",13.3,"Gamorga","Gamorga landing"],["Bay Blue Island",10.7,"Gamorga","Gamorga's east shore, past the basement hole"],["Bay Blue Island Basement",7.9,"Gamorga","Gamorga laboratory basement"]],"bait":["Deep Pearl"],"repel":[]},{"key":"reelbugs:Reelbug Blue Tock","item":"Reelbug Blue Tock","name":"Watertokk","tier":2,"region":"Gamorga","hint":"Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Normal","size":"Medium","spots":[["Bay Blue Island",35.7,"Gamorga","Gamorga's east shore, past the basement hole"],["Bay Blue Island Left",20.0,"Gamorga","Gamorga landing"],["Bay Blue Island Right",13.8,"Gamorga","Just right of Gamorga's landing"],["Bay Blue Island Basement",13.2,"Gamorga","Gamorga laboratory basement"]],"bait":["Deep Pearl"],"repel":[]},{"key":"reelbugs:Reelbug Blue Jelly","item":"Reelbug Blue Jelly","name":"Plasmified Gel","tier":2,"region":"Kelp Caves Plasmified","hint":"In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.","lure":"Lifeblood","difficulty":"Easy","size":"Small","spots":[["Bay Kelp West",19.6,"Drowned Depths","Western caves"],["Bay Kelp Lower",18.9,"Drowned Depths","Lower caves, pool by the bench"],["Bay Kelp East",16.9,"Drowned Depths","Eastern caves"],["Bay Kelp Entrance",10.9,"Drowned Depths","Pool where the Seaswimmer surfaces"],["Bay Kelp Upper",10.4,"Drowned Depths","Upper pools"]],"bait":["Deep Pearl"],"repel":[]},{"key":"reelbugs:Reelbug Grand Iceflake","item":"Reelbug Grand Iceflake","name":"Mnemonodite","tier":2,"region":"Peak","hint":"Search inside the frosted peak.","lure":null,"difficulty":"Easy","size":"Medium","spots":[["Peak Core",41.7,"Mount Fay","Brightvein, the coldshard cave (Silk Soar)"],["Peak High",9.8,"Mount Fay","Upper icy pool west of the south-east bench"]],"bait":["Memory Crystal"],"repel":[]},{"key":"reelbugs:Reelbug Sail","item":"Reelbug Sail","name":"Salornia","tier":2,"region":"Sprintmaster Cave","hint":"Through sparkling waters in the bones of an ancient beast.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Sprintmaster Cave",55.6,"Far Fields","Sprintmaster Swift's race-track cave, far east"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Goldsack","item":"Reelbug Goldsack","name":"Golsac","tier":2,"region":"Swamp","hint":"In waters choked by maggots and muck.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Swamp Bilewater High",14.3,"Bilewater","Upper muck pools (by the bench in Groal's area)"],["Swamp Aqueduct Low",8.3,"Putrified Ducts","Lower muck pools"],["Swamp Aqueduct High",3.8,"Putrified Ducts","Muck pool right of the Bellway"],["Swamp Bilewater Low",1.8,"Bilewater","Lower muck pools and the tunnel west from Pharloom Bay"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Flit","item":"Reelbug Flit","name":"Flinnlin","tier":2,"region":"Undersea","hint":"They swim the vast, dark sea.","lure":null,"difficulty":"Easy","size":"Small","spots":[["Bay Open Sea",100.0,"Open sea","Boatbug's fishing trips on the open sea (after the Seaswimmer)"],["Bay Mansion",28.2,"Saltbreak Manor","Sea around Saltbreak Manor (landing or gazebo)"],["Bay Raft",21.4,"Reelers' Raft","Reelers' Raft (gone after the Bugs Adrift wish)"],["Bay Fort",20.7,"Scourer's Fort","Sea outside Scourer's Fort"],["Bay Treasure Island",5.9,"Hatchery Rock","Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Servitor","item":"Reelbug Servitor","name":"Servitor Lis","tier":2,"region":"Weave","hint":"Beside the moss, in a shrine of spiders.","lure":null,"difficulty":"Normal","size":"Small","spots":[["Moss Weave Low",45.5,"Weavenest Atla","Pool beside the bench"],["Swamp Bilewater Weavehome Salt",36.4,"Bilewater","Weavenest Murglin, salt pool"],["Swamp Bilewater Weavehome",34.5,"Bilewater","Weavenest Murglin"]],"bait":["Weavelight"],"repel":[]},{"key":"reelbugs:Reelbug Long Kite","item":"Reelbug Long Kite","name":"Floonid","tier":2,"region":"White Lake","hint":"Swimming shallow in the purest, palest waters.","lure":null,"difficulty":"Hard","size":"Small","spots":[["Shakra Master Cave Outer",35.3,"Bilewater","Outside Shakra's cave, upper-east Bilewater"],["White Lake Descent",32.0,"Pale Lake","Clear pools on the way down to the Chapel of the Seafarer"],["Shakra Master Cave",27.8,"Bilewater","Shakra's cave, upper-east Bilewater (opens in Trail's End)"],["White Lake",22.7,"Pale Lake","Pale Lake itself, by Fleatopia"]],"bait":[],"repel":[]},{"key":"reelbugs:Reelbug Wispcroak","item":"Reelbug Wispcroak","name":"Ooglig","tier":2,"region":"Wisp","hint":"Above the grey plains, in a grove grown thick.","lure":null,"difficulty":"Hard","size":"Medium","spots":[["Greymoor Wisp",43.5,"Wisp Thicket","Pool in the room by the giant bell"]],"bait":[],"repel":[]}];
 const TYPE_LABEL = { red: 'Red tool', blue: 'Blue tool', yellow: 'Yellow tool', skill: 'Silk skill', crest: 'Crest' };
 const TIER_LABEL = ['Common', 'Uncommon', 'Rare'];
 const TYPE_GROUP = { skill: 'Silk skills', red: 'Red tools (attack)', blue: 'Blue tools (defence)', yellow: 'Yellow tools (exploration)' };
@@ -5398,11 +5449,11 @@ const GUIDE_EXTRA = {
 },
 "_completion": "Confirmed: hollowknight.wiki's Completion (Silksong) page (edited 12 Dec 2026) now gives 107%, adding a content-pack table of seven 1% entries: Saltpillo, Linecaster, Salt Satchel, Deep Pearl, Trextant, the Seafarer Crest and the evolved Seafarer Crest. Its Mask Shard (5 upgrades) and Silk Spool (9 upgrades) rows are unchanged, the wiki's Sea of Sorrow item list adds no shards or fragments (only Memory Lockets, a Simple Key and relics), and Mapgenie's DLC-updated map still counts 20 Mask Shards and 18 Spool Fragments. The editor who added the table first guessed the seventh point was the Seafarer upgrade, which your upgradedSeafarerCrest finding settles.",
 "_fishing": {
-"linecaster": "Saltservant Scratch gives it in Saltbreak Manor when you accept Reeler’s Rite (Linecaster, internal “Bay Linecaster”, plus lure and net). Find the manor through the Twin Isles, Sharpshoal Reef and Scourer’s Fort telescopes (the Fort one needs a Simple Key), then ferry there. Drop into the sea right of the manor and swim left underneath to reach Scratch. Bellhart’s old fisher only comments on the rod.",
-"lures": "Squib Jigs aren’t lures but 4 quest items for the Bay wishwall’s Retrieve Squib Jigs (reward: Salt Satchel): Pharloom Bay’s upper-left maggot-pool climb, Twin Isles, Clambite Cove’s far-right shore, and a hidden cave under Sharpshoal Reef’s middle. The Linecaster Lure comes with the rod; Scratch gives the Lava Lure at 22 species and, at 36, the Bedchamber Key to the manor bedchamber holding the Lifeblood Lure. Swap lures at benches.",
-"board": "Hand catches to Saltservant Scratch in Saltbreak Manor; each new species goes on one of 60 hanging boards in his chamber (save field ReelbugsDeposited). DeskPlacedReelbugList is only a Bellhome collection-desk flag. Every catch handed over pays 5 rosaries (common), 8 (uncommon) or 15 (rare), duplicates included. 12 species finish Reeler’s Rite (Memory Locket plus rosaries), 22 bring the Lava Lure, 36 the Bedchamber Key.",
-"memento": "Yes: once all 60 species hang on Scratch’s boards, talking to him gives the Reeler’s Memento and the Angler achievement (flag BayMansionAttendantGaveMemento). It can be shown on a Bellhome shelf via the desk. Reelbugs caught in Lost Verdania fade into silk and never count, so take Greenleaf in the Memorium.",
-"basics": "Equip the Linecaster (red tool): each cast costs 1 silk and holding Skill throws farther. Small tugs are nibbles; on the hard yank hit Skill repeatedly, as reelbugs struggle while junk and loot (rosaries, shard bundles) take one press. Open water away from walls and the Magnetite Dice bring bites sooner, small pools can run dry, and species you keep missing grow likelier with each cast."
+"linecaster": "Saltservant Scratch in Saltbreak Manor gives it to you when you accept his wish, Reeler’s Rite. To find the manor, chart it with the telescopes on the Twin Isles, Sharpshoal Reef and in Scourer’s Fort (the fort’s telescope is behind a Simple Key gate), then ride Boatbug there. Drop into the sea right of the manor and swim left underneath to reach Scratch.",
+"basics": "Equip the Linecaster (a red tool). Each cast costs 1 silk; hold the button to throw farther. Small tugs are only nibbles: wait for the hard yank, then press the tool button again and again while the reelbug struggles. Junk and loot (rosaries, shard bundles) come up with a single press.",
+"board": "Bring every catch to Scratch. Each new species goes up on one of the 60 boards in his chamber, and every catch you hand over pays rosaries: 5 for common, 8 for uncommon, 15 for rare, duplicates included. 12 different species finish Reeler’s Rite, which pays a Memory Locket and rosaries.",
+"lures": "The Linecaster Lure comes with the rod and works in any water. Hand in 22 different species and Scratch gives you the Lava Lure for lava pools. At 36 he gives the Bedchamber Key: the manor’s bedchamber holds the Lifeblood Lure, the only lure plasmified species bite on. Swap lures at a bench. Squib Jigs are not lures, they are four items for the Retrieve Squib Jigs wish (reward: Salt Satchel).",
+"memento": "Once all 60 species hang on Scratch’s boards, talk to him for the Reeler’s Memento and the Angler achievement. You can put it on a shelf in your Bellhome. Reelbugs caught in Lost Verdania fade into silk and never count, so catch Greenleaf in the Memorium."
 }
 };
 const SAMPLE = {"playerData":{"version":"1.1.33339","permadeathMode":1,"playTime":95040.0,"CompletedEndings":0,"maxHealthBase":7,"heartPieces":2,"silkMax":13,"silkSpoolParts":1,"silkRegenMax":2,"nailUpgrades":2,"ToolKitUpgrades":2,"ToolPouchUpgrades":2,"CaravanTroupeLocation":1,"Tools":{"savedData":[{"Name":"Bone Necklace","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Compass","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Silk Spear","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Straight Pin","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Bell Bind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Mosscreep Tool 1","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Thread Sphere","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Tri Pin","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Flea Brew","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Poison Pouch","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Weighted Anklet","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Rosary Magnet","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Quickbind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Parry","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Dead Mans Purse","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Fractured Mask","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Curve Claws","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Sting Shard","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Harpoon","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Multibind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Tack","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Brolly Spike","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Scuttlebrace","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Wallcling","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Spool Extender","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"White Ring","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Silk Charge","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Lava Charm","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Dazzle Bind","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Cogwork Saw","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Linecaster","Data":{"IsUnlocked":true,"IsHidden":false}},{"Name":"Treasure Tracker","Data":{"IsUnlocked":true,"IsHidden":false}}]},"ToolEquips":{"savedData":[{"Name":"Hunter","Data":{"IsUnlocked":true}},{"Name":"Reaper","Data":{"IsUnlocked":true}},{"Name":"Warrior","Data":{"IsUnlocked":true}},{"Name":"Wanderer","Data":{"IsUnlocked":true}},{"Name":"Toolmaster","Data":{"IsUnlocked":true}},{"Name":"Seafarer","Data":{"IsUnlocked":true}}]},"QuestCompletionData":{"savedData":[{"Name":"Beastfly Hunt","Data":{"IsCompleted":true}},{"Name":"Crow Feathers","Data":{"IsCompleted":true}}]},"Collectables":{"savedData":[{"Name":"Reelbug Kelp Jelly","Data":{"Amount":1}}]},"ReelbugsDeposited":{"savedData":[{"Name":"Reelbug Sea Crab","Data":{"IsDeposited":true}},{"Name":"Reelbug Urchin","Data":{"IsDeposited":true}},{"Name":"Reelbug Sea Slug","Data":{"IsDeposited":true}},{"Name":"Reelbug Hermit Basic","Data":{"IsDeposited":true}},{"Name":"Reelbug Greyrag","Data":{"IsDeposited":true}},{"Name":"Reelbug Redleaf","Data":{"IsDeposited":true}},{"Name":"Reelbug Moss","Data":{"IsDeposited":true}},{"Name":"Reelbug Seahorse","Data":{"IsDeposited":true}},{"Name":"Reelbug Jelly","Data":{"IsDeposited":true}}]},"hasNeedolin":true,"hasDash":true,"hasWalljump":true,"hasHarpoonDash":true,"hasChargeSlash":true,"hasBrolly":true,"act2Started":true,"PurchasedBonebottomHeartPiece":true,"PurchasedBelltownSpoolSegment":true,"PurchasedForgeToolKit":true,"PurchasedPilgrimsRestToolPouch":true,"defeatedMossMother":true,"defeatedBellBeast":true,"defeatedSplinterQueen":true,"spinnerDefeated":true,"defeatedBoneFlyerGiant":true,"defeatedSongGolem":true,"defeatedLastJudge":true,"defeatedPhantom":true,"defeatedCoralDrillers":true,"defeatedCoralDrillerSolo":true,"defeatedCogworkDancers":true,"defeatedTrobbio":true,"wardBossDefeated":true,"defeatedBoneFlyerGiantGolemScene":true,"defeatedWispPyreEffigy":true,"visitedBayTown":true,"bayIntroSequenceCompleted":true,"defeatedKelpPirateCrew":true,"completionPercentage":56},"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Crawl_02","ID":"Heart Piece","Value":true},{"SceneName":"Dock_08","ID":"Heart Piece","Value":true},{"SceneName":"Bone_East_20","ID":"Heart Piece","Value":true},{"SceneName":"Shellwood_14","ID":"Heart Piece","Value":true},{"SceneName":"Weave_05b","ID":"Heart Piece","Value":true},{"SceneName":"Song_09","ID":"Heart Piece","Value":true},{"SceneName":"Library_05","ID":"Heart Piece","Value":true},{"SceneName":"Shadow_13","ID":"Heart Piece","Value":true},{"SceneName":"Bone_11b","ID":"Silk Spool","Value":true},{"SceneName":"Bone_East_13","ID":"Silk Spool","Value":true},{"SceneName":"Greymoor_02","ID":"Silk Spool","Value":true},{"SceneName":"Weave_11","ID":"Silk Spool","Value":true},{"SceneName":"Peak_01","ID":"Silk Spool","Value":true},{"SceneName":"Song_19_entrance","ID":"Silk Spool","Value":true},{"SceneName":"Under_10","ID":"Silk Spool","Value":true},{"SceneName":"Cog_07","ID":"Silk Spool","Value":true}]},"persistentInts":{"serializedList":[{"SceneName":"Bone_12","ID":"Pin Challenge","Value":1}]}}};
@@ -5736,7 +5787,7 @@ function matches(it) {
   if (!state.q) return true;
   const g = it.guide ? [it.guide.steps.join(' '), it.guide.other, it.guide.tip].join(' ') : '';
   const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, it.region, it.hint, it.lure,
-    (it.spots || []).map(x => x[0]).join(' '), g].join(' ').toLowerCase();
+    (it.spots || []).map(x => x.slice(2).join(' ')).join(' '), (it.bait || []).join(' '), g].join(' ').toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
@@ -5789,18 +5840,22 @@ function itemRow(it) {
 // A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
 // game's spawn tables (internal spot names, e.g. "Bay Kelp Deep").
 function reelbugRow(it, st) {
-  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')}</span>`
+  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')} · ${FISH_PAY[it.tier] || ''} rosaries</span>`
     + (it.lure ? `<span class="chip req">${esc(it.lure)} Lure</span>` : '')
-    + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '');
-  const spots = (it.spots || []).slice(0, 3).map(([n, p]) => `${esc(n.replace(/_/g, ' '))} <b>${Math.round(p)}%</b>`).join(' · ');
+    + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '')
+    + ((it.bait || []).length ? `<span class="chip blue">bait: ${esc(it.bait.join(', '))}</span>` : '');
+  // Up to three places, best odds first: area, the exact water and the chance a catch there is this species.
+  const spots = (it.spots || []).slice(0, 3).map(([g, p, area, place]) =>
+    `<li><b>${Math.round(p)}%</b> <span class="sa">${esc(area || '')}</span> ${esc(place || g)}</li>`).join('');
   const caught = it.status !== true && it.caught;
   return `<li class="item ${st}" id="${rowId(it)}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
-      ${caught ? '<div class="gate ready">Caught: hand it in at the reelbug board</div>' : gateLine(it)}
+      ${caught ? '<div class="gate ready">Caught: hand it in to Saltservant Scratch in Saltbreak Manor</div>' : gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
+      ${spots ? `<ul class="spots">${spots}</ul>` : ''}
       ${it.hint ? `<div class="req">Game’s hint: “${esc(it.hint)}”</div>` : ''}
-      ${spots ? `<div class="req">Bites most at: ${spots}</div>` : ''}
+      ${(it.repel || []).length ? `<div class="req">Takes off ${esc(it.repel.join(', '))} first: it makes this one bite slower.</div>` : ''}
       ${guideBlock(it)}</div>
     <div class="where">${esc(it.area || it.region || '')}${linkRow(it)}</div></li>`;
 }
@@ -5863,7 +5918,7 @@ function renderFocus(m) {
     cards.push(`<div class="fcard"><h3>Reelbugs <span class="fcount">${rk.count} / ${rk.max}</span></h3>
       <p class="ft">${waiting.length ? `${waiting.length} caught, not handed in yet` : `${rk.count} handed in`}</p>
       <p class="fd">${rod && rod.status !== true ? `Get the Linecaster first. ${focusLink(rod, 'How to get it')}`
-        : `${canNow.length} more you can fish for now.`} <a href="#reelbugs">Fishing list</a></p>
+        : `${canNow.length} more you can fish for now.`} <a href="#fishing">Fishing tab</a></p>
       ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
   }
 
@@ -5884,65 +5939,112 @@ function linkRow(it) {
   return a.length ? `<div class="links">${a.join('')}</div>` : '';
 }
 
-function renderLedger(m) {
-  let shown = 0;
-  const parts = m.cats.map(k => {
-    let body;
-    if (k.id === 'reelbugs') {
-      const regions = [...new Set(k.items.map(i => i.region))].sort();
-      body = regions.map(r => {
-        const rows = k.items.filter(i => i.region === r && matches(i));
-        shown += rows.length;
-        const all = k.items.filter(i => i.region === r), d = all.filter(i => i.status === true).length;
-        return rows.length ? `<h3 class="sub-h">${esc(r)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-      }).join('');
-      const fx = typeof GUIDE_EXTRA !== 'undefined' && GUIDE_EXTRA._fishing;
-      if (fx) body = `<details class="guide fishing"><summary>How fishing works</summary><div class="gbody">${['basics', 'linecaster', 'lures', 'board', 'memento']
-        .filter(x => fx[x]).map(x => `<p><b>${esc({ basics: 'Basics', linecaster: 'Linecaster', lures: 'Lures', board: 'Handing them in', memento: 'Reeler’s Memento' }[x])}</b> ${esc(fx[x])}</p>`).join('')}</div></details>` + body;
-    } else if (k.id === 'tools') {
-      body = ['skill', 'red', 'blue', 'yellow'].map(t => {
-        const rows = k.items.filter(i => i.type === t && matches(i));
-        shown += rows.length;
-        return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-      }).join('');
-    } else {
-      const rows = k.items.filter(matches);
-      shown += rows.length;
-      body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-    }
-    if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined') {
-      const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fishing"><summary>${esc(title)}</summary><div class="gbody">
-        <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
-      body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
-    }
-    if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
-    return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
-      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${k.helper ? 'extra, not part of completion' : `${Math.max(0, k.pct)} of ${k.pctMax}%`}</span></div>
-      ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
-  });
+/* ---------- tabs ---------- */
+const TABS = [
+  { id: 'next', label: 'Next steps' },
+  { id: 'collectibles', label: 'Collectibles', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
+  { id: 'tools', label: 'Tools', cats: ['tools'] },
+  { id: 'bosses', label: 'Bosses & endings' },
+  { id: 'bay', label: 'Pharloom Bay', cats: ['bay'] },
+  { id: 'fishing', label: 'Fishing' },
+  { id: 'achievements', label: 'Achievements' },
+];
+const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
+try { const t = (location.hash || '').slice(1) || localStorage.getItem('shk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
+state.tab = state.tab || 'next';
+state.fishTier = 'all';
 
-  const bossRows = m.bosses.filter(b => {
-    if (state.filter === 'missing' && b.status === true) return false;
-    if (!state.q) return true;
-    const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
-  });
-  shown += bossRows.length;
-  const reqN = m.bosses.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
-  const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
-  const brow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
-  const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
-  parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
+function showTab(id, scroll) {
+  if (!TABS.some(t => t.id === id)) return;
+  state.tab = id;
+  try { localStorage.setItem('shk-tab', id); } catch (e) {}
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
+  updateCount();
+  scrollTabIntoView();
+  if (scroll) $('#tabs').scrollIntoView({ block: 'nearest' });
+}
+// Bring any element into view, switching to the tab that holds it first.
+function revealElement(el) {
+  const pane = el.closest('.tabpane');
+  if (pane && pane.hidden) showTab(pane.dataset.tab);
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+// Keep the selected tab visible in the sideways-scrolling tab bar (phones).
+function scrollTabIntoView() {
+  const bar = $('#tabs'), b = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (b && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth))
+    bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
+}
+function updateCount() {
+  const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
+  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  $('#count').textContent = state.q ? `${n} found` : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
+}
+
+function catSection(k) {
+  let body;
+  if (k.id === 'tools') {
+    body = ['skill', 'red', 'blue', 'yellow'].map(t => {
+      const rows = k.items.filter(i => i.type === t && matches(i));
+      return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+    }).join('');
+  } else {
+    const rows = k.items.filter(matches);
+    body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+  }
+  if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined' && !state.q) {
+    const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fold"><summary>${esc(title)}</summary><div class="gbody">
+      <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
+    body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
+  }
+  if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
+  return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
+    <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%</span></div>
+    ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
+}
+
+const bossMatch = b => {
+  if (state.filter === 'missing' && b.status === true) return false;
+  if (!state.q) return true;
+  const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+};
+const bossRow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
+
+function renderLedger(m) {
+  const panes = {};                              // tab id -> html
+  const left = {};                               // tab id -> things still to do
+  const add = (tab, html, todo) => { panes[tab] = (panes[tab] || '') + html; left[tab] = (left[tab] || 0) + (todo || 0); };
+  const todo = items => items.filter(i => i.status !== true).length;
+
+  for (const k of m.cats) if (TAB_OF_CAT[k.id]) add(TAB_OF_CAT[k.id], catSection(k), todo(k.items));
+
+  // Bosses & endings (the Pharloom Bay bosses live on their own tab)
+  const base = m.bosses.filter(b => !b.dlc), bay = m.bosses.filter(b => b.dlc);
+  const reqN = base.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
+  const hearts = base.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
+  const mainRows = base.filter(b => !b.heart && bossMatch(b)), heartRows = base.filter(b => b.heart && bossMatch(b));
+  add('bosses', `<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
     <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
     <p class="cat-note">Bosses that give something that counts or stand in the way of the ending. In Steel Soul a death ends the run, except in memory fights. The tags mark which is which.</p>
-    ${mainRows.length ? `<ul class="items">${mainRows.map(brow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
+    ${mainRows.length ? `<ul class="items">${mainRows.map(bossRow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
     <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
-    ${heartRows.length ? `<ul class="items">${heartRows.map(brow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`);
-
-  parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
+    ${heartRows.length ? `<ul class="items">${heartRows.map(bossRow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`,
+    reqN.length - reqD);
+  add('bosses', `<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
     <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
-    <ul class="items">${ENDINGS.map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
+    <ul class="items">${ENDINGS.filter(e => !state.q || matches({ name: e.name, how: e.how })).map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
+  const bayRows = bay.filter(bossMatch);
+  add('bay', `<section class="cat" id="baybosses"><div class="cat-head"><h2>Pharloom Bay bosses</h2>
+    <span class="tally"><b>${bay.filter(b => b.status).length}</b> / ${bay.length} beaten · not part of completion</span></div>
+    <p class="cat-note">The expansion’s fights. They don’t add to the percentage, but two of them give achievements and Plasmalax gives the Seaswimmer. All are real fights: a death ends a Steel Soul run.</p>
+    ${bayRows.length ? `<ul class="items">${bayRows.map(bossRow).join('')}</ul>` : '<p class="empty">All beaten.</p>'}</section>`, todo(bay));
+
+  const rk = m.cats.find(k => k.id === 'reelbugs');
+  if (rk) add('fishing', renderFishing(m, rk), rk.max - rk.count);
 
   // Achievements
   const ach = (m.ach || []).filter(a => {
@@ -5951,7 +6053,6 @@ function renderLedger(m) {
     const hay = [a.name, a.desc, a.prog].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
   });
-  shown += ach.length;
   const rec = state.record;
   const achNote = rec
     ? `Ticks come from the game’s own record of what this Steam account has unlocked (${esc(rec.name)}, read at ${esc(rec.loadedAt)}${rec.handle ? ', watched live' : ''}). New unlocks pop up here once the game saves.`
@@ -5960,22 +6061,124 @@ function renderLedger(m) {
     const chip = a.status === 'unlocked' ? '<span class="chip unl">Unlocked</span>'
       : a.status === 'earned' ? '<span class="chip yellow">Done on this save</span>' : '';
     const steel = a.id.startsWith('STEEL_SOUL') ? '<span class="chip req">Steel Soul</span>' : '';
+    const bayc = a.id.startsWith('BAY_') ? '<span class="chip dlc">Pharloom Bay</span>' : '';
     const st = a.got ? 'done' : a.status === 'unknown' ? 'unknown' : 'missing';
     return `<li class="item ${st}${state.fresh.has(a.id) ? ' fresh' : ''}" id="ach-${a.id.toLowerCase()}">
       <span class="mk" aria-label="${st}"></span>
-      <div><div class="nm">${esc(a.name)}${steel}${chip}</div><div class="how">${esc(a.desc)}</div>
+      <div><div class="nm">${esc(a.name)}${steel}${bayc}${chip}</div><div class="how">${esc(a.desc)}</div>
         ${a.prog && !a.got ? `<div class="req">${esc(a.prog)}</div>` : ''}
         ${a.status === 'unknown' ? '<div class="req">Only shared.dat can show this one.</div>' : ''}</div>
       <div class="where"></div></li>`;
   };
   const gotN = (m.ach || []).filter(a => a.got).length;
-  parts.push(`<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
+  add('achievements', `<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
     <span class="tally"><b>${gotN}</b> / ${(m.ach || []).length} ${rec ? 'unlocked' : 'done'}</span></div>
     <p class="cat-note">${achNote}</p>
-    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`);
+    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`,
+    (m.ach || []).length - gotN);
 
-  $('#ledger').innerHTML = (state.q ? '' : renderFocus(m)) + parts.join('');
-  $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
+  add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
+
+  $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
+  $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
+  $('#tabs').classList.toggle('searching', !!state.q);
+  updateCount();
+  scrollTabIntoView();
+}
+
+/* ---------- fishing ---------- */
+const FISH_MILESTONES = [[12, 'Reeler’s Rite done'], [22, 'Lava Lure'], [36, 'Lifeblood Lure key'], [60, 'Reeler’s Memento']];
+const FISH_PAY = [5, 8, 15];
+// Which save flags show you have reached each fishing area (null = the save can't tell).
+const FISH_AREA_GATE = {
+  'Pharloom Bay': ['any', ['flag', 'visitedBayTown'], ['flag', 'bayIntroSequenceCompleted']],
+  'Twin Isles': ['flag', 'visitedBayTwins'], 'Clambite Cove': ['flag', 'visitedBayClam'], 'Salty Shell': ['flag', 'visitedBayTavern'],
+  'Sharpshoal Reef': ['any', ['flag', 'visitedBayReef'], ['flag', 'DiscoveredLocation_Reef']],
+  'Scourer’s Fort': ['any', ['flag', 'visitedBayFort'], ['flag', 'DiscoveredLocation_Fort']],
+  "Scourer's Fort": ['any', ['flag', 'visitedBayFort'], ['flag', 'DiscoveredLocation_Fort']],
+  'Saltbreak Manor': ['any', ['flag', 'visitedBayMansion'], ['flag', 'DiscoveredLocation_Mansion']],
+  'Gamorga': ['any', ['flag', 'visitedBayBlueIsland'], ['flag', 'DiscoveredLocation_Blue']],
+  'Drowned Depths': ['any', ['flag', 'visitedKelpCaves'], ['flag', 'DiscoveredLocation_DeepCave']],
+  'The Pillars': ['any', ['flag', 'visitedBayPillar'], ['flag', 'DiscoveredLocation_Pillars']],
+  "Reelers' Raft": ['flag', 'DiscoveredLocation_Raft'], 'Open sea': ['flag', 'UnlockedBaySubmersible'],
+  'Pale Lake': ['any', ['flag', 'visitedBayTown'], ['flag', 'bayIntroSequenceCompleted']],
+};
+const lureOk = (c, it) => it.lure === 'Lava' ? c.flag('hasLavaLure') : it.lure === 'Lifeblood' ? c.flag('HasLocketLure') : true;
+
+function fishTips() {
+  return [
+    'The % on each spot is the chance that a catch there is that species, from the game’s own spawn tables. Junk catches are counted in, so real odds are a little better.',
+    'Missed it? Each cast in the same session makes the species you haven’t caught there more likely (the game’s bad-luck protection).',
+    'Cast into open water away from walls, or wear the Magnetite Dice, and bites come sooner. Small pools can run dry: move on to the next one.',
+    'Bait tools make one species bite sooner: Deep Pearl for the plasmified ones, Volt Filament for Lady’s Veil and Plasmamor, Memory Crystal on Mount Fay, Druid’s Eyes for Mosspuggle, Weavelight for Servitor Lis. Wreath of Purity slows Scradlug down.',
+    'Fish the Reelers’ Raft and Hatchery Rock’s high pool before you finish their wishes: both disappear afterwards.',
+    'Reelbugs caught in Lost Verdania fade into silk and never count. Catch Greenleaf in the Memorium instead.',
+  ];
+}
+
+function renderFishing(m, rk) {
+  const c = m.c, n = rk.count;
+  const rod = c.tool(['Linecaster']);
+  const waiting = rk.items.filter(i => i.status !== true && i.caught);
+  const pct = Math.min(100, 100 * n / 60);
+  const marks = FISH_MILESTONES.map(([at, label]) => `<li class="ms${n >= at ? ' got' : ''}" style="left:${(100 * at / 60).toFixed(2)}%">
+    <span class="ms-dot"></span><span class="ms-l"><b>${at}</b> <span class="ms-t">${esc(label)}</span></span></li>`).join('');
+  const st = (ok, label, d) => `<span class="fstat ${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${esc(label)}${d ? ` <i>${esc(d)}</i>` : ''}</span>`;
+  const head = `<div class="fishhead">
+    <div class="fh-num"><b>${n}</b><span>/ 60 handed in</span></div>
+    <div class="fh-bar"><div class="bar big"><i style="width:${pct.toFixed(1)}%"></i></div><ul class="ms-list">${marks}</ul></div>
+    <div class="fh-stats">${st(rod, 'Linecaster')}${st(c.quest('Bay Linecaster'), 'Reeler’s Rite', n < 12 ? `at 12 (${12 - n} to go)` : '')}${st(c.flag('hasLavaLure'), 'Lava Lure', n < 22 ? `at 22 (${22 - n} to go)` : '')}${st(c.flag('HasLocketLure'), 'Lifeblood Lure', n < 36 ? `key at 36 (${36 - n} to go)` : '')}${st(c.flag('BayMansionAttendantGaveMemento'), 'Reeler’s Memento', n < 60 ? `at 60` : '')}</div>
+    ${waiting.length ? `<p class="fwait"><b>${waiting.length} caught but not handed in:</b> ${waiting.map(i => esc(i.name)).join(', ')}. Bring them to Saltservant Scratch in Saltbreak Manor.</p>` : ''}</div>`;
+
+  const fx = (typeof GUIDE_EXTRA !== 'undefined' && GUIDE_EXTRA._fishing) || {};
+  const steps = [['Get the Linecaster', fx.linecaster], ['Cast and reel', fx.basics], ['Hand them in', fx.board], ['Lures', fx.lures], ['The Reeler’s Memento', fx.memento]]
+    .filter(([, t]) => t).map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('');
+  const guide = state.q ? '' : `<div class="fishguide">
+    <details class="guide fold" ${n === 0 ? 'open' : ''}><summary>How to fish, step by step</summary><div class="gbody"><ol class="gsteps">${steps}</ol></div></details>
+    <details class="guide fold"><summary>Tips for rare catches</summary><div class="gbody"><ul class="gsteps">${fishTips().map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details></div>`;
+
+  // Where to fish next: areas ranked by how many missing species you can catch there now.
+  const areas = {};
+  for (const it of rk.items) {
+    if (it.status === true) continue;
+    for (const [g, p, area, place] of it.spots || []) {
+      const a = areas[area] || (areas[area] = { area, spec: new Map() });
+      const prev = a.spec.get(it.key);
+      if (!prev || p > prev.p) a.spec.set(it.key, { it, p, place });
+    }
+  }
+  const gateOf = a => FISH_AREA_GATE[a] ? c.check(FISH_AREA_GATE[a]) : null;
+  const ranked = Object.values(areas).map(a => {
+    const list = [...a.spec.values()].sort((x, y) => y.p - x.p);
+    const reached = gateOf(a.area);
+    const now = list.filter(x => rod && lureOk(c, x.it) && reached !== false);
+    return { ...a, list, reached, now };
+  }).sort((x, y) => (y.now.length - x.now.length) || (y.list.length - x.list.length));
+  const card = a => `<div class="fcard spot"><h3>${esc(a.area)} <span class="fcount">${a.now.length ? `${a.now.length} to catch now` : `${a.list.length} missing`}</span></h3>
+    ${a.reached === false ? '<p class="fd">Not reached on this save yet.</p>' : ''}
+    <ul class="ready">${a.list.slice(0, 6).map(x => `<li>${focusLink(x.it)}<span class="rmeta">${Math.round(x.p)}% · ${esc(x.place)}</span>
+      ${x.it.lure ? `<span class="chip req">${esc(x.it.lure)}</span>` : ''}</li>`).join('')}</ul>
+    ${a.list.length > 6 ? `<p class="fd">…and ${a.list.length - 6} more.</p>` : ''}</div>`;
+  const planner = state.q || !ranked.length ? '' : `<h3 class="sub-h">Where to fish next</h3>
+    <p class="cat-note">${rod ? 'Places ranked by how many of your missing reelbugs bite there right now (with your lures and the places you have reached).' : 'Get the Linecaster first. These are the places with the most species you still need.'}</p>
+    <div class="fgrid spots">${ranked.slice(0, 6).map(card).join('')}</div>`;
+
+  // Full list, grouped by the area where each one bites best
+  const tierBtns = ['all', 0, 1, 2].map(t => `<button type="button" data-tier="${t}" aria-pressed="${String(state.fishTier) === String(t)}">${t === 'all' ? 'All' : TIER_LABEL[t]}</button>`).join('');
+  const shown = rk.items.filter(i => matches(i) && (state.fishTier === 'all' || String(i.tier) === String(state.fishTier)));
+  const bestArea = i => (i.spots && i.spots[0] && i.spots[0][2]) || i.region;
+  const groups = [...new Set(rk.items.map(bestArea))].sort();
+  const list = groups.map(g => {
+    const rows = shown.filter(i => bestArea(i) === g);
+    const all = rk.items.filter(i => bestArea(i) === g), d = all.filter(i => i.status === true).length;
+    return rows.length ? `<h3 class="sub-h">${esc(g)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+  }).join('') || `<p class="empty">${rk.full ? 'All 60 handed in. Well done.' : 'Nothing matches the filter.'}</p>`;
+
+  return `<section class="cat" id="fishing"><div class="cat-head"><h2>Fishing</h2>
+    <span class="tally"><b>${n}</b> / 60 reelbugs handed in · not part of completion</span></div>
+    ${head}${guide}${planner}
+    <div class="fishlist-head"><h3 class="sub-h">All 60 reelbugs</h3><div class="seg" id="fishtier" role="group" aria-label="Rarity">${tierBtns}</div></div>
+    <div id="reelbugs">${list}</div></section>`;
 }
 
 /* ---------- loading saves ---------- */
@@ -6264,10 +6467,29 @@ function init() {
     renderLedger(state.slots[state.active].model);
     const row = document.getElementById(a.getAttribute('href').slice(1));
     if (row) {
+      const pane = row.closest('.tabpane');
+      if (pane && pane.hidden) showTab(pane.dataset.tab);
       row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
       row.classList.add('flash');
       setTimeout(() => row.classList.remove('flash'), 1600);
     }
+  });
+  // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward, fishing rarity filter
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('jump')) return;
+    const id = a.getAttribute('href').slice(1);
+    if (TABS.some(t => t.id === id)) { e.preventDefault(); showTab(id, true); return; }
+    const el = id && document.getElementById(id);
+    if (el && el.closest('.tabpane')) { e.preventDefault(); revealElement(el); }
+  });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
+  $('#ledger').addEventListener('click', e => {
+    const b = e.target.closest('#fishtier button');
+    if (!b) return;
+    state.fishTier = b.dataset.tier === 'all' ? 'all' : Number(b.dataset.tier);
+    renderLedger(state.slots[state.active].model);
   });
   setupApp();
   setupReopen();

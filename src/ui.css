@@ -254,3 +254,53 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
   @keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
 }
 @media (prefers-reduced-motion: reduce) { .item.fresh { animation: none; background: var(--brass-soft); } }
+
+/* ---------- tabs ---------- */
+.tabs { flex: 1 0 100%; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: -2px 0 4px;
+  border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 0; background: none; color: var(--muted); font: 600 14px/1 var(--body); padding: 10px 12px 11px;
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 40px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--thread); }
+.tab-n { display: inline-block; margin-left: 6px; min-width: 20px; padding: 2px 6px; border-radius: 999px; font-size: 11px;
+  background: var(--line); color: var(--ink); text-align: center; }
+.tabs.searching .tab { opacity: .45; }
+.tabpane > .cat:first-child, .tabpane > .focus:first-child { margin-top: 18px; }
+
+/* ---------- fishing ---------- */
+.fishhead { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 16px 18px 12px; margin-top: 12px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 22px; align-items: center; }
+.fh-num b { font-family: var(--body); font-weight: 600; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fh-num span { display: block; color: var(--muted); font-size: 12px; }
+.fh-bar { position: relative; padding-bottom: 46px; }
+.bar.big { height: 10px; border-radius: 5px; }
+.ms-list { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 0; }
+.ms { position: absolute; top: -2px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 92px; }
+.ms:last-child { transform: translateX(-88%); align-items: flex-end; }
+.ms-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+.ms.got .ms-dot { border-color: var(--brass); background: var(--brass); }
+.ms-l { margin-top: 6px; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.25; }
+.ms:last-child .ms-l { text-align: right; }
+.ms.got .ms-l { color: var(--ink); }
+.fh-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.fstat { color: var(--muted); }
+.fstat.ok { color: var(--ink); }
+.fstat i { font-style: normal; color: var(--muted); font-size: 12px; }
+.fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--brass-soft); font-size: 13px; }
+.fishguide { display: grid; gap: 8px; margin-top: 12px; }
+.guide.fold > summary { font-weight: 600; }
+.fgrid.spots .fcard h3 { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); font-family: var(--display); }
+.fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.fishlist-head .sub-h { margin: 0; }
+ul.spots { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+ul.spots li { padding: 2px 0; }
+ul.spots b { display: inline-block; min-width: 38px; font-variant-numeric: tabular-nums; }
+ul.spots .sa { color: var(--muted); margin-right: 4px; }
+@media (max-width: 640px) {
+  .fishhead { grid-template-columns: minmax(0, 1fr); }
+  .ms { width: 40px; }
+  .ms-t { display: none; }
+  .fh-bar { padding-bottom: 28px; }
+  .fgrid.spots { grid-template-columns: minmax(0, 1fr); }
+}

@@ -22,7 +22,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    Then open the numbered folder (your Steam account) and pick the slot.
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
-3. Start with **What to focus on next** at the top. It reads your save and shows:
+3. The page has tabs: **Next steps**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing** and Achievements, each showing how many things are left. Search looks through all of them. Start with **Next steps**. It reads your save and shows:
    - the next step on the main route to Lost Lace (20 milestones),
    - the ability that would open the most items you're missing,
    - what you can get **right now** with the abilities you have. Click any of these to jump to its guide.
@@ -80,9 +80,16 @@ Every 1% the game counts, exactly as the game adds it up:
 
 With the free **Pharloom Bay** expansion (game version 1.1) completion goes up to **107%**. Steel Heart still needs 100%, so you can leave out any 7%. The tracker also lists the expansion's four bosses (Dreadclaw, Abersham the Insatiable, Captain Blueblood, Plasmidia), which don't count toward completion.
 
-### Reelbugs (fishing)
+### Fishing (reelbugs)
 
-All **60 reelbugs** you catch with the Linecaster, grouped by where they live. Each row shows its rarity, the lure it needs (Lava Lure for lava pools, Lifeblood Lure for plasmified ones), the game's own hint and the fishing spots where it bites most, with the odds taken from the game's spawn tables. It ticks off when the reelbug is handed in at the reelbug board, and flags ones you've caught but not handed in yet. Handing in all of them earns the Reeler's Memento (achievement *Angler*). Reelbugs don't count toward completion.
+The **Fishing** tab is a full guide and tracker for all **60 reelbugs** you catch with the Linecaster:
+
+- **Progress** toward Scratch's rewards: 12 species finish Reeler's Rite, 22 give the Lava Lure, 36 the key to the Lifeblood Lure, 60 the Reeler's Memento (achievement *Angler*). It also lists anything you've caught but not handed in yet.
+- **How to fish, step by step**: getting the Linecaster, casting and reeling, handing in (5 / 8 / 15 rosaries by rarity), lures, and tips for rare catches (bait tools, bad-luck protection, spots that disappear).
+- **Where to fish next**: places ranked by how many of your missing reelbugs bite there right now, with your lures and the places you've reached.
+- **Every species** with its rarity and pay, the lure it needs, its bait tool if it has one, the game's hint, and up to three named spots with the odds from the game's spawn tables (for example *36% Drowned Depths, deepest pool*).
+
+Reelbugs don't count toward completion.
 
 It also lists the bosses that give counted items or block the ending. Each fight is marked *dangerous* or *safe to lose*, because memory fights don't end a Steel Soul run.
 

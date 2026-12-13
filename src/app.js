@@ -325,7 +325,7 @@ function matches(it) {
   if (!state.q) return true;
   const g = it.guide ? [it.guide.steps.join(' '), it.guide.other, it.guide.tip].join(' ') : '';
   const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, it.region, it.hint, it.lure,
-    (it.spots || []).map(x => x[0]).join(' '), g].join(' ').toLowerCase();
+    (it.spots || []).map(x => x.slice(2).join(' ')).join(' '), (it.bait || []).join(' '), g].join(' ').toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
@@ -378,18 +378,22 @@ function itemRow(it) {
 // A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
 // game's spawn tables (internal spot names, e.g. "Bay Kelp Deep").
 function reelbugRow(it, st) {
-  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')}</span>`
+  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')} · ${FISH_PAY[it.tier] || ''} rosaries</span>`
     + (it.lure ? `<span class="chip req">${esc(it.lure)} Lure</span>` : '')
-    + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '');
-  const spots = (it.spots || []).slice(0, 3).map(([n, p]) => `${esc(n.replace(/_/g, ' '))} <b>${Math.round(p)}%</b>`).join(' · ');
+    + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '')
+    + ((it.bait || []).length ? `<span class="chip blue">bait: ${esc(it.bait.join(', '))}</span>` : '');
+  // Up to three places, best odds first: area, the exact water and the chance a catch there is this species.
+  const spots = (it.spots || []).slice(0, 3).map(([g, p, area, place]) =>
+    `<li><b>${Math.round(p)}%</b> <span class="sa">${esc(area || '')}</span> ${esc(place || g)}</li>`).join('');
   const caught = it.status !== true && it.caught;
   return `<li class="item ${st}" id="${rowId(it)}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
-      ${caught ? '<div class="gate ready">Caught: hand it in at the reelbug board</div>' : gateLine(it)}
+      ${caught ? '<div class="gate ready">Caught: hand it in to Saltservant Scratch in Saltbreak Manor</div>' : gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
+      ${spots ? `<ul class="spots">${spots}</ul>` : ''}
       ${it.hint ? `<div class="req">Game’s hint: “${esc(it.hint)}”</div>` : ''}
-      ${spots ? `<div class="req">Bites most at: ${spots}</div>` : ''}
+      ${(it.repel || []).length ? `<div class="req">Takes off ${esc(it.repel.join(', '))} first: it makes this one bite slower.</div>` : ''}
       ${guideBlock(it)}</div>
     <div class="where">${esc(it.area || it.region || '')}${linkRow(it)}</div></li>`;
 }
@@ -452,7 +456,7 @@ function renderFocus(m) {
     cards.push(`<div class="fcard"><h3>Reelbugs <span class="fcount">${rk.count} / ${rk.max}</span></h3>
       <p class="ft">${waiting.length ? `${waiting.length} caught, not handed in yet` : `${rk.count} handed in`}</p>
       <p class="fd">${rod && rod.status !== true ? `Get the Linecaster first. ${focusLink(rod, 'How to get it')}`
-        : `${canNow.length} more you can fish for now.`} <a href="#reelbugs">Fishing list</a></p>
+        : `${canNow.length} more you can fish for now.`} <a href="#fishing">Fishing tab</a></p>
       ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
   }
 
@@ -473,65 +477,112 @@ function linkRow(it) {
   return a.length ? `<div class="links">${a.join('')}</div>` : '';
 }
 
-function renderLedger(m) {
-  let shown = 0;
-  const parts = m.cats.map(k => {
-    let body;
-    if (k.id === 'reelbugs') {
-      const regions = [...new Set(k.items.map(i => i.region))].sort();
-      body = regions.map(r => {
-        const rows = k.items.filter(i => i.region === r && matches(i));
-        shown += rows.length;
-        const all = k.items.filter(i => i.region === r), d = all.filter(i => i.status === true).length;
-        return rows.length ? `<h3 class="sub-h">${esc(r)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-      }).join('');
-      const fx = typeof GUIDE_EXTRA !== 'undefined' && GUIDE_EXTRA._fishing;
-      if (fx) body = `<details class="guide fishing"><summary>How fishing works</summary><div class="gbody">${['basics', 'linecaster', 'lures', 'board', 'memento']
-        .filter(x => fx[x]).map(x => `<p><b>${esc({ basics: 'Basics', linecaster: 'Linecaster', lures: 'Lures', board: 'Handing them in', memento: 'Reeler’s Memento' }[x])}</b> ${esc(fx[x])}</p>`).join('')}</div></details>` + body;
-    } else if (k.id === 'tools') {
-      body = ['skill', 'red', 'blue', 'yellow'].map(t => {
-        const rows = k.items.filter(i => i.type === t && matches(i));
-        shown += rows.length;
-        return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-      }).join('');
-    } else {
-      const rows = k.items.filter(matches);
-      shown += rows.length;
-      body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-    }
-    if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined') {
-      const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fishing"><summary>${esc(title)}</summary><div class="gbody">
-        <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
-      body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
-    }
-    if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
-    return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
-      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${k.helper ? 'extra, not part of completion' : `${Math.max(0, k.pct)} of ${k.pctMax}%`}</span></div>
-      ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
-  });
+/* ---------- tabs ---------- */
+const TABS = [
+  { id: 'next', label: 'Next steps' },
+  { id: 'collectibles', label: 'Collectibles', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
+  { id: 'tools', label: 'Tools', cats: ['tools'] },
+  { id: 'bosses', label: 'Bosses & endings' },
+  { id: 'bay', label: 'Pharloom Bay', cats: ['bay'] },
+  { id: 'fishing', label: 'Fishing' },
+  { id: 'achievements', label: 'Achievements' },
+];
+const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
+try { const t = (location.hash || '').slice(1) || localStorage.getItem('shk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
+state.tab = state.tab || 'next';
+state.fishTier = 'all';
 
-  const bossRows = m.bosses.filter(b => {
-    if (state.filter === 'missing' && b.status === true) return false;
-    if (!state.q) return true;
-    const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
-  });
-  shown += bossRows.length;
-  const reqN = m.bosses.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
-  const hearts = m.bosses.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
-  const brow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
-  const mainRows = bossRows.filter(b => !b.heart), heartRows = bossRows.filter(b => b.heart);
-  parts.push(`<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
+function showTab(id, scroll) {
+  if (!TABS.some(t => t.id === id)) return;
+  state.tab = id;
+  try { localStorage.setItem('shk-tab', id); } catch (e) {}
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
+  updateCount();
+  scrollTabIntoView();
+  if (scroll) $('#tabs').scrollIntoView({ block: 'nearest' });
+}
+// Bring any element into view, switching to the tab that holds it first.
+function revealElement(el) {
+  const pane = el.closest('.tabpane');
+  if (pane && pane.hidden) showTab(pane.dataset.tab);
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+// Keep the selected tab visible in the sideways-scrolling tab bar (phones).
+function scrollTabIntoView() {
+  const bar = $('#tabs'), b = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (b && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth))
+    bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
+}
+function updateCount() {
+  const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
+  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  $('#count').textContent = state.q ? `${n} found` : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
+}
+
+function catSection(k) {
+  let body;
+  if (k.id === 'tools') {
+    body = ['skill', 'red', 'blue', 'yellow'].map(t => {
+      const rows = k.items.filter(i => i.type === t && matches(i));
+      return rows.length ? `<h3 class="sub-h">${esc(TYPE_GROUP[t])}</h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+    }).join('');
+  } else {
+    const rows = k.items.filter(matches);
+    body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+  }
+  if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined' && !state.q) {
+    const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fold"><summary>${esc(title)}</summary><div class="gbody">
+      <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
+    body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
+  }
+  if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
+  return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
+    <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%</span></div>
+    ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
+}
+
+const bossMatch = b => {
+  if (state.filter === 'missing' && b.status === true) return false;
+  if (!state.q) return true;
+  const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+};
+const bossRow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
+
+function renderLedger(m) {
+  const panes = {};                              // tab id -> html
+  const left = {};                               // tab id -> things still to do
+  const add = (tab, html, todo) => { panes[tab] = (panes[tab] || '') + html; left[tab] = (left[tab] || 0) + (todo || 0); };
+  const todo = items => items.filter(i => i.status !== true).length;
+
+  for (const k of m.cats) if (TAB_OF_CAT[k.id]) add(TAB_OF_CAT[k.id], catSection(k), todo(k.items));
+
+  // Bosses & endings (the Pharloom Bay bosses live on their own tab)
+  const base = m.bosses.filter(b => !b.dlc), bay = m.bosses.filter(b => b.dlc);
+  const reqN = base.filter(b => b.req), reqD = reqN.filter(b => b.status).length;
+  const hearts = base.filter(b => b.heart && b.name !== 'Shrine Guardian Seth').filter(b => b.status).length;
+  const mainRows = base.filter(b => !b.heart && bossMatch(b)), heartRows = base.filter(b => b.heart && bossMatch(b));
+  add('bosses', `<section class="cat" id="bosses"><div class="cat-head"><h2>Bosses</h2>
     <span class="tally"><b>${reqD}</b> / ${reqN.length} required</span></div>
     <p class="cat-note">Bosses that give something that counts or stand in the way of the ending. In Steel Soul a death ends the run, except in memory fights. The tags mark which is which.</p>
-    ${mainRows.length ? `<ul class="items">${mainRows.map(brow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
+    ${mainRows.length ? `<ul class="items">${mainRows.map(bossRow).join('')}</ul>` : `<p class="empty">All required bosses beaten.</p>`}
     <h3 class="sub-h">Old Hearts for the Everbloom: any 3 of 4 (${Math.min(hearts, 3)} / 3)</h3>
-    ${heartRows.length ? `<ul class="items">${heartRows.map(brow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`);
-
-  parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
+    ${heartRows.length ? `<ul class="items">${heartRows.map(bossRow).join('')}</ul>` : `<p class="empty">All beaten.</p>`}</section>`,
+    reqN.length - reqD);
+  add('bosses', `<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
     <span class="tally">${ENDINGS.filter(e => m.endingsBits & e.bit).length} / ${ENDINGS.length} seen on this save</span></div>
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
-    <ul class="items">${ENDINGS.map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
+    <ul class="items">${ENDINGS.filter(e => !state.q || matches({ name: e.name, how: e.how })).map(e => itemRow({ ...withLinks('endings', e), status: !!(m.endingsBits & e.bit), area: e.act })).join('')}</ul></section>`);
+  const bayRows = bay.filter(bossMatch);
+  add('bay', `<section class="cat" id="baybosses"><div class="cat-head"><h2>Pharloom Bay bosses</h2>
+    <span class="tally"><b>${bay.filter(b => b.status).length}</b> / ${bay.length} beaten · not part of completion</span></div>
+    <p class="cat-note">The expansion’s fights. They don’t add to the percentage, but two of them give achievements and Plasmalax gives the Seaswimmer. All are real fights: a death ends a Steel Soul run.</p>
+    ${bayRows.length ? `<ul class="items">${bayRows.map(bossRow).join('')}</ul>` : '<p class="empty">All beaten.</p>'}</section>`, todo(bay));
+
+  const rk = m.cats.find(k => k.id === 'reelbugs');
+  if (rk) add('fishing', renderFishing(m, rk), rk.max - rk.count);
 
   // Achievements
   const ach = (m.ach || []).filter(a => {
@@ -540,7 +591,6 @@ function renderLedger(m) {
     const hay = [a.name, a.desc, a.prog].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
   });
-  shown += ach.length;
   const rec = state.record;
   const achNote = rec
     ? `Ticks come from the game’s own record of what this Steam account has unlocked (${esc(rec.name)}, read at ${esc(rec.loadedAt)}${rec.handle ? ', watched live' : ''}). New unlocks pop up here once the game saves.`
@@ -549,22 +599,124 @@ function renderLedger(m) {
     const chip = a.status === 'unlocked' ? '<span class="chip unl">Unlocked</span>'
       : a.status === 'earned' ? '<span class="chip yellow">Done on this save</span>' : '';
     const steel = a.id.startsWith('STEEL_SOUL') ? '<span class="chip req">Steel Soul</span>' : '';
+    const bayc = a.id.startsWith('BAY_') ? '<span class="chip dlc">Pharloom Bay</span>' : '';
     const st = a.got ? 'done' : a.status === 'unknown' ? 'unknown' : 'missing';
     return `<li class="item ${st}${state.fresh.has(a.id) ? ' fresh' : ''}" id="ach-${a.id.toLowerCase()}">
       <span class="mk" aria-label="${st}"></span>
-      <div><div class="nm">${esc(a.name)}${steel}${chip}</div><div class="how">${esc(a.desc)}</div>
+      <div><div class="nm">${esc(a.name)}${steel}${bayc}${chip}</div><div class="how">${esc(a.desc)}</div>
         ${a.prog && !a.got ? `<div class="req">${esc(a.prog)}</div>` : ''}
         ${a.status === 'unknown' ? '<div class="req">Only shared.dat can show this one.</div>' : ''}</div>
       <div class="where"></div></li>`;
   };
   const gotN = (m.ach || []).filter(a => a.got).length;
-  parts.push(`<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
+  add('achievements', `<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
     <span class="tally"><b>${gotN}</b> / ${(m.ach || []).length} ${rec ? 'unlocked' : 'done'}</span></div>
     <p class="cat-note">${achNote}</p>
-    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`);
+    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`,
+    (m.ach || []).length - gotN);
 
-  $('#ledger').innerHTML = (state.q ? '' : renderFocus(m)) + parts.join('');
-  $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
+  add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
+
+  $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
+  $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
+  $('#tabs').classList.toggle('searching', !!state.q);
+  updateCount();
+  scrollTabIntoView();
+}
+
+/* ---------- fishing ---------- */
+const FISH_MILESTONES = [[12, 'Reeler’s Rite done'], [22, 'Lava Lure'], [36, 'Lifeblood Lure key'], [60, 'Reeler’s Memento']];
+const FISH_PAY = [5, 8, 15];
+// Which save flags show you have reached each fishing area (null = the save can't tell).
+const FISH_AREA_GATE = {
+  'Pharloom Bay': ['any', ['flag', 'visitedBayTown'], ['flag', 'bayIntroSequenceCompleted']],
+  'Twin Isles': ['flag', 'visitedBayTwins'], 'Clambite Cove': ['flag', 'visitedBayClam'], 'Salty Shell': ['flag', 'visitedBayTavern'],
+  'Sharpshoal Reef': ['any', ['flag', 'visitedBayReef'], ['flag', 'DiscoveredLocation_Reef']],
+  'Scourer’s Fort': ['any', ['flag', 'visitedBayFort'], ['flag', 'DiscoveredLocation_Fort']],
+  "Scourer's Fort": ['any', ['flag', 'visitedBayFort'], ['flag', 'DiscoveredLocation_Fort']],
+  'Saltbreak Manor': ['any', ['flag', 'visitedBayMansion'], ['flag', 'DiscoveredLocation_Mansion']],
+  'Gamorga': ['any', ['flag', 'visitedBayBlueIsland'], ['flag', 'DiscoveredLocation_Blue']],
+  'Drowned Depths': ['any', ['flag', 'visitedKelpCaves'], ['flag', 'DiscoveredLocation_DeepCave']],
+  'The Pillars': ['any', ['flag', 'visitedBayPillar'], ['flag', 'DiscoveredLocation_Pillars']],
+  "Reelers' Raft": ['flag', 'DiscoveredLocation_Raft'], 'Open sea': ['flag', 'UnlockedBaySubmersible'],
+  'Pale Lake': ['any', ['flag', 'visitedBayTown'], ['flag', 'bayIntroSequenceCompleted']],
+};
+const lureOk = (c, it) => it.lure === 'Lava' ? c.flag('hasLavaLure') : it.lure === 'Lifeblood' ? c.flag('HasLocketLure') : true;
+
+function fishTips() {
+  return [
+    'The % on each spot is the chance that a catch there is that species, from the game’s own spawn tables. Junk catches are counted in, so real odds are a little better.',
+    'Missed it? Each cast in the same session makes the species you haven’t caught there more likely (the game’s bad-luck protection).',
+    'Cast into open water away from walls, or wear the Magnetite Dice, and bites come sooner. Small pools can run dry: move on to the next one.',
+    'Bait tools make one species bite sooner: Deep Pearl for the plasmified ones, Volt Filament for Lady’s Veil and Plasmamor, Memory Crystal on Mount Fay, Druid’s Eyes for Mosspuggle, Weavelight for Servitor Lis. Wreath of Purity slows Scradlug down.',
+    'Fish the Reelers’ Raft and Hatchery Rock’s high pool before you finish their wishes: both disappear afterwards.',
+    'Reelbugs caught in Lost Verdania fade into silk and never count. Catch Greenleaf in the Memorium instead.',
+  ];
+}
+
+function renderFishing(m, rk) {
+  const c = m.c, n = rk.count;
+  const rod = c.tool(['Linecaster']);
+  const waiting = rk.items.filter(i => i.status !== true && i.caught);
+  const pct = Math.min(100, 100 * n / 60);
+  const marks = FISH_MILESTONES.map(([at, label]) => `<li class="ms${n >= at ? ' got' : ''}" style="left:${(100 * at / 60).toFixed(2)}%">
+    <span class="ms-dot"></span><span class="ms-l"><b>${at}</b> <span class="ms-t">${esc(label)}</span></span></li>`).join('');
+  const st = (ok, label, d) => `<span class="fstat ${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${esc(label)}${d ? ` <i>${esc(d)}</i>` : ''}</span>`;
+  const head = `<div class="fishhead">
+    <div class="fh-num"><b>${n}</b><span>/ 60 handed in</span></div>
+    <div class="fh-bar"><div class="bar big"><i style="width:${pct.toFixed(1)}%"></i></div><ul class="ms-list">${marks}</ul></div>
+    <div class="fh-stats">${st(rod, 'Linecaster')}${st(c.quest('Bay Linecaster'), 'Reeler’s Rite', n < 12 ? `at 12 (${12 - n} to go)` : '')}${st(c.flag('hasLavaLure'), 'Lava Lure', n < 22 ? `at 22 (${22 - n} to go)` : '')}${st(c.flag('HasLocketLure'), 'Lifeblood Lure', n < 36 ? `key at 36 (${36 - n} to go)` : '')}${st(c.flag('BayMansionAttendantGaveMemento'), 'Reeler’s Memento', n < 60 ? `at 60` : '')}</div>
+    ${waiting.length ? `<p class="fwait"><b>${waiting.length} caught but not handed in:</b> ${waiting.map(i => esc(i.name)).join(', ')}. Bring them to Saltservant Scratch in Saltbreak Manor.</p>` : ''}</div>`;
+
+  const fx = (typeof GUIDE_EXTRA !== 'undefined' && GUIDE_EXTRA._fishing) || {};
+  const steps = [['Get the Linecaster', fx.linecaster], ['Cast and reel', fx.basics], ['Hand them in', fx.board], ['Lures', fx.lures], ['The Reeler’s Memento', fx.memento]]
+    .filter(([, t]) => t).map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('');
+  const guide = state.q ? '' : `<div class="fishguide">
+    <details class="guide fold" ${n === 0 ? 'open' : ''}><summary>How to fish, step by step</summary><div class="gbody"><ol class="gsteps">${steps}</ol></div></details>
+    <details class="guide fold"><summary>Tips for rare catches</summary><div class="gbody"><ul class="gsteps">${fishTips().map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details></div>`;
+
+  // Where to fish next: areas ranked by how many missing species you can catch there now.
+  const areas = {};
+  for (const it of rk.items) {
+    if (it.status === true) continue;
+    for (const [g, p, area, place] of it.spots || []) {
+      const a = areas[area] || (areas[area] = { area, spec: new Map() });
+      const prev = a.spec.get(it.key);
+      if (!prev || p > prev.p) a.spec.set(it.key, { it, p, place });
+    }
+  }
+  const gateOf = a => FISH_AREA_GATE[a] ? c.check(FISH_AREA_GATE[a]) : null;
+  const ranked = Object.values(areas).map(a => {
+    const list = [...a.spec.values()].sort((x, y) => y.p - x.p);
+    const reached = gateOf(a.area);
+    const now = list.filter(x => rod && lureOk(c, x.it) && reached !== false);
+    return { ...a, list, reached, now };
+  }).sort((x, y) => (y.now.length - x.now.length) || (y.list.length - x.list.length));
+  const card = a => `<div class="fcard spot"><h3>${esc(a.area)} <span class="fcount">${a.now.length ? `${a.now.length} to catch now` : `${a.list.length} missing`}</span></h3>
+    ${a.reached === false ? '<p class="fd">Not reached on this save yet.</p>' : ''}
+    <ul class="ready">${a.list.slice(0, 6).map(x => `<li>${focusLink(x.it)}<span class="rmeta">${Math.round(x.p)}% · ${esc(x.place)}</span>
+      ${x.it.lure ? `<span class="chip req">${esc(x.it.lure)}</span>` : ''}</li>`).join('')}</ul>
+    ${a.list.length > 6 ? `<p class="fd">…and ${a.list.length - 6} more.</p>` : ''}</div>`;
+  const planner = state.q || !ranked.length ? '' : `<h3 class="sub-h">Where to fish next</h3>
+    <p class="cat-note">${rod ? 'Places ranked by how many of your missing reelbugs bite there right now (with your lures and the places you have reached).' : 'Get the Linecaster first. These are the places with the most species you still need.'}</p>
+    <div class="fgrid spots">${ranked.slice(0, 6).map(card).join('')}</div>`;
+
+  // Full list, grouped by the area where each one bites best
+  const tierBtns = ['all', 0, 1, 2].map(t => `<button type="button" data-tier="${t}" aria-pressed="${String(state.fishTier) === String(t)}">${t === 'all' ? 'All' : TIER_LABEL[t]}</button>`).join('');
+  const shown = rk.items.filter(i => matches(i) && (state.fishTier === 'all' || String(i.tier) === String(state.fishTier)));
+  const bestArea = i => (i.spots && i.spots[0] && i.spots[0][2]) || i.region;
+  const groups = [...new Set(rk.items.map(bestArea))].sort();
+  const list = groups.map(g => {
+    const rows = shown.filter(i => bestArea(i) === g);
+    const all = rk.items.filter(i => bestArea(i) === g), d = all.filter(i => i.status === true).length;
+    return rows.length ? `<h3 class="sub-h">${esc(g)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+  }).join('') || `<p class="empty">${rk.full ? 'All 60 handed in. Well done.' : 'Nothing matches the filter.'}</p>`;
+
+  return `<section class="cat" id="fishing"><div class="cat-head"><h2>Fishing</h2>
+    <span class="tally"><b>${n}</b> / 60 reelbugs handed in · not part of completion</span></div>
+    ${head}${guide}${planner}
+    <div class="fishlist-head"><h3 class="sub-h">All 60 reelbugs</h3><div class="seg" id="fishtier" role="group" aria-label="Rarity">${tierBtns}</div></div>
+    <div id="reelbugs">${list}</div></section>`;
 }
 
 /* ---------- loading saves ---------- */
@@ -853,10 +1005,29 @@ function init() {
     renderLedger(state.slots[state.active].model);
     const row = document.getElementById(a.getAttribute('href').slice(1));
     if (row) {
+      const pane = row.closest('.tabpane');
+      if (pane && pane.hidden) showTab(pane.dataset.tab);
       row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
       row.classList.add('flash');
       setTimeout(() => row.classList.remove('flash'), 1600);
     }
+  });
+  // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward, fishing rarity filter
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('jump')) return;
+    const id = a.getAttribute('href').slice(1);
+    if (TABS.some(t => t.id === id)) { e.preventDefault(); showTab(id, true); return; }
+    const el = id && document.getElementById(id);
+    if (el && el.closest('.tabpane')) { e.preventDefault(); revealElement(el); }
+  });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
+  $('#ledger').addEventListener('click', e => {
+    const b = e.target.closest('#fishtier button');
+    if (!b) return;
+    state.fishTier = b.dataset.tier === 'all' ? 'all' : Number(b.dataset.tier);
+    renderLedger(state.slots[state.active].model);
   });
   setupApp();
   setupReopen();

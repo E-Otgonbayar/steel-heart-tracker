@@ -12,13 +12,19 @@
   "spots": [
    [
     "Swamp Aqueduct High",
-    38.5
+    38.5,
+    "Putrified Ducts",
+    "Muck pool right of the Bellway"
    ],
    [
     "Swamp Aqueduct Low",
-    33.3
+    33.3,
+    "Putrified Ducts",
+    "Lower muck pools"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Tar Slug",
@@ -33,25 +39,37 @@
   "spots": [
    [
     "Lava Dock Low",
-    28.6
+    28.6,
+    "Deep Docks",
+    "Lava below Ballow's Diving Bell"
    ],
    [
     "Lava Dock Mid",
-    26.3
+    26.3,
+    "Deep Docks",
+    "Middle Docks lava, including the forge"
    ],
    [
     "Lava Dock High",
-    20.0
+    20.0,
+    "Far Fields",
+    "Lava where the Far Fields meet the Docks"
    ],
    [
     "Lava",
-    11.1
+    11.1,
+    "Deep Docks",
+    "Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"
    ],
    [
     "Lava Fields Left",
-    5.6
+    5.6,
+    "Far Fields",
+    "West Far Fields lava"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Bone Urchin",
@@ -66,21 +84,31 @@
   "spots": [
    [
     "Lava Fields Right",
-    23.8
+    23.8,
+    "Far Fields",
+    "East Far Fields lava (Fourth Chorus arena)"
    ],
    [
     "Lava Fields_Mid",
-    23.8
+    23.8,
+    "Far Fields",
+    "Middle Far Fields lava"
    ],
    [
     "Lava Fields Left",
-    13.9
+    13.9,
+    "Far Fields",
+    "West Far Fields lava"
    ],
    [
     "Lava",
-    11.1
+    11.1,
+    "Deep Docks",
+    "Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Redleaf",
@@ -95,21 +123,31 @@
   "spots": [
    [
     "Greymoor High",
-    28.6
+    28.6,
+    "Greymoor",
+    "Pools around Halfway Home"
    ],
    [
     "Greymoor Low",
-    26.7
+    26.7,
+    "Greymoor",
+    "Lower pools, first room past Bellhart's Greymoor exit"
    ],
    [
     "Greymoor Craw",
-    20.8
+    20.8,
+    "Greymoor",
+    "Craw Lake rooms, east Greymoor"
    ],
    [
     "Greymoor Wisp",
-    8.7
+    8.7,
+    "Wisp Thicket",
+    "Pool in the room by the giant bell"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Greyrag",
@@ -124,21 +162,31 @@
   "spots": [
    [
     "Greymoor Low",
-    33.3
+    33.3,
+    "Greymoor",
+    "Lower pools, first room past Bellhart's Greymoor exit"
    ],
    [
     "Greymoor High",
-    28.6
+    28.6,
+    "Greymoor",
+    "Pools around Halfway Home"
    ],
    [
     "Greymoor Craw Room",
-    20.8
+    20.8,
+    "Greymoor",
+    "Craw Lake, the big lake in east Greymoor"
    ],
    [
     "Greymoor Craw",
-    20.8
+    20.8,
+    "Greymoor",
+    "Craw Lake rooms, east Greymoor"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Seahorse",
@@ -153,25 +201,37 @@
   "spots": [
    [
     "Bay Kelp Entrance",
-    21.7
+    21.7,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ],
    [
     "Bay Kelp Upper",
-    20.8
+    20.8,
+    "Drowned Depths",
+    "Upper pools"
    ],
    [
     "Bay Kelp West",
-    19.6
+    19.6,
+    "Drowned Depths",
+    "Western caves"
    ],
    [
     "Bay Kelp Lower",
-    18.9
+    18.9,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ],
    [
     "Bay Kelp East",
-    16.9
+    16.9,
+    "Drowned Depths",
+    "Eastern caves"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Bone Worm Tiny",
@@ -186,25 +246,37 @@
   "spots": [
    [
     "Moss Crawl",
-    29.6
+    29.6,
+    "Wormways",
+    "Pool in the long Craggler room west of Mosshome"
    ],
    [
     "Lava Marrow Right",
-    22.2
+    22.2,
+    "The Marrow",
+    "Lava one room east of the lift, toward the Docks"
    ],
    [
     "Lava Marrow Left",
-    14.3
+    14.3,
+    "The Marrow",
+    "Lava by the bone-carriage lift"
    ],
    [
     "Lava Marrow Weave",
-    13.6
+    13.6,
+    "Weavenest Atla",
+    "Lava pool on the nest's east side"
    ],
    [
     "Lava Fields Left",
-    11.1
+    11.1,
+    "Far Fields",
+    "West Far Fields lava"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Bone Basic",
@@ -219,21 +291,31 @@
   "spots": [
    [
     "Lava Marrow Left",
-    28.6
+    28.6,
+    "The Marrow",
+    "Lava by the bone-carriage lift"
    ],
    [
     "Lava",
-    11.1
+    11.1,
+    "Deep Docks",
+    "Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"
    ],
    [
     "Lava Marrow Right",
-    11.1
+    11.1,
+    "The Marrow",
+    "Lava one room east of the lift, toward the Docks"
    ],
    [
     "Lava Dock High",
-    7.5
+    7.5,
+    "Far Fields",
+    "Lava where the Far Fields meet the Docks"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Moss",
@@ -248,21 +330,33 @@
   "spots": [
    [
     "Moss Crawl",
-    22.2
+    22.2,
+    "Wormways",
+    "Pool in the long Craggler room west of Mosshome"
    ],
    [
     "Moss",
-    19.4
+    19.4,
+    "Moss Grotto",
+    "Pool left of the starting room"
    ],
    [
     "Moss Weave",
-    16.7
+    16.7,
+    "Weavenest Atla",
+    "Lower nest pool"
    ],
    [
     "Bonegrave",
-    12.8
+    12.8,
+    "Bone Bottom",
+    "Bonegrave pool"
    ]
-  ]
+  ],
+  "bait": [
+   "Druid’s Eyes"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Dragonfly",
@@ -277,25 +371,37 @@
   "spots": [
    [
     "Moss Weave Low",
-    36.4
+    36.4,
+    "Weavenest Atla",
+    "Pool beside the bench"
    ],
    [
     "Moss",
-    32.3
+    32.3,
+    "Moss Grotto",
+    "Pool left of the starting room"
    ],
    [
     "Moss Weave",
-    27.8
+    27.8,
+    "Weavenest Atla",
+    "Lower nest pool"
    ],
    [
     "Bonegrave",
-    25.6
+    25.6,
+    "Bone Bottom",
+    "Bonegrave pool"
    ],
    [
     "Memorium Verdania",
-    23.8
+    23.8,
+    "Memorium",
+    "Verdania spool chamber"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Iceshard",
@@ -310,21 +416,33 @@
   "spots": [
    [
     "Peak Low",
-    45.5
+    45.5,
+    "Mount Fay",
+    "Icy pool by the south-east bench (Shakra's map stop)"
    ],
    [
     "Peak Mid",
-    34.8
+    34.8,
+    "Mount Fay",
+    "Middle icy pools"
    ],
    [
     "Peak Core",
-    20.8
+    20.8,
+    "Mount Fay",
+    "Brightvein, the coldshard cave (Silk Soar)"
    ],
    [
     "Peak High",
-    11.8
+    11.8,
+    "Mount Fay",
+    "Upper icy pool west of the south-east bench"
    ]
-  ]
+  ],
+  "bait": [
+   "Memory Crystal"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Pondskater",
@@ -339,17 +457,25 @@
   "spots": [
    [
     "Shellwood Low",
-    37.0
+    37.0,
+    "Shellwood",
+    "Pond in the first room west of Bellhart"
    ],
    [
     "Memorium Shellwood",
-    34.8
+    34.8,
+    "Memorium",
+    "Shellwood memory room"
    ],
    [
     "Shellwood Under",
-    34.5
+    34.5,
+    "Shellwood",
+    "Pool under Shellwood"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Stick Insect",
@@ -364,21 +490,31 @@
   "spots": [
    [
     "Shellwood Under",
-    34.5
+    34.5,
+    "Shellwood",
+    "Pool under Shellwood"
    ],
    [
     "Shellwood High",
-    28.6
+    28.6,
+    "Shellwood",
+    "Upper pools, by the Bellway station"
    ],
    [
     "Memorium Shellwood",
-    21.7
+    21.7,
+    "Memorium",
+    "Shellwood memory room"
    ],
    [
     "Shellwood Low",
-    7.4
+    7.4,
+    "Shellwood",
+    "Pond in the first room west of Bellhart"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Scuttler",
@@ -393,25 +529,37 @@
   "spots": [
    [
     "Greymoor Wisp",
-    34.8
+    34.8,
+    "Wisp Thicket",
+    "Pool in the room by the giant bell"
    ],
    [
     "Slab",
-    20.0
+    20.0,
+    "The Slab",
+    "Pools at the bottom of the Slab"
    ],
    [
     "Memorium Shellwood",
-    17.4
+    17.4,
+    "Memorium",
+    "Shellwood memory room"
    ],
    [
     "Shellwood Under",
-    17.2
+    17.2,
+    "Shellwood",
+    "Pool under Shellwood"
    ],
    [
     "Moss Weave",
-    13.9
+    13.9,
+    "Weavenest Atla",
+    "Lower nest pool"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Coralnut",
@@ -426,9 +574,13 @@
   "spots": [
    [
     "Slab",
-    40.0
+    40.0,
+    "The Slab",
+    "Pools at the bottom of the Slab"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Swamp Worm",
@@ -443,29 +595,43 @@
   "spots": [
    [
     "Swamp Sinners Mid",
-    35.7
+    35.7,
+    "Sinner's Road",
+    "Muck pools in the west bench room"
    ],
    [
     "Swamp Sinners High",
-    29.4
+    29.4,
+    "Sinner's Road",
+    "Upper pools (toward Wisp Thicket)"
    ],
    [
     "Swamp Bilewater Pens Outer",
-    21.7
+    21.7,
+    "Bilewater",
+    "Around the Slubberlug pens"
    ],
    [
     "Swamp Sinners Low",
-    18.2
+    18.2,
+    "Sinner's Road",
+    "Muck pool by the bench in Styx's nest"
    ],
    [
     "Swamp Bilewater Low",
-    18.2
+    18.2,
+    "Bilewater",
+    "Lower muck pools and the tunnel west from Pharloom Bay"
    ],
    [
     "Swamp Bilewater High",
-    17.9
+    17.9,
+    "Bilewater",
+    "Upper muck pools (by the bench in Groal's area)"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Mosquito Larva",
@@ -480,21 +646,31 @@
   "spots": [
    [
     "Swamp Bilewater Low",
-    36.4
+    36.4,
+    "Bilewater",
+    "Lower muck pools and the tunnel west from Pharloom Bay"
    ],
    [
     "Swamp Bilewater High",
-    35.7
+    35.7,
+    "Bilewater",
+    "Upper muck pools (by the bench in Groal's area)"
    ],
    [
     "Swamp Bilewater Weavehome",
-    27.6
+    27.6,
+    "Bilewater",
+    "Weavenest Murglin"
    ],
    [
     "Swamp Bilewater Pens Outer",
-    13.0
+    13.0,
+    "Bilewater",
+    "Around the Slubberlug pens"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Cucumber",
@@ -509,13 +685,19 @@
   "spots": [
    [
     "Bay Mansion",
-    28.2
+    28.2,
+    "Saltbreak Manor",
+    "Sea around Saltbreak Manor (landing or gazebo)"
    ],
    [
     "Bay Pillars",
-    25.0
+    25.0,
+    "The Pillars",
+    "Beside the landing at the Pillars"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Urchin",
@@ -530,13 +712,19 @@
   "spots": [
    [
     "Bay Clam",
-    32.3
+    32.3,
+    "Clambite Cove",
+    "Beside the Clambite Cove landing"
    ],
    [
     "Bay Tavern",
-    30.3
+    30.3,
+    "Salty Shell",
+    "Around the Salty Shell tavern"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Sea Crab",
@@ -551,13 +739,19 @@
   "spots": [
    [
     "Bay Clam",
-    32.3
+    32.3,
+    "Clambite Cove",
+    "Beside the Clambite Cove landing"
    ],
    [
     "Bay Town",
-    16.1
+    16.1,
+    "Pharloom Bay",
+    "Pharloom Bay town shore"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Hermit Basic",
@@ -572,17 +766,25 @@
   "spots": [
    [
     "Bay Reef Left",
-    52.6
+    52.6,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, west landing"
    ],
    [
     "Bay Reef Mid",
-    29.6
+    29.6,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, middle"
    ],
    [
     "Bay Reef Right",
-    19.0
+    19.0,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, far east end"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Sea Slug",
@@ -597,29 +799,43 @@
   "spots": [
    [
     "Bay Left",
-    38.5
+    38.5,
+    "Pharloom Bay",
+    "West end of the town, below the wishwall"
    ],
    [
     "Bay Town",
-    32.3
+    32.3,
+    "Pharloom Bay",
+    "Pharloom Bay town shore"
    ],
    [
     "Bay Tavern",
-    30.3
+    30.3,
+    "Salty Shell",
+    "Around the Salty Shell tavern"
    ],
    [
     "Swamp Bilewater Weavehome Salt",
-    22.7
+    22.7,
+    "Bilewater",
+    "Weavenest Murglin, salt pool"
    ],
    [
     "Bay Twins",
-    22.2
+    22.2,
+    "Twin Isles",
+    "Beside the Twin Isles landing"
    ],
    [
     "Bay Kelp Entrance",
-    21.7
+    21.7,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Spindle",
@@ -634,17 +850,25 @@
   "spots": [
    [
     "Bay Twins",
-    27.8
+    27.8,
+    "Twin Isles",
+    "Beside the Twin Isles landing"
    ],
    [
     "Bay Pillars",
-    25.0
+    25.0,
+    "The Pillars",
+    "Beside the landing at the Pillars"
    ],
    [
     "Bay Tavern",
-    15.2
+    15.2,
+    "Salty Shell",
+    "Around the Salty Shell tavern"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Prawn Baby",
@@ -659,29 +883,43 @@
   "spots": [
    [
     "Bay Fort Inside",
-    40.0
+    40.0,
+    "Scourer's Fort",
+    "Water inside Scourer's Fort"
    ],
    [
     "Bay Left",
-    38.5
+    38.5,
+    "Pharloom Bay",
+    "West end of the town, below the wishwall"
    ],
    [
     "Bay Fort",
-    34.5
+    34.5,
+    "Scourer's Fort",
+    "Sea outside Scourer's Fort"
    ],
    [
     "Bay Town",
-    32.3
+    32.3,
+    "Pharloom Bay",
+    "Pharloom Bay town shore"
    ],
    [
     "Bay Mansion",
-    28.2
+    28.2,
+    "Saltbreak Manor",
+    "Sea around Saltbreak Manor (landing or gazebo)"
    ],
    [
     "Swamp Bilewater Weavehome Salt",
-    22.7
+    22.7,
+    "Bilewater",
+    "Weavenest Murglin, salt pool"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Cauldron Bug",
@@ -696,13 +934,19 @@
   "spots": [
    [
     "Lava Cauldron Core",
-    29.4
+    29.4,
+    "Underworks",
+    "The Cauldron chamber"
    ],
    [
     "Lava Cauldron",
-    13.2
+    13.2,
+    "Underworks",
+    "Lava around the Cauldron"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Redwing",
@@ -717,25 +961,37 @@
   "spots": [
    [
     "White Lake Descent",
-    40.0
+    40.0,
+    "Pale Lake",
+    "Clear pools on the way down to the Chapel of the Seafarer"
    ],
    [
     "Shakra Master Cave Outer",
-    35.3
+    35.3,
+    "Bilewater",
+    "Outside Shakra's cave, upper-east Bilewater"
    ],
    [
     "Sprintmaster Cave",
-    27.8
+    27.8,
+    "Far Fields",
+    "Sprintmaster Swift's race-track cave, far east"
    ],
    [
     "White Lake",
-    22.7
+    22.7,
+    "Pale Lake",
+    "Pale Lake itself, by Fleatopia"
    ],
    [
     "Shakra Master Cave",
-    11.1
+    11.1,
+    "Bilewater",
+    "Shakra's cave, upper-east Bilewater (opens in Trail's End)"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Gourd",
@@ -750,13 +1006,19 @@
   "spots": [
    [
     "Swamp Aqueduct High",
-    23.1
+    23.1,
+    "Putrified Ducts",
+    "Muck pool right of the Bellway"
    ],
    [
     "Swamp Aqueduct Low",
-    20.8
+    20.8,
+    "Putrified Ducts",
+    "Lower muck pools"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Gold Spindle",
@@ -771,13 +1033,19 @@
   "spots": [
    [
     "Citadel Towers High",
-    30.3
+    30.3,
+    "High Halls",
+    "Fast water in the Cogfly workshop at the top"
    ],
    [
     "Citadel Towers Low",
-    28.6
+    28.6,
+    "High Halls",
+    "Lower High Halls waters"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Blue Prawn",
@@ -792,29 +1060,45 @@
   "spots": [
    [
     "Bay Mansion Basement",
-    50.0
+    50.0,
+    "Saltbreak Manor",
+    "Saltbreak Manor's hidden basement"
    ],
    [
     "Bay Raft",
-    35.7
+    35.7,
+    "Reelers' Raft",
+    "Reelers' Raft (gone after the Bugs Adrift wish)"
    ],
    [
     "Bay Blue Island Left",
-    33.3
+    33.3,
+    "Gamorga",
+    "Gamorga landing"
    ],
    [
     "Bay Treasure Island",
-    29.4
+    29.4,
+    "Hatchery Rock",
+    "Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"
    ],
    [
     "Bay Blue Island Right",
-    27.6
+    27.6,
+    "Gamorga",
+    "Just right of Gamorga's landing"
    ],
    [
     "Bay Blue Island Basement",
-    26.3
+    26.3,
+    "Gamorga",
+    "Gamorga laboratory basement"
    ]
-  ]
+  ],
+  "bait": [
+   "Deep Pearl"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Chunky",
@@ -829,17 +1113,25 @@
   "spots": [
    [
     "Greymoor Craw Room",
-    41.7
+    41.7,
+    "Greymoor",
+    "Craw Lake, the big lake in east Greymoor"
    ],
    [
     "Greymoor Craw",
-    41.7
+    41.7,
+    "Greymoor",
+    "Craw Lake rooms, east Greymoor"
    ],
    [
     "Greymoor Low",
-    3.3
+    3.3,
+    "Greymoor",
+    "Lower pools, first room past Bellhart's Greymoor exit"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Kelp Jelly",
@@ -854,25 +1146,37 @@
   "spots": [
    [
     "Bay Kelp West",
-    19.6
+    19.6,
+    "Drowned Depths",
+    "Western caves"
    ],
    [
     "Bay Kelp East",
-    16.9
+    16.9,
+    "Drowned Depths",
+    "Eastern caves"
    ],
    [
     "Bay Kelp Upper",
-    8.3
+    8.3,
+    "Drowned Depths",
+    "Upper pools"
    ],
    [
     "Bay Kelp Lower",
-    7.5
+    7.5,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ],
    [
     "Bay Kelp Entrance",
-    4.3
+    4.3,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Worm",
@@ -887,25 +1191,37 @@
   "spots": [
    [
     "Bay Kelp Entrance",
-    21.7
+    21.7,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ],
    [
     "Bay Kelp Upper",
-    20.8
+    20.8,
+    "Drowned Depths",
+    "Upper pools"
    ],
    [
     "Bay Kelp Lower",
-    18.9
+    18.9,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ],
    [
     "Bay Kelp East",
-    16.9
+    16.9,
+    "Drowned Depths",
+    "Eastern caves"
    ],
    [
     "Bay Kelp West",
-    9.8
+    9.8,
+    "Drowned Depths",
+    "Western caves"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Jelly",
@@ -920,21 +1236,31 @@
   "spots": [
    [
     "Bay Kelp Upper",
-    20.8
+    20.8,
+    "Drowned Depths",
+    "Upper pools"
    ],
    [
     "Bay Kelp East",
-    13.6
+    13.6,
+    "Drowned Depths",
+    "Eastern caves"
    ],
    [
     "Bay Kelp West",
-    9.8
+    9.8,
+    "Drowned Depths",
+    "Western caves"
    ],
    [
     "Bay Kelp Lower",
-    9.4
+    9.4,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Deep Worm",
@@ -949,29 +1275,45 @@
   "spots": [
    [
     "Bay Kelp Lower",
-    15.1
+    15.1,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ],
    [
     "Bay Kelp Deep",
-    13.6
+    13.6,
+    "Drowned Depths",
+    "Deepest pool, far-left room off the lowest cave"
    ],
    [
     "Bay Kelp West",
-    9.8
+    9.8,
+    "Drowned Depths",
+    "Western caves"
    ],
    [
     "Bay Kelp East",
-    8.5
+    8.5,
+    "Drowned Depths",
+    "Eastern caves"
    ],
    [
     "Bay Kelp Entrance",
-    6.5
+    6.5,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ],
    [
     "Bay Kelp Upper",
-    6.3
+    6.3,
+    "Drowned Depths",
+    "Upper pools"
    ]
-  ]
+  ],
+  "bait": [
+   "Volt Filament"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Bone Worm",
@@ -986,25 +1328,37 @@
   "spots": [
    [
     "Lava Marrow Right",
-    22.2
+    22.2,
+    "The Marrow",
+    "Lava one room east of the lift, toward the Docks"
    ],
    [
     "Lava Marrow Left",
-    17.9
+    17.9,
+    "The Marrow",
+    "Lava by the bone-carriage lift"
    ],
    [
     "Lava Marrow Weave",
-    13.6
+    13.6,
+    "Weavenest Atla",
+    "Lava pool on the nest's east side"
    ],
    [
     "Lava",
-    11.1
+    11.1,
+    "Deep Docks",
+    "Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"
    ],
    [
     "Lava Dock High",
-    7.5
+    7.5,
+    "Far Fields",
+    "Lava where the Far Fields meet the Docks"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Rock",
@@ -1019,25 +1373,37 @@
   "spots": [
    [
     "Lava Marrow Weave",
-    22.7
+    22.7,
+    "Weavenest Atla",
+    "Lava pool on the nest's east side"
    ],
    [
     "Lava Dock Mid",
-    21.1
+    21.1,
+    "Deep Docks",
+    "Middle Docks lava, including the forge"
    ],
    [
     "Lava Dock Low",
-    14.3
+    14.3,
+    "Deep Docks",
+    "Lava below Ballow's Diving Bell"
    ],
    [
     "Lava Fields Left",
-    13.9
+    13.9,
+    "Far Fields",
+    "West Far Fields lava"
    ],
    [
     "Lava Dock High",
-    12.5
+    12.5,
+    "Far Fields",
+    "Lava where the Far Fields meet the Docks"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Iceflake",
@@ -1052,21 +1418,33 @@
   "spots": [
    [
     "Peak High",
-    39.2
+    39.2,
+    "Mount Fay",
+    "Upper icy pool west of the south-east bench"
    ],
    [
     "Peak Mid",
-    21.7
+    21.7,
+    "Mount Fay",
+    "Middle icy pools"
    ],
    [
     "Peak Core",
-    20.8
+    20.8,
+    "Mount Fay",
+    "Brightvein, the coldshard cave (Silk Soar)"
    ],
    [
     "Peak Low",
-    9.1
+    9.1,
+    "Mount Fay",
+    "Icy pool by the south-east bench (Shakra's map stop)"
    ]
-  ]
+  ],
+  "bait": [
+   "Memory Crystal"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Kite",
@@ -1081,13 +1459,19 @@
   "spots": [
    [
     "Shellwood High",
-    28.6
+    28.6,
+    "Shellwood",
+    "Upper pools, by the Bellway station"
    ],
    [
     "Shellwood Low",
-    18.5
+    18.5,
+    "Shellwood",
+    "Pond in the first room west of Bellhart"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Mucklip",
@@ -1102,21 +1486,31 @@
   "spots": [
    [
     "Swamp Sinners Low",
-    30.3
+    30.3,
+    "Sinner's Road",
+    "Muck pool by the bench in Styx's nest"
    ],
    [
     "Swamp Sinners Mid",
-    28.6
+    28.6,
+    "Sinner's Road",
+    "Muck pools in the west bench room"
    ],
    [
     "Swamp Sinners High",
-    23.5
+    23.5,
+    "Sinner's Road",
+    "Upper pools (toward Wisp Thicket)"
    ],
    [
     "Swamp Bilewater Low",
-    10.9
+    10.9,
+    "Bilewater",
+    "Lower muck pools and the tunnel west from Pharloom Bay"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Muckbaby",
@@ -1131,12 +1525,20 @@
   "spots": [
    [
     "Swamp Bilewater Pens",
-    62.5
+    62.5,
+    "Bilewater",
+    "Slubberlug pens, the long east tunnel"
    ],
    [
     "Swamp Bilewater Pens Outer",
-    26.1
+    26.1,
+    "Bilewater",
+    "Around the Slubberlug pens"
    ]
+  ],
+  "bait": [],
+  "repel": [
+   "Wreath of Purity"
   ]
  },
  {
@@ -1152,17 +1554,25 @@
   "spots": [
    [
     "Bay Reef Right",
-    47.6
+    47.6,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, far east end"
    ],
    [
     "Bay Reef Mid",
-    29.6
+    29.6,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, middle"
    ],
    [
     "Bay Reef Left",
-    21.1
+    21.1,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, west landing"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Hermit Pod",
@@ -1177,17 +1587,25 @@
   "spots": [
    [
     "Bay Reef Right",
-    23.8
+    23.8,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, far east end"
    ],
    [
     "Bay Reef Mid",
-    18.5
+    18.5,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, middle"
    ],
    [
     "Bay Reef Left",
-    15.8
+    15.8,
+    "Sharpshoal Reef",
+    "Sharpshoal Reef, west landing"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Red Crab",
@@ -1202,17 +1620,25 @@
   "spots": [
    [
     "Bay Treasure Island",
-    29.4
+    29.4,
+    "Hatchery Rock",
+    "Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"
    ],
    [
     "Bay Pillars",
-    25.0
+    25.0,
+    "The Pillars",
+    "Beside the landing at the Pillars"
    ],
    [
     "Bay Clam",
-    16.1
+    16.1,
+    "Clambite Cove",
+    "Beside the Clambite Cove landing"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Shardswimmer",
@@ -1227,21 +1653,31 @@
   "spots": [
    [
     "Lava Cauldron Core",
-    29.4
+    29.4,
+    "Underworks",
+    "The Cauldron chamber"
    ],
    [
     "Lava Fields Right",
-    23.8
+    23.8,
+    "Far Fields",
+    "East Far Fields lava (Fourth Chorus arena)"
    ],
    [
     "Lava Fields_Mid",
-    23.8
+    23.8,
+    "Far Fields",
+    "Middle Far Fields lava"
    ],
    [
     "Lava Cauldron",
-    13.2
+    13.2,
+    "Underworks",
+    "Lava around the Cauldron"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Cloverleaf",
@@ -1256,9 +1692,13 @@
   "spots": [
    [
     "Memorium Verdania",
-    47.6
+    47.6,
+    "Memorium",
+    "Verdania spool chamber"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug White Flit",
@@ -1273,13 +1713,19 @@
   "spots": [
    [
     "White Lake",
-    45.5
+    45.5,
+    "Pale Lake",
+    "Pale Lake itself, by Fleatopia"
    ],
    [
     "White Lake Descent",
-    20.0
+    20.0,
+    "Pale Lake",
+    "Clear pools on the way down to the Chapel of the Seafarer"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Angel",
@@ -1294,13 +1740,19 @@
   "spots": [
    [
     "Citadel Towers High",
-    24.2
+    24.2,
+    "High Halls",
+    "Fast water in the Cogfly workshop at the top"
    ],
    [
     "Citadel Towers Low",
-    8.6
+    8.6,
+    "High Halls",
+    "Lower High Halls waters"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Grand Jelly",
@@ -1315,9 +1767,13 @@
   "spots": [
    [
     "Bay Kelp Deep",
-    22.7
+    22.7,
+    "Drowned Depths",
+    "Deepest pool, far-left room off the lowest cave"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Deep Fly",
@@ -1332,9 +1788,15 @@
   "spots": [
    [
     "Bay Kelp Deep",
-    36.4
+    36.4,
+    "Drowned Depths",
+    "Deepest pool, far-left room off the lowest cave"
    ]
-  ]
+  ],
+  "bait": [
+   "Volt Filament"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Rock Glow",
@@ -1349,21 +1811,31 @@
   "spots": [
    [
     "Lava Dock Low",
-    28.6
+    28.6,
+    "Deep Docks",
+    "Lava below Ballow's Diving Bell"
    ],
    [
     "Lava Dock Mid",
-    13.2
+    13.2,
+    "Deep Docks",
+    "Middle Docks lava, including the forge"
    ],
    [
     "Lava",
-    11.1
+    11.1,
+    "Deep Docks",
+    "Scattered lava pools (Docks, Abyss, the Skull Cave challenge)"
    ],
    [
     "Lava Marrow Weave",
-    4.5
+    4.5,
+    "Weavenest Atla",
+    "Lava pool on the nest's east side"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Deep Jelly",
@@ -1378,21 +1850,33 @@
   "spots": [
    [
     "Bay Blue Island Right",
-    24.1
+    24.1,
+    "Gamorga",
+    "Just right of Gamorga's landing"
    ],
    [
     "Bay Blue Island Left",
-    13.3
+    13.3,
+    "Gamorga",
+    "Gamorga landing"
    ],
    [
     "Bay Blue Island",
-    10.7
+    10.7,
+    "Gamorga",
+    "Gamorga's east shore, past the basement hole"
    ],
    [
     "Bay Blue Island Basement",
-    7.9
+    7.9,
+    "Gamorga",
+    "Gamorga laboratory basement"
    ]
-  ]
+  ],
+  "bait": [
+   "Deep Pearl"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Blue Tock",
@@ -1407,21 +1891,33 @@
   "spots": [
    [
     "Bay Blue Island",
-    35.7
+    35.7,
+    "Gamorga",
+    "Gamorga's east shore, past the basement hole"
    ],
    [
     "Bay Blue Island Left",
-    20.0
+    20.0,
+    "Gamorga",
+    "Gamorga landing"
    ],
    [
     "Bay Blue Island Right",
-    13.8
+    13.8,
+    "Gamorga",
+    "Just right of Gamorga's landing"
    ],
    [
     "Bay Blue Island Basement",
-    13.2
+    13.2,
+    "Gamorga",
+    "Gamorga laboratory basement"
    ]
-  ]
+  ],
+  "bait": [
+   "Deep Pearl"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Blue Jelly",
@@ -1436,25 +1932,39 @@
   "spots": [
    [
     "Bay Kelp West",
-    19.6
+    19.6,
+    "Drowned Depths",
+    "Western caves"
    ],
    [
     "Bay Kelp Lower",
-    18.9
+    18.9,
+    "Drowned Depths",
+    "Lower caves, pool by the bench"
    ],
    [
     "Bay Kelp East",
-    16.9
+    16.9,
+    "Drowned Depths",
+    "Eastern caves"
    ],
    [
     "Bay Kelp Entrance",
-    10.9
+    10.9,
+    "Drowned Depths",
+    "Pool where the Seaswimmer surfaces"
    ],
    [
     "Bay Kelp Upper",
-    10.4
+    10.4,
+    "Drowned Depths",
+    "Upper pools"
    ]
-  ]
+  ],
+  "bait": [
+   "Deep Pearl"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Grand Iceflake",
@@ -1469,13 +1979,21 @@
   "spots": [
    [
     "Peak Core",
-    41.7
+    41.7,
+    "Mount Fay",
+    "Brightvein, the coldshard cave (Silk Soar)"
    ],
    [
     "Peak High",
-    9.8
+    9.8,
+    "Mount Fay",
+    "Upper icy pool west of the south-east bench"
    ]
-  ]
+  ],
+  "bait": [
+   "Memory Crystal"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Sail",
@@ -1490,9 +2008,13 @@
   "spots": [
    [
     "Sprintmaster Cave",
-    55.6
+    55.6,
+    "Far Fields",
+    "Sprintmaster Swift's race-track cave, far east"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Goldsack",
@@ -1507,21 +2029,31 @@
   "spots": [
    [
     "Swamp Bilewater High",
-    14.3
+    14.3,
+    "Bilewater",
+    "Upper muck pools (by the bench in Groal's area)"
    ],
    [
     "Swamp Aqueduct Low",
-    8.3
+    8.3,
+    "Putrified Ducts",
+    "Lower muck pools"
    ],
    [
     "Swamp Aqueduct High",
-    3.8
+    3.8,
+    "Putrified Ducts",
+    "Muck pool right of the Bellway"
    ],
    [
     "Swamp Bilewater Low",
-    1.8
+    1.8,
+    "Bilewater",
+    "Lower muck pools and the tunnel west from Pharloom Bay"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Flit",
@@ -1536,25 +2068,37 @@
   "spots": [
    [
     "Bay Open Sea",
-    100.0
+    100.0,
+    "Open sea",
+    "Boatbug's fishing trips on the open sea (after the Seaswimmer)"
    ],
    [
     "Bay Mansion",
-    28.2
+    28.2,
+    "Saltbreak Manor",
+    "Sea around Saltbreak Manor (landing or gazebo)"
    ],
    [
     "Bay Raft",
-    21.4
+    21.4,
+    "Reelers' Raft",
+    "Reelers' Raft (gone after the Bugs Adrift wish)"
    ],
    [
     "Bay Fort",
-    20.7
+    20.7,
+    "Scourer's Fort",
+    "Sea outside Scourer's Fort"
    ],
    [
     "Bay Treasure Island",
-    5.9
+    5.9,
+    "Hatchery Rock",
+    "Hatchery Rock's high pool (gone after the Sea of Sorrow wish)"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Servitor",
@@ -1569,17 +2113,27 @@
   "spots": [
    [
     "Moss Weave Low",
-    45.5
+    45.5,
+    "Weavenest Atla",
+    "Pool beside the bench"
    ],
    [
     "Swamp Bilewater Weavehome Salt",
-    36.4
+    36.4,
+    "Bilewater",
+    "Weavenest Murglin, salt pool"
    ],
    [
     "Swamp Bilewater Weavehome",
-    34.5
+    34.5,
+    "Bilewater",
+    "Weavenest Murglin"
    ]
-  ]
+  ],
+  "bait": [
+   "Weavelight"
+  ],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Long Kite",
@@ -1594,21 +2148,31 @@
   "spots": [
    [
     "Shakra Master Cave Outer",
-    35.3
+    35.3,
+    "Bilewater",
+    "Outside Shakra's cave, upper-east Bilewater"
    ],
    [
     "White Lake Descent",
-    32.0
+    32.0,
+    "Pale Lake",
+    "Clear pools on the way down to the Chapel of the Seafarer"
    ],
    [
     "Shakra Master Cave",
-    27.8
+    27.8,
+    "Bilewater",
+    "Shakra's cave, upper-east Bilewater (opens in Trail's End)"
    ],
    [
     "White Lake",
-    22.7
+    22.7,
+    "Pale Lake",
+    "Pale Lake itself, by Fleatopia"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  },
  {
   "key": "reelbugs:Reelbug Wispcroak",
@@ -1623,8 +2187,12 @@
   "spots": [
    [
     "Greymoor Wisp",
-    43.5
+    43.5,
+    "Wisp Thicket",
+    "Pool in the room by the giant bell"
    ]
-  ]
+  ],
+  "bait": [],
+  "repel": []
  }
 ]
