@@ -522,3 +522,13 @@ details.sl-more:not([open]) { grid-column: auto; }
 .wreward { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .wreward b { color: var(--ink); font-weight: 600; }
 .wreward a { color: var(--brass); font-weight: 600; }
+
+/* ---------- Hunter's Journal ---------- */
+.jrow { padding-block: 11px; }
+.jprog { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.jprog .bar { flex: 0 1 200px; min-width: 90px; height: 8px; }
+.jprog b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.jrow.done .bar i { background: var(--brass); }
+.jn { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fwait a { color: var(--ink); font-weight: 600; }
+.jhead .fh-bar { padding-bottom: 0; }

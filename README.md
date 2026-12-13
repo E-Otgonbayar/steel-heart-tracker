@@ -22,7 +22,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    Then open the numbered folder (your Steam account) and pick the slot.
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
-3. The page has tabs: **Next steps**, **By area**, **Shops**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing**, **Wishes**, **Fleas** and Achievements, each showing how many things are left. Start with **Next steps**. It reads your save and shows:
+3. The page has tabs: **Next steps**, **By area**, **Shops**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing**, **Wishes**, **Fleas**, **Journal** and Achievements, each showing how many things are left. Start with **Next steps**. It reads your save and shows:
    - **Since last time**: what you collected since you last opened this save here (with play time and completion before and after), and a log of earlier sessions. It is kept in your browser only.
    - the next step on the main route to Lost Lace (20 milestones),
    - the ability that would open the most items you're missing,
@@ -32,6 +32,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    - **Shops**: every must-buy item by merchant, with prices, what you can buy now, Act 3 sellers, and the rosaries you carry (rosary strings included).
    - **Search**: type a name, area or merchant and press **Enter** to jump straight to it (**/** starts a search anywhere).
    - **Wishes**: all 63 wishes from the game's own quest data, by wishwall (Bellhart, Songclave, Bone Bottom, Pharloom Bay), people you meet and courier runs. Taken wishes show how many of each thing you have (for example *12 / 25 Ragpelt*) and say when they are ready to hand in; rewards that count toward completion link to their item.
+   - **Journal**: all 265 Hunter’s Journal entries in the game’s own order with your kills against each entry’s count (*7 / 20 kills*), sortable by closest to complete, with progress toward Keen Hunter (Nuu’s wish, 100 entries) and True Hunter (every required entry, then the Hunter’s Memento).
    - **Fleas**: all 30 fleas for The Lost Fleas (including Kratt, Vog and the Huge Flea), grouped by area with where to look and what you need, and the caravan's rewards at 5, 12, 22 and 30.
 4. Every item, boss and ending has:
    - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.

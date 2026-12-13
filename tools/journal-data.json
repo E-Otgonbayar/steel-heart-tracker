@@ -1,0 +1,1922 @@
+[
+{
+"key": "MossBone Crawler",
+"name": "Mossgrub",
+"kills": 25,
+"type": 0,
+"req": 1,
+"always": 1
+},
+{
+"key": "MossBone Crawler Fat",
+"name": "Massive Mossgrub",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "MossBone Fly",
+"name": "Mossmir",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Mossbone Mother",
+"name": "Moss Mother",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Aspid Collector",
+"name": "Aknid",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Goomba",
+"name": "Skull Scuttler",
+"kills": 35,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Goomba Bounce Fly",
+"name": "Skullwing",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Goomba Large",
+"name": "Skull Brute",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Skull King",
+"name": "Skull Tyrant",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Crawler",
+"name": "Kilik",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Flyer",
+"name": "Beastfly",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Flyer Giant",
+"name": "Savage Beastfly",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Circler",
+"name": "Caranid",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Circler Vicious",
+"name": "Vicious Caranid",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hopper",
+"name": "Hardbone Hopper",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hopper Giant",
+"name": "Hardbone Elder",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Spitter",
+"name": "Tarmite",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Roller",
+"name": "Mawling",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Thumper",
+"name": "Marrowmaw",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Spine Floater",
+"name": "Hoker",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Rock Roller",
+"name": "Flintbeetle",
+"kills": 3,
+"type": 0,
+"req": 0
+},
+{
+"key": "Rhino",
+"name": "Rhinogrund",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crypt Worm",
+"name": "Gromling",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Worm",
+"name": "Grom",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Beast",
+"name": "Bell Beast",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 03",
+"name": "Pilgrim Groveller",
+"kills": 35,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 01",
+"name": "Pilgrim Pouncer",
+"kills": 35,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 04",
+"name": "Pilgrim Hornfly",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 02",
+"name": "Pilgrim Hulk",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Bell Thrower",
+"name": "Pilgrim Bellbearer",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Fly",
+"name": "Winged Pilgrim",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 05",
+"name": "Elder Pilgrim",
+"kills": 5,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Bellthrower Fly",
+"name": "Winged Pilgrim Bellbearer",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Hiker",
+"name": "Pilgrim Hiker",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim StaffWielder",
+"name": "Pilgrim Guide",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Moss Spitter",
+"name": "Overgrown Pilgrim",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Rosary Pilgrim",
+"name": "Covetous Pilgrim",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Rosary Thief",
+"name": "Snitchfly",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Tar Slug",
+"name": "Lavalug",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Tar Slug Huge",
+"name": "Lavalarga",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dock Worker",
+"name": "Smelt Shoveller",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dock Flyer",
+"name": "Flintstone Flyer",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dock Bomber",
+"name": "Flintflame Flyer",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Shield Dock Worker",
+"name": "Smokerock Sifter",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dock Charger",
+"name": "Deep Diver",
+"kills": 5,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dock Guard Thrower",
+"name": "Forebrothers Signis & Gron",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Small Crab",
+"name": "Cragglite",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roof Crab",
+"name": "Craggler",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Fields Flock Flyers",
+"name": "Brushflit",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Fields Goomba",
+"name": "Fertid",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Fields Flyer",
+"name": "Flapping Fertid",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Golem",
+"name": "Fourth Chorus",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Tiny",
+"name": "Skarrlid",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Buzzer",
+"name": "Skarrwing",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Child",
+"name": "Skarr Scout",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter",
+"name": "Skarr Stalker",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Fly",
+"name": "Spear Skarr",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Throw",
+"name": "Skarrgard",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Trapper",
+"name": "Gurr the Outcast",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Hunter Chief",
+"name": "Last Claw",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Hunter Queen",
+"name": "Skarrsinger Karmelita",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Bone Hunter Chief",
+"Bone Hunter Child",
+"Bone Hunter",
+"Bone Hunter Fly"
+]
+},
+{
+"key": "Mite",
+"name": "Mite",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Mitefly",
+"name": "Fluttermite",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gnat Giant",
+"name": "Mitemother",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Farmer Catcher",
+"name": "Dreg Catcher",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Farmer Scissors",
+"name": "Silk Snipper",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Farmer Centipede",
+"name": "Thread Raker",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Vampire Gnat",
+"name": "Moorwing",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Wisp",
+"name": "Wisp",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Farmer Wisp",
+"name": "Burning Bug",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Wisp Pyre Effigy",
+"name": "Father of the Flame",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Wisp",
+"Farmer Wisp"
+]
+},
+{
+"key": "Crow",
+"name": "Craw",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crowman",
+"name": "Tallcraw",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crowman Dagger",
+"name": "Squatcraw",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crowman Juror Tiny",
+"name": "Craw Juror",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crowman Juror",
+"name": "Tallcraw Juror",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crowman Dagger Juror",
+"name": "Squatcraw Juror",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crawfather",
+"name": "Crawfather",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Crowman Juror Tiny",
+"Crowman Juror",
+"Crowman Dagger Juror"
+]
+},
+{
+"key": "Maggots",
+"name": "Muckmaggot",
+"kills": 80,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dustroach Pollywog",
+"name": "Slubberlug",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dustroach",
+"name": "Muckroach",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bloat Roach",
+"name": "Bloatroach",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roachfeeder Short",
+"name": "Roachcatcher",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roachfeeder Tall",
+"name": "Roachfeeder",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roachkeeper",
+"name": "Roachkeeper",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roachkeeper Chef Tiny",
+"name": "Roachserver",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Roachkeeper Chef",
+"name": "Disgraced Chef Lugoli",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Roachkeeper Chef Tiny"
+]
+},
+{
+"key": "Wraith",
+"name": "Wraith",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Drifter",
+"name": "Mothleaf Lagnia",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Goomba",
+"name": "Miremite",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Mosquito",
+"name": "Swamp Squit",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Mosquito Skinny",
+"name": "Spit Squit",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Muckman",
+"name": "Stilkin",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Muckman Tall",
+"name": "Stilkin Trapper",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Shaman",
+"name": "Groal the Great",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Barnacle",
+"name": "Barnak",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Swamp Ductsucker",
+"name": "Ductsucker",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pond Skater",
+"name": "Pond Skipper",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Fisher",
+"name": "Pondcatcher",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Shellwood Gnat",
+"name": "Shellwood Gnat",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Shellwood Wasp",
+"name": "Wood Wasp",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Stick Insect",
+"name": "Splinter",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Stick Insect Charger",
+"name": "Splinterhorn",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Stick Insect Flyer",
+"name": "Splinterbark",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Splinter Queen",
+"name": "Sister Splinter",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Flower Drifter",
+"name": "Phacia",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bloom Shooter",
+"name": "Pollenica",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bloom Puncher",
+"name": "Gahlia",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Seth",
+"name": "Shrine Guardian Seth",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Flower Queen",
+"name": "Nyleth",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bell Goomba",
+"name": "Furm",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bell Fly",
+"name": "Winged Furm",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Blade Spider",
+"name": "Pharlid",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Blade Spider Hang",
+"name": "Pharlid Diver",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Shell Fossil Mimic",
+"name": "Shardillard",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Sand Centipede",
+"name": "Sandcarver",
+"kills": 40,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Judge Child",
+"name": "Squirrm",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Judge",
+"name": "Judge",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Last Judge",
+"name": "Last Judge",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Spike Goomba",
+"name": "Coral Furm",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Conch Shooter",
+"name": "Driznit",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Conch Shooter Heavy",
+"name": "Driznarga",
+"kills": 14,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Conch Stabber",
+"name": "Pokenabbin",
+"kills": 16,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Conch Driller",
+"name": "Conchfly",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Conch Driller Giant",
+"name": "Great Conchfly",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Goombas",
+"name": "Crustcrawler",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Goomba Large",
+"name": "Crustcrag",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Swimmer Fat",
+"name": "Kai",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Poke Swimmer",
+"name": "Spinebeak Kai",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Spike Swimmer",
+"name": "Steelspine Kai",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Swimmer Small",
+"name": "Yuma",
+"kills": 16,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Big Jellyfish",
+"name": "Yumama",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Warrior",
+"name": "Karaka",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Flyer",
+"name": "Kakri",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Flyer Throw",
+"name": "Yago",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Brawler",
+"name": "Karak Gor",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Hunter",
+"name": "Alita",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral Bubble Brute",
+"name": "Corrcrust Karaka",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Coral King",
+"name": "Crust King Khann",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Coral Warrior",
+"Coral Flyer",
+"Coral Flyer Throw",
+"Coral Hunter",
+"Coral Brawler",
+"Coral Bubble Brute",
+"Coral Swimmer Small",
+"Coral Swimmer Fat",
+"Poke Swimmer",
+"Spike Swimmer",
+"Coral Goombas",
+"Coral Big Jellyfish"
+]
+},
+{
+"key": "Coral Warrior Grey",
+"name": "Watcher at the Edge",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Zap Core Enemy",
+"name": "Voltvyrm",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Citadel Bat",
+"name": "Drapefly",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Citadel Bat Large",
+"name": "Drapelord",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Mite Heavy",
+"name": "Drapemite",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Mite Giant",
+"name": "Giant Drapemite",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Small",
+"name": "Underworker",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 03 Understore",
+"name": "Underscrub",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Staff Understore",
+"name": "Undersweep",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Poker",
+"name": "Underpoke",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Thrower",
+"name": "Underloft",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Heavy",
+"name": "Undercrank",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Pilgrim 01",
+"name": "Envoy",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 01 Song",
+"name": "Choir Pouncer",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 02 Song",
+"name": "Choir Hornhead",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 03 Song",
+"name": "Choir Bellbearer",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim 04 Song",
+"name": "Choir Flyer",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pilgrim Stomper Song",
+"name": "Choir Elder",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Pilgrim 03",
+"name": "Choristor",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Reed",
+"name": "Reed",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Reed Grand",
+"name": "Grand Reed",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Heavy Sentry",
+"name": "Choir Clapper",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Handmaiden",
+"name": "Clawmaiden",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Arborium Keeper",
+"name": "Memoria",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Administrator",
+"name": "Minister",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Pilgrim Maestro",
+"name": "Maestro",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Knight",
+"name": "Second Sentinel",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Threaded Husk",
+"name": "Dreg Husk",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Threaded Husk Spin",
+"name": "Dregwheel",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Pilgrim 02",
+"name": "Surgeon",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Creeper",
+"name": "Mortician",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Conductor Boss",
+"name": "The Unravelled",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Song Threaded Husk",
+"Song Threaded Husk Spin"
+]
+},
+{
+"key": "Understore Automaton",
+"name": "Cogwork Underfly",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Understore Automaton EX",
+"name": "Cogwork Hauler",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton Goomba",
+"name": "Cogwork Crawler",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton Fly",
+"name": "Cogworker",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton Fly Spike",
+"name": "Cogwork Spine",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton 01",
+"name": "Cogwork Choirbug",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton 02",
+"name": "Cogwork Cleanser",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton Shield",
+"name": "Cogwork Defender",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Automaton Ball",
+"name": "Cogwork Clapper",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Clockwork Dancer",
+"name": "Cogwork Dancers",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Song Scholar Acolyte",
+"name": "Vaultborn",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Lightbearer",
+"name": "Lampbearer",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Scrollkeeper",
+"name": "Scrollreader",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Scholar",
+"name": "Vaultkeeper",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Trobbio",
+"name": "Trobbio",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Tormented Trobbio",
+"name": "Tormented Trobbio",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Trobbio"
+]
+},
+{
+"key": "Slab Prisoner Leaper New",
+"name": "Penitent",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Prisoner Fly New",
+"name": "Puny Penitent",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Fly Small Fresh",
+"name": "Freshfly",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Fly Small",
+"name": "Scabfly",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Fly Mid",
+"name": "Guardfly",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Fly Large",
+"name": "Wardenfly",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Slab Fly Broodmother",
+"name": "Broodmother",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Slab Fly Small Fresh"
+]
+},
+{
+"key": "Peaks Drifter",
+"name": "Driftlin",
+"kills": 20,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crystal Drifter",
+"name": "Mnemonid",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Crystal Drifter Giant",
+"name": "Mnemonord",
+"kills": 3,
+"type": 0,
+"req": 1
+},
+{
+"key": "Weaver Servitor",
+"name": "Servitor Ignim",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Weaver Servitor Large",
+"name": "Servitor Boran",
+"kills": 5,
+"type": 0,
+"req": 1
+},
+{
+"key": "Prawn",
+"name": "Squib",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Squid",
+"name": "Kuttler",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Saltspore",
+"name": "Saltspore",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gull Small",
+"name": "Groll",
+"kills": 25,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gull Mid",
+"name": "Heavy Groll",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gull Boss",
+"name": "Abersham the Insatiable",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Clam Air",
+"name": "Gust Clam",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Clam Goomba",
+"name": "Clambeast",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Flying Reelbug",
+"name": "Flinnskipper",
+"kills": 40,
+"type": 0,
+"req": 1
+},
+{
+"key": "Catcher",
+"name": "Hook Hermit",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Catcher Long",
+"name": "Harpoon Hermit",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Catcher Fly",
+"name": "Winged Hermit",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Hookshot",
+"name": "Scourer Hookswain",
+"kills": 32,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Hookfly",
+"name": "Scourer Rigfly",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Fly",
+"name": "Scourer Cannoneer",
+"kills": 32,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Cannonball",
+"name": "Scourer Breacher",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Crab",
+"name": "Scourer Pinchclaw",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Huge",
+"name": "Scourer Bosun",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Boss",
+"name": "Captain Blueblood",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Pirate Hookshot",
+"Pirate Hookfly",
+"Pirate Fly",
+"Pirate Cannonball",
+"Pirate Crab",
+"Pirate Huge"
+]
+},
+{
+"key": "Prawn Kelp",
+"name": "Greensquib",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Jelly Tiny",
+"name": "Laola",
+"kills": 40,
+"type": 0,
+"req": 1
+},
+{
+"key": "Jelly Giant",
+"name": "Laomuu",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Pirate Boss Kelp",
+"name": "Dreadclaw",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Lifeblood Fly",
+"name": "Winged Lifeseed",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Worm BlueBlood",
+"name": "Plasmid",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Bone Worm BlueTurret",
+"name": "Plasmidas",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Woodtock Small",
+"name": "Creeping Tokk",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Woodtock Large",
+"name": "Stalking Tokk",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Squid Blueblood",
+"name": "Plasmified Kuttler",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Blue Assistant",
+"name": "Plasmified Zango",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Blueblood Whale",
+"name": "Plasmalax",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Blueblood Angel",
+"name": "Plasmidia",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Lilypad Fly",
+"name": "Leaf Glider",
+"kills": 12,
+"type": 0,
+"req": 1
+},
+{
+"key": "Grass Goomba",
+"name": "Leaf Roller",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Hornet Dragonfly",
+"name": "Pendra",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Dragonfly Large",
+"name": "Pendragor",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Lilypad Trap",
+"name": "Nuphar",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Cloverstag",
+"name": "Cloverstag",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Cloverstag White",
+"name": "Palestag",
+"kills": 1,
+"type": 0,
+"req": 0
+},
+{
+"key": "Grasshopper Child",
+"name": "Kindanir",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Grasshopper Slasher",
+"name": "Verdanir",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Grasshopper Fly",
+"name": "Escalion",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Clover Dancer",
+"name": "Clover Dancers",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Cloverstag",
+"Grass Goomba",
+"Grasshopper Child",
+"Grasshopper Fly",
+"Grasshopper Slasher",
+"Hornet Dragonfly",
+"Dragonfly Large",
+"Lilypad Fly",
+"Lilypad Trap"
+]
+},
+{
+"key": "Abyss Crawler",
+"name": "Shadow Creeper",
+"kills": 16,
+"type": 0,
+"req": 1
+},
+{
+"key": "Abyss Crawler Large",
+"name": "Shadow Charger",
+"kills": 6,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gloomfly",
+"name": "Gloomsac",
+"kills": 15,
+"type": 0,
+"req": 1
+},
+{
+"key": "Gloom Beast",
+"name": "Gargant Gloom",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Void Tendrils",
+"name": "Void Tendrils",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Black Thread Core",
+"name": "Void Mass",
+"kills": 8,
+"type": 0,
+"req": 1
+},
+{
+"key": "Abyss Mass",
+"name": "Summoned Saviour",
+"kills": 1,
+"type": 0,
+"req": 2
+},
+{
+"key": "White Palace Fly",
+"name": "Wingmould",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Centipede Trap",
+"name": "Garpid",
+"kills": 30,
+"type": 0,
+"req": 1
+},
+{
+"key": "Spike Lazy Flyer",
+"name": "Imoba",
+"kills": 4,
+"type": 0,
+"req": 1
+},
+{
+"key": "Surface Scuttler",
+"name": "Skrill",
+"kills": 10,
+"type": 0,
+"req": 1
+},
+{
+"key": "Giant Centipede",
+"name": "Bell Eater",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Giant Flea",
+"name": "Huge Flea",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Shakra",
+"name": "Shakra",
+"kills": 1,
+"type": 0,
+"req": 0
+},
+{
+"key": "Garmond_Zaza",
+"name": "Garmond & Zaza",
+"kills": 1,
+"type": 0,
+"req": 0
+},
+{
+"key": "Garmond",
+"name": "Lost Garmond",
+"kills": 1,
+"type": 0,
+"req": 0
+},
+{
+"key": "Pinstress Boss",
+"name": "Pinstress",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Spinner Boss",
+"name": "Widow",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "First Weaver",
+"name": "First Sinner",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Phantom",
+"name": "Phantom",
+"kills": 1,
+"type": 0,
+"req": 1,
+"others": [
+"Wraith"
+]
+},
+{
+"key": "Lace",
+"name": "Lace",
+"kills": 2,
+"type": 0,
+"req": 1
+},
+{
+"key": "Silk Boss",
+"name": "Grand Mother Silk",
+"kills": 1,
+"type": 0,
+"req": 1
+},
+{
+"key": "Lost Lace",
+"name": "Lost Lace",
+"kills": 1,
+"type": 0,
+"req": 0
+}
+]

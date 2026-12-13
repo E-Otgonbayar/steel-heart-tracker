@@ -161,7 +161,17 @@ function evaluate(save) {
       req: parts.filter(x => !needKey[x]).join(', '), gateNeeds: parts.map(x => needKey[x]).filter(Boolean), status: c.flag(f.flag) });
   });
   // Wishes: done when the last step is completed (either version where there are two), taken when a step is accepted.
-  const journal = (((c.pd.EnemyJournalKillData || {}).list) || []).filter(e => e.Record && e.Record.Kills > 0).length;   // Hunter's Journal entries recorded
+  // Hunter's Journal: the game's own list and order (Master Journal List) with this save's kill counts. An entry is
+  // complete at its kill count; True Hunter needs every required one (requiredType 1, or 2 in Steel Soul), except
+  // the always-unlocked tutorial entry, as in EnemyJournalManager.IsAllRequiredComplete.
+  const kills = Object.fromEntries((((c.pd.EnemyJournalKillData || {}).list) || []).map(e => [e.Name, e.Record || {}]));
+  const perm1 = c.num('permadeathMode') === 1;
+  const journalList = (typeof JOURNAL !== 'undefined' ? JOURNAL : []).map((r, i) => {
+    const k = kills[r.key] || {}, n = Number(k.Kills) || 0;
+    return { key: 'journal:' + r.key, cat: 'journal', n: i + 1, name: r.name, need: r.kills, kills: n, status: n >= r.kills,
+      recorded: n > 0 || !!r.always, required: (r.req === 1 || (r.req === 2 && perm1)) && !r.always, steelOnly: r.req === 2, never: r.req === 0, always: !!r.always };
+  });
+  const journal = journalList.filter(e => e.kills > 0).length;   // Hunter's Journal entries recorded (Bugs of Pharloom counts these)
   const wishes = (typeof WISHES !== 'undefined' ? WISHES : []).map(w => {
     const done = w.steps[w.steps.length - 1].some(k => c.quest(k));
     const taken = !done && w.steps.some(alt => alt.some(k => c.questOn(k)));
@@ -173,7 +183,7 @@ function evaluate(save) {
   const wishDone = Object.fromEntries(wishes.map(w => [w.name, w.status]));
   wishes.forEach(w => { w.afterMissing = (w.after || []).filter(n => !wishDone[n]); if (w.afterMissing.length) w.ready = false; });
   return {
-    c, cats, total, bosses, endingsBits, route, fleas, wishes,
+    c, cats, total, bosses, endingsBits, route, fleas, wishes, journal: journalList,
     stored: Number(c.pd.completionPercentage) || 0,
     perm: c.num('permadeathMode'),
     hours: c.num('playTime') / 3600,
@@ -224,7 +234,8 @@ function evalAchievements(m, record) {
     ALL_SILK_HEARTS: R(hearts >= 3, `${hearts} / 3 hearts`),
     ALL_MAPS: R(null), BELLWAYS_FULL: R(null), BELLWAY_MELODY: R(null),
     TUBES_FULL: R(null, tubes ? `${tubes} stations opened` : null),
-    JOURNAL_HALF: Q('Journal'), JOURNAL_FULL: F('nuuMementoAwarded'),
+    JOURNAL_HALF: R(c.quest('Journal'), `${(m.journal || []).filter(e => e.kills > 0).length} / 100 entries recorded`),
+    JOURNAL_FULL: R(c.flag('nuuMementoAwarded'), `${(m.journal || []).filter(e => e.required && e.status).length} / ${(m.journal || []).filter(e => e.required).length} required entries complete`),
     FLEAS_HALF: R(fleas >= 15, `${fleas} / 30 fleas`), FLEAS_ALL: R(c.tool(['Flea Charm']), `${fleas} / 30 fleas`),
     DEFEATED_BELLBEAST: F('defeatedBellBeast'), DEFEATED_LACE_1: F('defeatedLace1'), DEFEATED_SONG_GOLEM: F('defeatedSongGolem'),
     DEFEATED_WIDOW: F('spinnerDefeated'), DEFEATED_LAST_JUDGE_1: F('defeatedLastJudge'), DEFEATED_COGWORK_DANCERS: F('defeatedCogworkDancers'),
@@ -285,7 +296,7 @@ const progress = { base: {}, rec: {}, sid: Date.now() };
 // open or closed state of a fold, by key, with a default when the user has not touched it
 const foldAttr = (key, dflt) => ` data-key="${key}"${state.open.has(key) || (dflt && !state.shut.has(key)) ? ' open' : ''}`;
 function snapOf(m) {
-  const got = [...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || [])].filter(i => i.status === true).map(i => i.key);
+  const got = [...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || [])].filter(i => i.status === true).map(i => i.key);
   // achievements as this save alone shows them: shared.dat is account-wide and would look like progress
   evalAchievements(m, null).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
   // A fingerprint: the game appends new tools, items and wishes to the end of these lists, so the first few names
@@ -346,7 +357,7 @@ function ago(t) {
 
 // Names for what was gained: items with their region when the name is shared (Mask Shard), bosses, achievements.
 function gainedList(m, keys, max) {
-  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || [])].map(i => [i.key, i]));
+  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || [])].map(i => [i.key, i]));
   const ach = new Map((m.ach || []).map(a => ['ach:' + a.id, a]));
   const shown = keys.slice(0, max).map(k => {
     const it = items.get(k), a = ach.get(k);
@@ -528,7 +539,8 @@ function searchIndex(m) {
   }
   (m.wishes || []).forEach(w => out.push({ kind: 'item', name: w.name, area: w.area || '', meta: `Wish · ${w.type}`, done: !!w.status, key: w.key, target: rowId(w), tab: 'wishes', extra: [w.todo, w.reward, w.from].join(' ') }));
   (m.fleas || []).forEach(f => out.push({ kind: 'item', name: f.named ? f.name : `Flea, ${f.area}`, area: f.area, meta: 'Flea', done: !!f.status, key: f.key, target: rowId(f), tab: 'fleas', extra: f.how }));
-  out.push({ kind: 'section', name: 'Wishes', target: 'wishes', tab: 'wishes', meta: 'Wishes tab' }, { kind: 'section', name: 'Fleas', target: 'fleas', tab: 'fleas', meta: 'Fleas tab' });
+  (m.journal || []).forEach(e => out.push({ kind: 'item', name: e.name, area: '', meta: `Journal · ${e.kills} / ${e.need} kills`, done: e.status, key: e.key, target: rowId(e), tab: 'journal', extra: 'hunter journal' }));
+  out.push({ kind: 'section', name: 'Wishes', target: 'wishes', tab: 'wishes', meta: 'Wishes tab' }, { kind: 'section', name: 'Fleas', target: 'fleas', tab: 'fleas', meta: 'Fleas tab' }, { kind: 'section', name: 'Hunter’s Journal', target: 'journal', tab: 'journal', meta: 'Journal tab' });
   for (const b of m.bosses) out.push({ kind: 'item', name: b.name, area: b.area || '', meta: b.dlc ? 'Pharloom Bay boss' : 'Boss',
     done: !!b.status, key: b.key, target: rowId(b), tab: b.dlc ? 'bay' : 'bosses', extra: b.gives || '' });
   ENDINGS.forEach(e => { const it = withLinks('endings', e);
@@ -1112,10 +1124,50 @@ function renderFleas(m) {
     ${groups || '<p class="empty">All fleas rescued. Choose Everything to see them.</p>'}</section>`;
 }
 
+/* ---------- Hunter's Journal ---------- */
+function journalRow(e) {
+  const st = e.status ? 'done' : 'missing';
+  const chips = (e.never ? '<span class="chip">not needed for True Hunter</span>' : '')
+    + (e.steelOnly ? `<span class="chip req">${e.required ? 'needed in Steel Soul' : 'only needed in Steel Soul'}</span>` : '')
+    + (e.always ? '<span class="chip">always in the journal</span>' : '');
+  const left = Math.max(0, e.need - e.kills);
+  return `<li class="item jrow ${st}" id="${rowId(e)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(e.name)}${chips}</div>
+      <div class="jprog"><span class="bar"><i style="width:${Math.min(100, 100 * e.kills / e.need).toFixed(1)}%"></i></span>
+        <span><b>${e.kills}</b> / ${e.need} ${e.need === 1 ? 'kill' : 'kills'}${e.status ? ' · complete' : e.kills ? ` · ${left} to go` : ' · not recorded yet'}</span></div></div>
+    <div class="where"><span class="jn">#${e.n}</span></div></li>`;
+}
+
+function renderJournal(m) {
+  const list = m.journal || [];
+  if (!list.length) return '';
+  const rec = list.filter(e => e.kills > 0).length, req = list.filter(e => e.required), reqDone = req.filter(e => e.status).length;
+  const done = list.filter(e => e.status).length;
+  const close = list.filter(e => e.required && !e.status && e.kills > 0).sort((a, b) => (a.need - a.kills) - (b.need - b.kills));
+  const rows = list.filter(matches);
+  const sorted = state.jsort === 'left' ? [...rows].sort((a, b) => (a.status - b.status) || ((b.kills > 0) - (a.kills > 0)) || ((a.need - a.kills) - (b.need - b.kills)) || a.n - b.n) : rows;
+  const keen = m.c.quest('Journal'), trueH = m.c.flag('nuuMementoAwarded');
+  const marks = [[100, 'Keen Hunter', keen], [req.length, 'True Hunter', trueH]];
+  return `<section class="cat" id="journal-list"><div class="cat-head"><h2>Hunter’s Journal</h2>
+      <span class="tally"><b>${reqDone}</b> / ${req.length} required entries complete</span></div>
+    <div class="fishhead jhead"><div class="fh-num"><b>${reqDone}</b><span>/ ${req.length} complete</span></div>
+      <div class="fh-bar"><div class="bar big"><i style="width:${(100 * reqDone / Math.max(1, req.length)).toFixed(1)}%"></i></div></div>
+      <div class="fh-stats">${marks.map(([n, t, ok]) => `<span class="fstat${ok ? ' ok' : ''}">${ok ? '✓' : '○'} ${t} <i>${t === 'Keen Hunter' ? (keen ? 'Nuu’s wish granted' : `${Math.min(rec, 100)} / 100 recorded${rec >= 100 ? ', ready to hand in to Nuu' : ' for Nuu’s wish'}`) : (trueH ? 'Hunter’s Memento received' : reqDone >= req.length ? 'all required entries complete: see Nuu for the Hunter’s Memento' : 'every required entry complete, then Nuu’s Hunter’s Memento')}</i></span>`).join('')}
+        <span class="fstat"><i>${rec} recorded · ${done} complete in all</i></span></div>
+      ${m.c.flag('nuuMementoAwarded') && reqDone < req.length ? `<p class="fwait">You already have the Hunter’s Memento (True Hunter). The ${req.length - reqDone} required entries still open came with a later update, mostly Pharloom Bay creatures, and only matter for a full journal now.</p>` : ''}
+      ${close.length ? `<p class="fwait">Closest to complete: ${close.slice(0, 4).map(e => `<a href="#${rowId(e)}" data-goto="${esc(rowId(e))}">${esc(e.name)}</a> (${e.need - e.kills} to go)`).join(', ')}.</p>` : ''}</div>
+    <div class="fishlist-head"><p class="cat-note">Every entry in the game’s own order with this save’s kills. An entry is complete at its kill count; the in-game journal fills in from your first kill.</p>
+      <div class="seg" id="jsort" role="group" aria-label="Order">
+        <button type="button" data-s="order" aria-pressed="${state.jsort === 'order'}">Journal order</button>
+        <button type="button" data-s="left" aria-pressed="${state.jsort === 'left'}">Closest first</button></div></div>
+    ${sorted.length ? `<ul class="items">${sorted.map(journalRow).join('')}</ul>` : '<p class="empty">Every entry complete. Choose Everything to see them.</p>'}</section>`;
+}
+
 /* ---------- what to focus on next ---------- */
-const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12, fleas: 13, wishes: 14 };
+const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12, fleas: 13, wishes: 14, journal: 15 };
 const CAT_LABEL = { abilities: 'Ability', bosses: 'Boss', crests: 'Crest', hearts: 'Silk Heart', needle: 'Needle', masks: 'Mask Shard',
-  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug', fleas: 'Flea', wishes: 'Wish' };
+  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug', fleas: 'Flea', wishes: 'Wish', journal: 'Journal entry' };
 
 function focusLink(it, text) {
   return `<a class="jump" href="#${rowId(it)}" data-key="${esc(it.key)}">${esc(text || it.name)}</a>`;
@@ -1203,6 +1255,12 @@ function renderFocus(m) {
       <p class="ft"><span class="nb">${fmt(sh.needNow)}</span> rosaries</p>
       <p class="fd">You carry ${fmt(sh.have)}${sh.stringValue ? ' with strings' : ''}: ${sh.have >= sh.needNow ? 'enough for all of it' : `${fmt(sh.needNow - sh.have)} short`}. <a href="#shops">Shopping list</a></p></div>`);
 
+  // 3e. Hunter's Journal: the entries closest to complete
+  const jl = m.journal || [], jreq = jl.filter(e => e.required), jclose = jreq.filter(e => !e.status && e.kills > 0).sort((a, b) => (a.need - a.kills) - (b.need - b.kills));
+  if (jreq.length && jreq.some(e => !e.status)) cards.push(`<div class="fcard"><h3>Hunter’s Journal <span class="fcount">${jreq.filter(e => e.status).length} / ${jreq.length}</span></h3>
+      <p class="ft">${jclose.length ? esc(jclose[0].name) : 'Keep hunting'}</p>
+      <p class="fd">${jclose.length ? `${jclose[0].need - jclose[0].kills} more ${jclose[0].need - jclose[0].kills === 1 ? 'kill' : 'kills'} completes it${jclose.length > 1 ? `; ${jclose.length - 1} other recorded entries are partway` : ''}.` : 'Record new creatures to fill the journal.'} <a href="#journal">Journal tab</a></p></div>`);
+
   // 3c. The area with the most you can get right now
   const bestArea = areaList(m).find(a => a.ready);
   if (bestArea) cards.push(`<div class="fcard"><h3>Best area to visit <span class="fcount">${bestArea.ready} now</span></h3>
@@ -1235,6 +1293,7 @@ const TABS = [
   { id: 'fishing', label: 'Fishing' },
   { id: 'wishes', label: 'Wishes' },
   { id: 'fleas', label: 'Fleas' },
+  { id: 'journal', label: 'Journal' },
   { id: 'achievements', label: 'Achievements' },
 ];
 const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
@@ -1243,6 +1302,7 @@ state.tab = state.tab || 'next';
 state.fishTier = 'all';
 try { state.area = localStorage.getItem('shk-area') || ''; } catch (e) { state.area = ''; }
 state.areaAll = false;
+try { state.jsort = localStorage.getItem('shk-jsort') === 'left' ? 'left' : 'order'; } catch (e) { state.jsort = 'order'; }
 
 function showTab(id, scroll) {
   if (!TABS.some(t => t.id === id)) return;
@@ -1372,6 +1432,7 @@ function renderLedger(m) {
   add('areas', state.q ? '' : renderAreas(m));
   add('wishes', renderWishes(m), (m.wishes || []).filter(w => !w.status).length);
   add('fleas', renderFleas(m), (m.fleas || []).filter(f => !f.status).length);
+  add('journal', renderJournal(m), (m.journal || []).filter(e => e.required && !e.status).length);
   add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
@@ -1870,6 +1931,8 @@ function init() {
   });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
   $('#ledger').addEventListener('click', e => {
+    const j = e.target.closest('#jsort button');
+    if (j) { state.jsort = j.dataset.s; try { localStorage.setItem('shk-jsort', state.jsort); } catch (err) {} renderLedger(state.slots[state.active].model); return; }
     const b = e.target.closest('#fishtier button');
     if (!b) return;
     state.fishTier = b.dataset.tier === 'all' ? 'all' : Number(b.dataset.tier);
