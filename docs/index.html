@@ -8,6 +8,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Track every item, upgrade and boss you still need for 100% and the Steel Heart achievement in Hollow Knight: Silksong. Reads your save file in the browser.">
 <meta name="theme-color" content="#120E10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steel Heart Tracker">
+<meta property="og:title" content="Steel Heart Tracker for Hollow Knight: Silksong">
+<meta property="og:description" content="Reads your Hollow Knight: Silksong save and checks off everything toward 107% and Steel Heart, all 60 reelbugs, where to go next, what to buy, and a safe-first plan for Steel Soul.">
+<meta property="og:url" content="https://e-otgonbayar.github.io/steel-heart-tracker/">
+<meta property="og:image" content="https://e-otgonbayar.github.io/steel-heart-tracker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steel Heart Tracker: a completion bar toward 107% with the Steel Heart mark at 100%">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -522,6 +532,17 @@ details.sl-more:not([open]) { grid-column: auto; }
 }
 .since + .cat-head { margin-top: 28px; }
 
+/* ---------- first visit, update notice ---------- */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; padding: 14px 18px;
+  border-radius: 14px; border: 1px solid color-mix(in srgb, var(--thread) 45%, var(--line)); background: var(--thread-soft); }
+.demo-bar p { margin: 0; flex: 1 1 360px; font-size: 15px; }
+.db-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.db-actions a { color: var(--thread); font-weight: 600; }
+.toast.update { pointer-events: auto; align-items: flex-start; }
+.toast.update .tmk { margin-top: 6px; background: var(--thread); }
+.t-act { display: flex; gap: 8px; margin-top: 10px; }
+.t-act .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
 </style>
 </head>
 <body>
@@ -566,6 +587,10 @@ details.sl-more:not([open]) { grid-column: auto; }
   </div>
 </header>
 <div class="wrap">
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p><b>This is an example save.</b> Everything on this page is a made-up Steel Soul run. Open your own save to see your progress; it stays on your computer.</p>
+    <div class="db-actions"><button class="btn primary" type="button" id="demo-open">Open your save</button><a href="#drop" id="demo-help">Where is my save?</a></div>
+  </div>
   <details class="drop" id="drop" open>
     <summary>Where are my save files?</summary>
     <div class="drop-body">
@@ -5914,6 +5939,21 @@ function toast(title, text) {
   setTimeout(() => t.remove(), 7600);
 }
 
+// A lasting notice with a Reload button when a new version of the site is ready.
+function showUpdate() {
+  if ($('#update-toast')) return;
+  const t = document.createElement('div');
+  t.className = 'toast update';
+  t.id = 'update-toast';
+  const files = state.slots.some(s => s.handle);
+  t.innerHTML = `<span class="tmk" aria-hidden="true"></span><div><div class="tt">New version ready</div>
+    <div class="td">Reload to get it.${files ? ' Your save reopens with one click.' : ''}</div>
+    <div class="t-act"><button class="btn primary" type="button" id="update-go">Reload</button><button class="btn" type="button" id="update-later">Later</button></div></div>`;
+  $('#toasts').appendChild(t);
+  $('#update-go').addEventListener('click', () => location.reload());
+  $('#update-later').addEventListener('click', () => t.remove());
+}
+
 /* ---------- since last time ---------- */
 // For each save (by file name) this browser keeps what was collected the last time the page saw it, and a short log of
 // earlier visits. Nothing leaves the browser. A save that suddenly lost many things or play time is treated as a
@@ -6014,6 +6054,7 @@ function render() {
   }
   state.achPrev[ctx] = got;
   slot.progress = trackProgress(slot);
+  $('#demo-bar').hidden = !state.sample;
   renderSlots();
   renderRail(m);
   renderLedger(m);
@@ -6100,7 +6141,7 @@ function fitScale() {
   track.querySelectorAll('.stitch').forEach(st => {
     const sp = st.querySelector('span');
     st.classList.remove('tight');
-    if (sp.scrollWidth > st.clientWidth + 1) st.classList.add('tight');
+    if (sp.scrollWidth + 8 > st.clientWidth) st.classList.add("tight");
   });
   track.classList.toggle('notched', track.clientWidth / MAX_PCT >= 8);
   const tg = sc.querySelector('.togo'), bell = sc.querySelector('.bell');
@@ -7185,7 +7226,16 @@ function setupApp() {
     document.head.appendChild(l);
   }
   if (PWA && web) {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      // A page left open while playing keeps running the old version: say so when a new one takes over.
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) showUpdate(); });
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        const check = () => reg.update().catch(() => {});
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      }).catch(() => {});
+    }
   }
   let deferred = null;
   const btn = $('#install');
@@ -7255,6 +7305,12 @@ function init() {
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   $('#open').addEventListener('click', openFiles);
+  $('#demo-open').addEventListener('click', openFiles);
+  $('#demo-help').addEventListener('click', e => {
+    e.preventDefault();
+    $('#drop').open = true;
+    $('#drop').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  });
   $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
   $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });
   $('#mp-once').addEventListener('click', () => { $('#macpick').hidden = true; $('#file').click(); });

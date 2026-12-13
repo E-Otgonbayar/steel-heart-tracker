@@ -240,6 +240,21 @@ function toast(title, text) {
   setTimeout(() => t.remove(), 7600);
 }
 
+// A lasting notice with a Reload button when a new version of the site is ready.
+function showUpdate() {
+  if ($('#update-toast')) return;
+  const t = document.createElement('div');
+  t.className = 'toast update';
+  t.id = 'update-toast';
+  const files = state.slots.some(s => s.handle);
+  t.innerHTML = `<span class="tmk" aria-hidden="true"></span><div><div class="tt">New version ready</div>
+    <div class="td">Reload to get it.${files ? ' Your save reopens with one click.' : ''}</div>
+    <div class="t-act"><button class="btn primary" type="button" id="update-go">Reload</button><button class="btn" type="button" id="update-later">Later</button></div></div>`;
+  $('#toasts').appendChild(t);
+  $('#update-go').addEventListener('click', () => location.reload());
+  $('#update-later').addEventListener('click', () => t.remove());
+}
+
 /* ---------- since last time ---------- */
 // For each save (by file name) this browser keeps what was collected the last time the page saw it, and a short log of
 // earlier visits. Nothing leaves the browser. A save that suddenly lost many things or play time is treated as a
@@ -340,6 +355,7 @@ function render() {
   }
   state.achPrev[ctx] = got;
   slot.progress = trackProgress(slot);
+  $('#demo-bar').hidden = !state.sample;
   renderSlots();
   renderRail(m);
   renderLedger(m);
@@ -426,7 +442,7 @@ function fitScale() {
   track.querySelectorAll('.stitch').forEach(st => {
     const sp = st.querySelector('span');
     st.classList.remove('tight');
-    if (sp.scrollWidth > st.clientWidth + 1) st.classList.add('tight');
+    if (sp.scrollWidth + 8 > st.clientWidth) st.classList.add("tight");
   });
   track.classList.toggle('notched', track.clientWidth / MAX_PCT >= 8);
   const tg = sc.querySelector('.togo'), bell = sc.querySelector('.bell');
@@ -1511,7 +1527,16 @@ function setupApp() {
     document.head.appendChild(l);
   }
   if (PWA && web) {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      // A page left open while playing keeps running the old version: say so when a new one takes over.
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) showUpdate(); });
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        const check = () => reg.update().catch(() => {});
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      }).catch(() => {});
+    }
   }
   let deferred = null;
   const btn = $('#install');
@@ -1581,6 +1606,12 @@ function init() {
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   $('#open').addEventListener('click', openFiles);
+  $('#demo-open').addEventListener('click', openFiles);
+  $('#demo-help').addEventListener('click', e => {
+    e.preventDefault();
+    $('#drop').open = true;
+    $('#drop').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  });
   $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
   $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });
   $('#mp-once').addEventListener('click', () => { $('#macpick').hidden = true; $('#file').click(); });

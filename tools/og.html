@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Link-preview card (Open Graph). Render it to docs/og.png at 1200x630:
+     msedge --headless --hide-scrollbars --window-size=1200,630 --screenshot=docs/og.png tools/og.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steel Heart Tracker card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;600&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; font-family: Inter, 'Segoe UI', sans-serif; color: #F1EBE2;
+    background: radial-gradient(70% 90% at 92% -10%, rgba(224, 74, 98, .32), transparent 60%), #130E10; }
+  .silk { position: absolute; inset: auto 0 0 0; width: 1200px; height: 300px; color: #E04A62; opacity: .35; }
+  .top { position: absolute; left: 72px; top: 70px; display: flex; align-items: center; gap: 30px; }
+  .top img { width: 132px; height: 132px; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45)); }
+  h1 { margin: 0; font: 400 86px/1 'Marcellus SC', Georgia, serif; }
+  .game { margin-top: 10px; font-size: 32px; color: #A3979A; }
+  .scale { position: absolute; left: 72px; right: 72px; top: 330px; }
+  .total { height: 42px; border-radius: 14px; background: #2E2528; overflow: hidden; position: relative; }
+  .total i { position: absolute; inset: 0 auto 0 0; width: 57%; border-radius: 14px; background: linear-gradient(90deg, #E04A62, #DDB467 160%); }
+  .togo { position: absolute; left: 57%; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 16px; font-size: 22px; font-weight: 600; color: #A3979A; }
+  .track { display: flex; gap: 6px; height: 28px; margin-top: 12px; }
+  .track span { border-radius: 7px; background: #2E2528; position: relative; overflow: hidden; }
+  .track span i { position: absolute; inset: 0 auto 0 0; background: #C9405A; border-radius: 7px; }
+  .track span.full i { background: #DDB467; }
+  .bell { position: absolute; left: 93.46%; top: -46px; height: 140px; border-left: 3px dashed #DDB467; }
+  .bell b { position: absolute; right: 10px; top: 0; white-space: nowrap; font-size: 22px; color: #DDB467; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 64px; font-size: 27px; line-height: 1.45; color: #D9D0C6; }
+  .foot b { color: #F1EBE2; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="silk" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-20 230 C 180 150, 320 290, 520 200 S 860 80, 1040 170 S 1180 250, 1240 180" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M-20 262 C 220 200, 360 300, 600 240 S 900 150, 1240 220" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+</svg>
+<div class="top">
+  <img src="../docs/icons/icon.svg" alt="">
+  <div><h1>Steel Heart Tracker</h1><div class="game">Hollow Knight: Silksong</div></div>
+</div>
+<div class="scale">
+  <div class="total"><i></i><span class="togo">39% to go</span></div>
+  <div class="track">
+    <span style="flex:5" class="full"><i style="width:100%"></i></span><span style="flex:9"><i style="width:55%"></i></span>
+    <span style="flex:3"><i style="width:67%"></i></span><span style="flex:4"><i style="width:50%"></i></span>
+    <span style="flex:4" class="full"><i style="width:100%"></i></span><span style="flex:4"><i style="width:50%"></i></span>
+    <span style="flex:6"><i style="width:83%"></i></span><span style="flex:6"><i style="width:66%"></i></span>
+    <span style="flex:2"><i style="width:0"></i></span><span style="flex:57"><i style="width:62%"></i></span>
+    <span style="flex:7"><i style="width:43%"></i></span>
+  </div>
+  <div class="bell"><b>Steel Heart 100%</b></div>
+</div>
+<div class="foot">Reads your save and checks off <b>everything toward 107%</b>, all <b>60 reelbugs</b>,<br>
+  where to go next, what to buy, and a <b>safe-first plan</b> for Steel Soul.</div>
+</body>
+</html>

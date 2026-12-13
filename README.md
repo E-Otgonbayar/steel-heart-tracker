@@ -6,7 +6,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
 
 **▶ Open it: https://e-otgonbayar.github.io/steel-heart-tracker/**
 
-![Steel Heart Tracker showing a Steel Soul run at 53%, with Map and Wiki buttons on each item](docs/screenshot.jpg)
+![Steel Heart Tracker with an example Steel Soul save at 56%: the completion bar toward 107% with the Steel Heart mark at 100%, the Steel Heart conditions and every category in numbers](docs/screenshot.png)
 
 ## Use it
 

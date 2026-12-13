@@ -503,3 +503,14 @@ details.sl-more:not([open]) { grid-column: auto; }
   .sl-what { grid-column: 1 / -1; }
 }
 .since + .cat-head { margin-top: 28px; }
+
+/* ---------- first visit, update notice ---------- */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; padding: 14px 18px;
+  border-radius: 14px; border: 1px solid color-mix(in srgb, var(--thread) 45%, var(--line)); background: var(--thread-soft); }
+.demo-bar p { margin: 0; flex: 1 1 360px; font-size: 15px; }
+.db-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.db-actions a { color: var(--thread); font-weight: 600; }
+.toast.update { pointer-events: auto; align-items: flex-start; }
+.toast.update .tmk { margin-top: 6px; background: var(--thread); }
+.t-act { display: flex; gap: 8px; margin-top: 10px; }
+.t-act .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
