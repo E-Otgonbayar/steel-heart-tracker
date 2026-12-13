@@ -15,6 +15,7 @@ function contextOf(save) {
     quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
     questsDone: Object.values(quests).filter(q => q.IsCompleted || q.WasEverCompleted).length,
     has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
+    amount: n => (coll[n] && coll[n].Amount) || 0,
     deposited: n => !!(deposited[n] && deposited[n].IsDeposited),
     scene: (scene, id) => {
       const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
@@ -387,6 +388,8 @@ function searchIndex(m) {
     out.push({ kind: 'item', name: e.name, area: '', meta: `Ending · ${e.act}`, done: !!(m.endingsBits & e.bit), key: it.key, target: rowId(it), tab: 'bosses', extra: e.how }); });
   (m.ach || []).forEach(a => out.push({ kind: 'item', name: a.name, area: '', meta: 'Achievement', done: !!a.got,
     target: 'ach-' + a.id.toLowerCase(), tab: 'achievements', extra: a.desc }));
+  shopList(m).merchants.forEach(mc => out.push({ kind: 'shop', name: mc.name, area: mc.home, target: mc.slug, tab: 'shops',
+    meta: `Merchant · ${mc.todo.length ? `${mc.todo.length} to buy, ${fmt(mc.left)} rosaries` : 'all bought'}` }));
   areaList(m).forEach(a => out.push({ kind: 'area', name: a.name, area: '', target: a.name, tab: 'areas',
     meta: `Area · ${a.left ? `${a.left} left${a.ready ? `, ${a.ready} you can get now` : ''}` : 'all done'}` }));
   [['focus', 'What to focus on next', 'next'], ['bosses', 'Bosses', 'bosses'], ['endings', 'Endings', 'bosses'],
@@ -709,6 +712,112 @@ function openArea(name, near) {
   if (d) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: near ? 'nearest' : 'start' });
 }
 
+/* ---------- shopping list ---------- */
+// What rosary strings are worth when broken (from the wiki; Large is the Heavy Rosary Necklace, Huge_White the
+// Pale one, Huge_Pearl the Pearl Cluster from the expansion).
+const STRING_VALUE = { Rosary_Set_Frayed: 30, Rosary_Set_Small: 60, Rosary_Set_Medium: 120, Rosary_Set_Large: 220, Rosary_Set_Huge_White: 340, Rosary_Set_Huge_Pearl: 480 };
+const STRING_NAME = { Rosary_Set_Frayed: 'Frayed Rosary String', Rosary_Set_Small: 'Rosary String', Rosary_Set_Medium: 'Rosary Necklace',
+  Rosary_Set_Large: 'Heavy Rosary Necklace', Rosary_Set_Huge_White: 'Pale Rosary Necklace', Rosary_Set_Huge_Pearl: 'Pearl Cluster' };
+const NAME_RE = "([A-Z][\\w’'-]*(?:\\s(?:the\\s)?[A-Z][\\w’'-]*)*)";
+const RE_BUY = new RegExp(`\\bBuy (?:([A-Z][\\w’' ]*?) )?from ${NAME_RE}(?: in [^.:]*?)?(?: for |: )(\\d+)`);
+const RE_BUY_IT = new RegExp(`\\bBuy it for (\\d+) rosaries from ${NAME_RE}`);
+const RE_BUY_THE = new RegExp(`\\bbuy the ([^(]+?) \\((\\d+)\\) from ${NAME_RE}`);
+const RE_STEP_BUY = new RegExp(`\\bbuy ([A-Z][\\w’' ]+?) from ${NAME_RE} \\((\\d+)\\)`);
+const RE_STEP_PAY = new RegExp(`\\bto ${NAME_RE} with (\\d+) rosaries`);
+const fmt = n => Number(n).toLocaleString('en-US');
+
+// Required purchases for an item, read from its summary and guide steps ("Buy from Pebb for 300", "Buy from Forge
+// Daughter: 140 rosaries + 1 Craftmetal", "buy Vintage Nectar from Creige (480)"), with the Act 3 seller if one takes over.
+function purchasesOf(it) {
+  const out = [], seen = new Set(), how = it.how || '';
+  const add = (merchant, price, what, src, step) => {
+    const k = merchant + '|' + price;
+    if (seen.has(k)) return;
+    seen.add(k);
+    const cm = (src || '').match(/(\d+) Craftmetal/);
+    out.push({ merchant, price: Number(price), what: (what || '').trim(), craftmetal: cm ? Number(cm[1]) : 0, step: !!step });
+  };
+  let m;
+  if ((m = how.match(RE_BUY))) add(m[2], m[3], m[1], how.slice(m.index, m.index + m[0].length + 30));
+  else if ((m = how.match(RE_BUY_IT))) add(m[2], m[1], '', how);
+  else if ((m = how.match(RE_BUY_THE))) add(m[3], m[2], m[1], how);
+  (it.guide ? it.guide.steps : []).forEach(st => {
+    if (/\b(or|options?|sells one)\b/i.test(st)) return;      // other ways exist: not a must-buy
+    let x;
+    if ((x = st.match(RE_STEP_BUY))) add(x[2], x[3], x[1], st, true);
+    if ((x = st.match(RE_STEP_PAY))) add(x[1], x[2], '', st, true);
+  });
+  const alt = /Act 3/.test(how) && how.match(/([A-Z][\w’']+) sells (?:it|one)\b[^.()]*?(?:for (\d+))?[^.()]*/);
+  if (alt && out[0]) out[0].alt = { merchant: alt[1], price: Number(alt[2]) || out[0].price };
+  return out;
+}
+
+const SHOP_IDX = new WeakMap();
+function shopList(m) {
+  if (SHOP_IDX.has(m)) return SHOP_IDX.get(m);
+  const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
+  const entries = [];
+  m.cats.forEach(k => k.items.forEach(it => purchasesOf(it).forEach(p => {
+    const use = act3 && p.alt ? { ...p, merchant: p.alt.merchant, price: p.alt.price, movedFrom: p.merchant } : p;
+    entries.push({ ...use, it, done: it.status === true, ready: !!it.ready });
+  })));
+  const by = new Map();
+  entries.forEach(e => { if (!by.has(e.merchant)) by.set(e.merchant, []); by.get(e.merchant).push(e); });
+  const sum = list => list.reduce((t, e) => t + e.price, 0);
+  const merchants = [...by.entries()].map(([name, list]) => {
+    const todo = list.filter(e => !e.done), now = todo.filter(e => e.ready);
+    const regions = {};
+    list.filter(e => !e.step).forEach(e => regionsOf(e.it.area).slice(0, 1).filter(r => r !== name).forEach(r => { regions[r] = (regions[r] || 0) + 1; }));
+    const home = Object.entries(regions).sort((a, b) => b[1] - a[1])[0];
+    return { name, slug: 'shop-' + normPlace(name).replace(/[^a-z0-9]+/g, '-'), list, todo, now, left: sum(todo), nowSum: sum(now), home: home ? home[0] : '' };
+  }).sort((a, b) => (b.nowSum - a.nowSum) || (b.left - a.left) || a.name.localeCompare(b.name));
+  const todo = entries.filter(e => !e.done), now = todo.filter(e => e.ready);
+  const strings = Object.keys(STRING_VALUE).map(k => [k, m.c.amount(k)]).filter(x => x[1] > 0);
+  const out = {
+    entries, merchants, act3, todo, now, need: sum(todo), needNow: sum(now),
+    craft: todo.reduce((t, e) => t + e.craftmetal, 0),
+    carried: m.c.num('Rosaries'), strings, stringValue: strings.reduce((t, [k, n]) => t + n * STRING_VALUE[k], 0),
+  };
+  out.have = out.carried + out.stringValue;
+  SHOP_IDX.set(m, out);
+  return out;
+}
+
+function renderShops(m) {
+  const sh = shopList(m);
+  if (!sh.entries.length) return '';
+  const showDone = state.filter === 'all';
+  const pct = (a, b) => (b ? Math.min(100, 100 * a / b) : 100).toFixed(1);
+  const strTxt = sh.strings.length ? ` and ${sh.strings.map(([k, n]) => `${n} ${STRING_NAME[k]}${n > 1 ? 's' : ''}`).join(', ')} worth ${fmt(sh.stringValue)}` : '';
+  const row = e => `<li class="buy${e.done ? ' done' : ''}${e.ready ? ' now' : ''}">
+      <span class="mk" aria-hidden="true"></span>
+      <div class="buy-main">${focusLink(e.it, e.it.name)}${e.what && e.what !== e.it.name ? ` <span class="rmeta">${esc(e.what)}</span>` : ''}
+        ${e.craftmetal ? `<span class="chip">+ ${e.craftmetal} Craftmetal</span>` : ''}
+        ${e.done ? '<div class="gate">Bought</div>' : gateLine(e.it)}
+        ${e.movedFrom ? `<div class="req">In Act 3 ${esc(e.merchant)} sells this instead of ${esc(e.movedFrom)}.</div>` : e.alt && !e.done ? `<div class="req">In Act 3 ${esc(e.alt.merchant)} sells it${e.alt.price !== e.price ? ` for ${fmt(e.alt.price)}` : ''}.</div>` : ''}</div>
+      <span class="price">${fmt(e.price)}</span></li>`;
+  const card = mc => {
+    const list = mc.list.filter(e => showDone || !e.done).sort((a, b) => (a.done - b.done) || (b.ready - a.ready) || (a.price - b.price));
+    if (!list.length) return '';
+    return `<div class="shop" id="${mc.slug}"><div class="shop-head"><h3>${esc(mc.name)}</h3>
+        <span class="shop-sum">${mc.todo.length ? `<b>${fmt(mc.left)}</b> for ${mc.todo.length}` : 'All bought'}</span></div>
+      ${mc.home ? placeTag(mc.home, true) : ''}
+      ${mc.nowSum && mc.nowSum !== mc.left ? `<p class="fd">${fmt(mc.nowSum)} of that you can buy now.</p>` : ''}
+      <ul class="buys">${list.map(row).join('')}</ul></div>`;
+  };
+  return `<section class="cat" id="shopping"><div class="cat-head"><h2>Shopping list</h2>
+      <span class="tally"><b>${sh.todo.length}</b> things to buy · ${fmt(sh.need)} rosaries</span></div>
+    <div class="wallet">
+      <div class="w-big"><b>${fmt(sh.needNow)}</b><span>rosaries buys the ${sh.now.length} ${sh.now.length === 1 ? 'thing' : 'things'} you can get now</span></div>
+      <div class="w-bar"><div class="bar big"><i style="width:${pct(sh.have, sh.needNow)}%"></i></div>
+        <p class="fd">You carry <b>${fmt(sh.carried)}</b> rosaries${strTxt}: ${fmt(sh.have)} in all.
+          ${sh.have >= sh.needNow ? 'Enough for everything you can buy now.' : `${fmt(sh.needNow - sh.have)} short for all of it.`}
+          ${sh.need > sh.needNow ? `${fmt(sh.need)} for everything on the list.` : ''}${sh.craft ? ` Also ${sh.craft} Craftmetal.` : ''}</p></div>
+    </div>
+    <p class="cat-note">Must-buy items for completion, with prices from the guides. Things with another way to get them (a key you can find, a repair you can do yourself) are left out. Tap a name for its full guide.</p>
+    <div class="shops">${sh.merchants.map(card).join('')}</div></section>`;
+}
+
 function itemRow(it) {
   const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
   const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
@@ -841,6 +950,12 @@ function renderFocus(m) {
       ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
   }
 
+  // 3d. Shopping: what the things you can buy now cost, against what you carry
+  const sh = shopList(m);
+  if (sh.now.length) cards.push(`<div class="fcard"><h3>Shopping <span class="fcount">${sh.now.length} to buy now</span></h3>
+      <p class="ft"><span class="nb">${fmt(sh.needNow)}</span> rosaries</p>
+      <p class="fd">You carry ${fmt(sh.have)}${sh.stringValue ? ' with strings' : ''}: ${sh.have >= sh.needNow ? 'enough for all of it' : `${fmt(sh.needNow - sh.have)} short`}. <a href="#shops">Shopping list</a></p></div>`);
+
   // 3c. The area with the most you can get right now
   const bestArea = areaList(m).find(a => a.ready);
   if (bestArea) cards.push(`<div class="fcard"><h3>Best area to visit <span class="fcount">${bestArea.ready} now</span></h3>
@@ -865,6 +980,7 @@ function linkRow(it) {
 const TABS = [
   { id: 'next', label: 'Next steps' },
   { id: 'areas', label: 'By area' },
+  { id: 'shops', label: 'Shops' },
   { id: 'collectibles', label: 'Collectibles', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
   { id: 'tools', label: 'Tools', cats: ['tools'] },
   { id: 'bosses', label: 'Bosses & endings' },
@@ -904,7 +1020,7 @@ function scrollTabIntoView() {
 }
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
-  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item, li.buy').length, 0);
   $('#count').classList.toggle('found', !!state.q);
   $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
 }
@@ -1004,6 +1120,7 @@ function renderLedger(m) {
     (m.ach || []).length - gotN);
 
   add('areas', state.q ? '' : renderAreas(m));
+  add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
   $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');

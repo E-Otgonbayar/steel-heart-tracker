@@ -35,7 +35,9 @@ pd = {
     'Tools': {'savedData': [{'Name': n, 'Data': {'IsUnlocked': True, 'IsHidden': False}} for n in tools]},
     'ToolEquips': {'savedData': [{'Name': n, 'Data': {'IsUnlocked': True}} for n in crests]},
     'QuestCompletionData': {'savedData': [{'Name': n, 'Data': {'IsCompleted': True}} for n in quests]},
-    'Collectables': {'savedData': [{'Name': n, 'Data': {'Amount': 1}} for n in caught]},
+    'Collectables': {'savedData': [{'Name': n, 'Data': {'Amount': 1}} for n in caught]
+                     + [{'Name': 'Rosary_Set_Small', 'Data': {'Amount': 2}}, {'Name': 'Rosary_Set_Frayed', 'Data': {'Amount': 1}}]},
+    'Rosaries': 640,                               # carried, plus 150 in strings
     'ReelbugsDeposited': {'savedData': [{'Name': n, 'Data': {'IsDeposited': True}} for n in deposited]},
 }
 pd.update({f: True for f in flags})

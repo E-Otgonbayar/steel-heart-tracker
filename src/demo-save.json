@@ -304,9 +304,22 @@
      "Data": {
       "Amount": 1
      }
+    },
+    {
+     "Name": "Rosary_Set_Small",
+     "Data": {
+      "Amount": 2
+     }
+    },
+    {
+     "Name": "Rosary_Set_Frayed",
+     "Data": {
+      "Amount": 1
+     }
     }
    ]
   },
+  "Rosaries": 640,
   "ReelbugsDeposited": {
    "savedData": [
     {
