@@ -518,7 +518,7 @@ function scrollTabIntoView() {
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
   const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
-  $('#count').textContent = state.q ? `${n} found` : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
+  $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
 }
 
 function catSection(k) {
