@@ -5,6 +5,7 @@ function contextOf(save) {
   const bools = (((save.sceneData || {}).persistentBools || {}).serializedList) || [];
   const ints = (((save.sceneData || {}).persistentInts || {}).serializedList) || [];
   const tools = map('Tools'), crests = map('ToolEquips'), coll = map('Collectables'), quests = map('QuestCompletionData');
+  const deposited = map('ReelbugsDeposited');   // Pharloom Bay: reelbugs handed in at the board
   const c = {
     pd,
     num: n => Number(pd[n]) || 0,
@@ -14,12 +15,15 @@ function contextOf(save) {
     quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
     questsDone: Object.values(quests).filter(q => q.IsCompleted || q.WasEverCompleted).length,
     has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
+    deposited: n => !!(deposited[n] && deposited[n].IsDeposited),
     scene: (scene, id) => {
       const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
       return bools.some(e => e.SceneName === scene && e.Value === true && re.test(e.ID));
     },
   };
-  // A check is a small array: ['flag', name] | ['scene', room, id] | ['quest', name] | ['tool', [names]] | ['crest', name] | ['has', name] | ['min', field, n] | ['any', check, check...]
+  // A check is a small array: ['flag', name] | ['scene', room, id] | ['quest', name] | ['tool', [names]] | ['crest', name] | ['has', name]
+  // | ['min', field, n] | ['nonzero', field] | ['reelbug', item] | ['any', check, check...]
+  c.reelbugsDeposited = Object.values(deposited).filter(d => d.IsDeposited).length;
   c.check = chk => {
     if (!chk) return null;
     const [k, a, b] = chk;
@@ -30,6 +34,8 @@ function contextOf(save) {
     if (k === 'crest') return c.crest(a);
     if (k === 'has') return c.has(a);
     if (k === 'min') return c.num(a) >= b;
+    if (k === 'nonzero') return c.num(a) !== 0;
+    if (k === 'reelbug') return c.deposited(a);
     if (k === 'toolre') { const re = new RegExp(a, 'i'); return Object.keys(tools).some(n => re.test(n) && tools[n].IsUnlocked && !tools[n].IsHidden); }
     if (k === 'bit') return (c.num(a) & b) !== 0;
     if (k === 'sint') return ints.some(e => e.SceneName === a && e.ID === b && Number(e.Value) >= chk[3]);
@@ -63,10 +69,16 @@ const CATS = [
   { id: 'relics', title: 'Sylphsong & Everbloom', unit: 'items', max: 2, pctMax: 2, fromItems: true },
   { id: 'tools', title: 'Tools & Silk Skills', unit: 'tools', max: 57, pctMax: 57, fromItems: true,
     note: 'Each tool and silk skill is 1%. Upgraded versions (Curvesickle, Claw Mirrors, Druid’s Eyes) replace the original and still count once.' },
+  { id: 'bay', title: 'Pharloom Bay (expansion)', unit: 'items', max: 7, pctMax: 7, fromItems: true, dlc: true,
+    note: 'The free Pharloom Bay expansion (game version 1.1) adds five tools and the Seafarer Crest plus its upgrade, 1% each. Completion now goes up to 107%; Steel Heart still needs 100%, so you can leave out any 7%.' },
+  { id: 'reelbugs', title: 'Reelbugs', unit: 'handed in', max: 60, pctMax: 0, fromItems: true, helper: true, dlc: true,
+    note: 'The 60 creatures you fish with the Linecaster. They don’t count toward completion, but handing them all in at the reelbug board earns the Reeler’s Memento (achievement Angler). Region, hint, lure and the odds at each fishing spot come from the game’s own data.' },
 ];
+const MAX_PCT = CATS.reduce((s, k) => s + k.pctMax, 0);   // 107 with Pharloom Bay
 
 // Stable key per item, used to look up its wiki and map links in LINKS (src/links.js).
 function itemKey(cat, it) {
+  if (it.id) return `${cat}:${it.id}`;
   if (it.room && it.source === 'world') return `${cat}:${it.room}`;
   if (cat === 'tools' || cat === 'bosses' || cat === 'endings' || !it.chk) return `${cat}:${it.name}`;
   return `${cat}:${it.chk[0]}:${[].concat(it.chk[1]).join('+')}`;
@@ -75,7 +87,9 @@ function withLinks(cat, it) {
   const key = itemKey(cat, it);
   const l = (typeof LINKS !== 'undefined' && LINKS[key]) || {};
   const g = (typeof GUIDES !== 'undefined' && GUIDES[key]) || null;
-  return { ...it, key, cat, wiki: l.wiki || null, map: l.map || null, guide: g };
+  return { ...it, key, cat, wiki: l.wiki || null, map: l.map || null, guide: g,
+    area: it.area || (g && g.area) || '', how: it.how || (g && g.how) || '',
+    note: it.note || (g && g.risk) || it.note };
 }
 
 // What each "needs" code in a guide means, and how to read it from the save.
@@ -89,11 +103,16 @@ const NEEDS = {
   silk_soar: { label: 'Silk Soar', chk: ['flag', 'hasSuperJump'] },
   act2: { label: 'Act 2', chk: ['any', ['flag', 'act2Started'], ['flag', 'act3_wokeUp'], ['flag', 'blackThreadWorld']] },
   act3: { label: 'Act 3', chk: ['any', ['flag', 'act3_wokeUp'], ['flag', 'blackThreadWorld']] },
+  pharloom_bay: { label: 'Pharloom Bay reached', chk: ['any', ['flag', 'visitedBayTown'], ['flag', 'bayIntroSequenceCompleted']] },
+  seaswimmer: { label: 'Seaswimmer', chk: ['flag', 'UnlockedBaySubmersible'] },
+  linecaster: { label: 'Linecaster', chk: ['tool', ['Linecaster']] },
+  lava_lure: { label: 'Lava Lure', chk: ['flag', 'hasLavaLure'] },
+  lifeblood_lure: { label: 'Lifeblood Lure', chk: ['flag', 'HasLocketLure'] },
 };
 // Which item gives each ability, so "what to focus on" can point at it.
 const NEED_SOURCE = {
   needolin: 'abilities:flag:hasNeedolin', swift_step: 'abilities:flag:hasDash', cling_grip: 'abilities:flag:hasWalljump',
-  clawline: 'abilities:flag:hasHarpoonDash', silk_soar: 'abilities:flag:hasSuperJump',
+  clawline: 'abilities:flag:hasHarpoonDash', silk_soar: 'abilities:flag:hasSuperJump', linecaster: 'bay:linecaster',
 };
 NEEDS.moss_mother = { label: 'Defeat Moss Mother', chk: ['flag', 'defeatedMossMother'] };
 NEED_SOURCE.moss_mother = 'bosses:Moss Mother';
@@ -104,17 +123,24 @@ function withGate(c, it) {
   if (g && g.when === 'act3' && !needs.includes('act3')) needs.push('act3');
   if (g && g.when === 'act2' && !needs.includes('act2') && !needs.includes('act3')) needs.push('act2');
   if (g && it.key !== 'bosses:Moss Mother') needs.push('moss_mother');
-  const missing = needs.filter(n => NEEDS[n] && c.check(NEEDS[n].chk) !== true);
+  // Every reelbug needs the Linecaster, and the game's data says which also need a lure.
+  if (it.cat === 'reelbugs') {
+    needs.push('linecaster');
+    if (it.lure === 'Lava') needs.push('lava_lure');
+    if (it.lure === 'Lifeblood') needs.push('lifeblood_lure');
+  }
+  const missing = [...new Set(needs)].filter(n => NEEDS[n] && c.check(NEEDS[n].chk) !== true);
   return { ...it, needs, missingNeeds: missing, ready: it.status !== true && missing.length === 0 };
 }
 
 function evaluate(save) {
   const c = contextOf(save);
   const cats = CATS.map(def => {
-    const items = (DATA[def.id] || []).map(it => ({ ...withLinks(def.id, it), status: c.check(it.chk) }));
+    const items = (DATA[def.id] || []).map(it => ({ ...withLinks(def.id, it), status: c.check(it.chk),
+      caught: def.id === 'reelbugs' ? c.has(it.id) : undefined }));
     const doneItems = items.filter(i => i.status === true).length;
     const count = def.fromItems ? doneItems : def.count(c);
-    const pct = def.fromItems ? doneItems : def.pct(c);
+    const pct = def.helper ? 0 : def.fromItems ? doneItems : def.pct(c);
     const full = count >= def.max;
     if (full) items.forEach(i => { if (i.status !== true && !i.optional) i.status = true; });
     // sequential upgrades (needle): the first N are done
@@ -191,6 +217,10 @@ function evalAchievements(m, record) {
     WHITE_FLOWER_GAINED: R(c.has('White Flower')),
     ENDING_A: R((bits & 1) !== 0), ENDING_C: R((bits & 4) !== 0), ENDING_D: R((bits & 2) !== 0), ENDING_E: R(lace),
     HERALD_WISH: Q('Mr Mushroom'),
+    BAY_DEFEAT_BLUEBLOOD: R(c.check(['any', ['nonzero', 'bayPirateBossDefeated_posX'], ['flag', 'tavernMollusc_bluebloodDefeated']])),
+    BAY_DEFEAT_ANGEL: F('defeatedBlueAngel'),
+    BAY_GET_SUB: F('UnlockedBaySubmersible'),
+    BAY_GET_MEMENTO: R(c.flag('BayMansionAttendantGaveMemento'), `${c.reelbugsDeposited} / 60 reelbugs handed in`),
   };
   return ACHIEVEMENTS.map(a => {
     const r = rules[a.id] || R(null);
@@ -252,21 +282,23 @@ function renderRail(m) {
         stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
     </svg>
     <div class="ring-center"><div class="num">${Math.round(m.total)}<small>%</small></div>
-      <div class="sub">completion${Math.round(m.stored) !== Math.round(m.total) ? `<br>game’s last save: ${Math.round(m.stored)}%` : ''}</div></div>`;
+      <div class="sub">of 100% needed<br>(${MAX_PCT}% is the most)${Math.round(m.stored) !== Math.round(m.total) ? `<br>game’s last save: ${Math.round(m.stored)}%` : ''}</div></div>`;
 
   const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
     : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
     : ['bad', 'Not a Steel Soul save', 'Steel Heart needs a slot started in Steel Soul mode.'];
   const full = m.total >= 100;
   const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
-  const lace = (m.endingsBits & 8) !== 0;
+  const lace = (m.endingsBits & 8) !== 0, finished = (m.endingsBits & 11) !== 0;
+  const spare = MAX_PCT - 100;
   const conds = [
     steel,
-    [full ? 'ok' : 'wait', `100% completion (${Math.round(m.total)} / 100)`, full ? 'Everything that counts is collected.'
-      : `${100 - Math.round(m.total)}% to go.${act3 ? '' : ' 7% of it only appears in Act 3.'}`],
-    [lace && full && m.perm === 1 ? 'ok' : 'wait', 'Beat Lost Lace',
+    [full ? 'ok' : 'wait', `100% completion (${Math.round(m.total)} / 100)`, full
+      ? `Enough for Steel Heart.${m.total < MAX_PCT ? ` ${MAX_PCT - Math.round(m.total)}% more exists if you want it all.` : ' Everything that counts is collected.'}`
+      : `${100 - Math.round(m.total)}% to go. ${MAX_PCT}% exists (7% only in Act 3, 7% in Pharloom Bay), so you can leave out any ${spare}%.`],
+    [finished && full && m.perm === 1 ? 'ok' : 'wait', 'Finish the game at 100%',
       lace ? 'Sister of the Void is done on this save. Steel Heart unlocked if you were at 100% and alive at that moment.'
-        : `The Act 3 ending. Steel Heart pops on the completion screen after it, if you are at 100% and alive. ${act3 ? 'You are in Act 3.' : 'Act 3 starts after you trap Grand Mother Silk with the Soul Snare.'}`],
+        : `Steel Heart pops on the completion screen of an ending that rolls the credits (see Endings) if you are at 100% and alive. ${act3 ? 'In Act 3 that is Lost Lace.' : full ? 'You are at 100% before Act 3, so the Weaver Queen ending (bind Grand Mother Silk) would award it now. Or go on to Act 3 and Lost Lace.' : 'Before Act 3 that means the Weaver Queen ending with everything outside Act 3 plus all of Pharloom Bay (nothing to spare); otherwise Lost Lace in Act 3.'}`],
   ];
   const sh = m.ach && m.ach.find(a => a.id === 'STEEL_SOUL_FULL');
   if (sh && sh.status === 'unlocked') conds.unshift(['ok', 'Steel Heart unlocked', 'The game recorded the achievement on this account. Well done.']);
@@ -275,7 +307,7 @@ function renderRail(m) {
 
   $('#gauges').innerHTML = m.cats.map(k => {
     const w = Math.min(100, 100 * k.count / k.max);
-    return `<li class="gauge${k.full ? ' full' : ''}"><a href="#${k.id}"><span class="gname">${esc(k.title)}</span>
+    return `<li class="gauge${k.full ? ' full' : ''}"><a href="#${k.id}"><span class="gname">${esc(k.title)}${k.helper ? ' (extra)' : ''}</span>
       <span class="gval">${k.count} / ${k.max}</span><span class="bar"><i style="width:${w.toFixed(1)}%"></i></span></a></li>`;
   }).join('') + (() => {
     const b = m.bosses.filter(x => x.req), d = b.filter(x => x.status).length;
@@ -292,7 +324,8 @@ function matches(it) {
   if (state.filter === 'missing' && it.status === true) return false;
   if (!state.q) return true;
   const g = it.guide ? [it.guide.steps.join(' '), it.guide.other, it.guide.tip].join(' ') : '';
-  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, g].join(' ').toLowerCase();
+  const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, it.region, it.hint, it.lure,
+    (it.spots || []).map(x => x[0]).join(' '), g].join(' ').toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
@@ -327,7 +360,9 @@ function itemRow(it) {
   const src = (it.source ? `<span class="chip">${esc(it.source)}</span>` : '')
     + (it.act === 3 ? '<span class="chip act">Act 3</span>' : '')
     + (it.risk ? '<span class="chip req">dangerous</span>' : '')
-    + (it.safe ? '<span class="chip blue">safe to lose</span>' : '');
+    + (it.safe ? '<span class="chip blue">safe to lose</span>' : '')
+    + (it.dlc ? '<span class="chip dlc">Pharloom Bay</span>' : '');
+  if (it.cat === 'reelbugs') return reelbugRow(it, st);
   return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chip}${src}</div>
@@ -340,10 +375,29 @@ function itemRow(it) {
     <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
 }
 
+// A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
+// game's spawn tables (internal spot names, e.g. "Bay Kelp Deep").
+function reelbugRow(it, st) {
+  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')}</span>`
+    + (it.lure ? `<span class="chip req">${esc(it.lure)} Lure</span>` : '')
+    + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '');
+  const spots = (it.spots || []).slice(0, 3).map(([n, p]) => `${esc(n.replace(/_/g, ' '))} <b>${Math.round(p)}%</b>`).join(' · ');
+  const caught = it.status !== true && it.caught;
+  return `<li class="item ${st}" id="${rowId(it)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(it.name)}${chips}</div>
+      ${caught ? '<div class="gate ready">Caught: hand it in at the reelbug board</div>' : gateLine(it)}
+      ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
+      ${it.hint ? `<div class="req">Game’s hint: “${esc(it.hint)}”</div>` : ''}
+      ${spots ? `<div class="req">Bites most at: ${spots}</div>` : ''}
+      ${guideBlock(it)}</div>
+    <div class="where">${esc(it.area || it.region || '')}${linkRow(it)}</div></li>`;
+}
+
 /* ---------- what to focus on next ---------- */
-const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10 };
+const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12 };
 const CAT_LABEL = { abilities: 'Ability', bosses: 'Boss', crests: 'Crest', hearts: 'Silk Heart', needle: 'Needle', masks: 'Mask Shard',
-  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool' };
+  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug' };
 
 function focusLink(it, text) {
   return `<a class="jump" href="#${rowId(it)}" data-key="${esc(it.key)}">${esc(text || it.name)}</a>`;
@@ -351,7 +405,7 @@ function focusLink(it, text) {
 
 function renderFocus(m) {
   const all = [...m.cats.flatMap(k => k.items), ...m.bosses.filter(b => b.req || b.heart)];
-  const todo = all.filter(i => i.status === false && i.guide);
+  const todo = all.filter(i => i.status === false && i.guide && i.cat !== 'reelbugs');
   if (!todo.length && !m.route.some(r => !r.status)) return '';
   const cards = [];
 
@@ -389,6 +443,19 @@ function renderFocus(m) {
       ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
   }
 
+  // 3b. Fishing (Pharloom Bay): handed in, caught but not handed in, and what can be fished for now
+  const rk = m.cats.find(k => k.id === 'reelbugs');
+  if (rk && (m.c.check(NEEDS.pharloom_bay.chk) || rk.count || rk.items.some(i => i.caught))) {
+    const waiting = rk.items.filter(i => i.status !== true && i.caught);
+    const canNow = rk.items.filter(i => i.status !== true && !i.caught && i.ready);
+    const rod = all.find(i => i.key === 'bay:linecaster');
+    cards.push(`<div class="fcard"><h3>Reelbugs <span class="fcount">${rk.count} / ${rk.max}</span></h3>
+      <p class="ft">${waiting.length ? `${waiting.length} caught, not handed in yet` : `${rk.count} handed in`}</p>
+      <p class="fd">${rod && rod.status !== true ? `Get the Linecaster first. ${focusLink(rod, 'How to get it')}`
+        : `${canNow.length} more you can fish for now.`} <a href="#reelbugs">Fishing list</a></p>
+      ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
+  }
+
   // 4. Steel Soul warning for risky fights that are reachable
   const risky = ready.filter(i => i.risk);
   const warn = m.perm === 1 && risky.length
@@ -410,7 +477,18 @@ function renderLedger(m) {
   let shown = 0;
   const parts = m.cats.map(k => {
     let body;
-    if (k.id === 'tools') {
+    if (k.id === 'reelbugs') {
+      const regions = [...new Set(k.items.map(i => i.region))].sort();
+      body = regions.map(r => {
+        const rows = k.items.filter(i => i.region === r && matches(i));
+        shown += rows.length;
+        const all = k.items.filter(i => i.region === r), d = all.filter(i => i.status === true).length;
+        return rows.length ? `<h3 class="sub-h">${esc(r)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
+      }).join('');
+      const fx = typeof GUIDE_EXTRA !== 'undefined' && GUIDE_EXTRA._fishing;
+      if (fx) body = `<details class="guide fishing"><summary>How fishing works</summary><div class="gbody">${['basics', 'linecaster', 'lures', 'board', 'memento']
+        .filter(x => fx[x]).map(x => `<p><b>${esc({ basics: 'Basics', linecaster: 'Linecaster', lures: 'Lures', board: 'Handing them in', memento: 'Reeler’s Memento' }[x])}</b> ${esc(fx[x])}</p>`).join('')}</div></details>` + body;
+    } else if (k.id === 'tools') {
       body = ['skill', 'red', 'blue', 'yellow'].map(t => {
         const rows = k.items.filter(i => i.type === t && matches(i));
         shown += rows.length;
@@ -421,9 +499,14 @@ function renderLedger(m) {
       shown += rows.length;
       body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
     }
+    if (k.id === 'bay' && typeof GUIDE_EXTRA !== 'undefined') {
+      const fold = (key, title) => { const x = GUIDE_EXTRA[key]; return x && x.steps ? `<details class="guide fishing"><summary>${esc(title)}</summary><div class="gbody">
+        <p>${esc(x.how || '')}</p><ol class="gsteps">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></details>` : ''; };
+      body = fold('_access', 'How to reach Pharloom Bay') + fold('_seaswimmer', 'How to get the Seaswimmer') + (body || '');
+    }
     if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
     return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
-      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%</span></div>
+      <span class="tally"><b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${k.helper ? 'extra, not part of completion' : `${Math.max(0, k.pct)} of ${k.pctMax}%`}</span></div>
       ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
   });
 

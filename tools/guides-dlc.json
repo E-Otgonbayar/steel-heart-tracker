@@ -1,0 +1,252 @@
+{
+ "bay:linecaster": {
+  "area": "Saltbreak Manor (Undersea), charted from the top of Scourer's Fort",
+  "how": "Chart Saltbreak Manor from Scourer's Fort's locked telescope tower, then accept Reeler's Rite from Saltservant Scratch, who hands over the Linecaster.",
+  "steps": [
+   "Reach Scourer's Fort (see the Seafarer Crest) carrying a Simple Key; Squill in Pharloom Bay sells one for 660.",
+   "From Meego's room near the top of the fort, keep climbing, break the wooden ceiling and unlock the Simple Key gate.",
+   "Climb the tower behind it and use the telescope to chart Saltbreak Manor.",
+   "Sail there (Boatbug 45, or the Seaswimmer) and accept Reeler's Rite from Saltservant Scratch in the room below the bench; he gives you the Linecaster."
+  ],
+  "needs": [
+   "clawline",
+   "pharloom_bay"
+  ],
+  "other": "Simple Key (Squill sells one for 660)",
+  "tip": "Any 12 different reelbugs finish Reeler's Rite. Keep cataloguing: 22 species earn the Lava Lure and 36 the Bedchamber Key to the Lifeblood Lure.",
+  "when": "act2"
+ },
+ "bay:trextant": {
+  "area": "Pharloom Bay (Squill's shop by Boatbug's pier)",
+  "how": "Buy it for 350 rosaries from Squill, the timid shopkeeper hiding in the water beside Boatbug's pier in Pharloom Bay.",
+  "steps": [
+   "Reach Pharloom Bay (see how to get there).",
+   "Go to the docks on the right, next to Boatbug, and talk to Squill in the water until she agrees to trade.",
+   "Buy the Trextant for 350."
+  ],
+  "needs": [
+   "pharloom_bay"
+  ],
+  "other": "350 rosaries",
+  "tip": "It pulses and points toward unopened chests, rosary deposits, breakable walls and hidden passages, so wear it while hunting Squib Jigs and Groll Eggs.",
+  "when": "act2"
+ },
+ "bay:salt_satchel": {
+  "area": "Pharloom Bay wishwall; jigs in the Bay, Twin Isles, Clambite Cove and Sharpshoal Reef",
+  "how": "Finish the Bay wishwall's Retrieve Squib Jigs by finding four jigs in the Bay, Twin Isles, Clambite Cove and Sharpshoal Reef.",
+  "steps": [
+   "Take Retrieve Squib Jigs from the Pharloom Bay wishwall beside Brack.",
+   "Bay: climb above the town on the left, break the upper-left wall and finish the platforming room behind it.",
+   "Twin Isles: on the main path above Boatbug's landing (use the telescope at the top to chart Sharpshoal Reef). Clambite Cove: the far-right beach.",
+   "Sharpshoal Reef: in the long central area, drop into the water and swim left under the ledge into a small cave.",
+   "Hand all four in at the Bay wishwall for the Salt Satchel."
+  ],
+  "needs": [
+   "pharloom_bay"
+  ],
+  "other": "Boatbug fares: Twin Isles 25, Clambite Cove 30, Sharpshoal Reef 30",
+  "tip": "Seawater slowly crusts Hornet with salt and can kill her, so climb out quickly after the reef jig. Guides say Boatbug's first islands need Squill's Island Maps (120).",
+  "when": "act2"
+ },
+ "bay:deep_pearl": {
+  "area": "Drowned Depths (Undersea), the pool at the very bottom",
+  "how": "Beat Plasmidia, summoned by casting the Linecaster with the Lifeblood Lure into the deepest pool of the Drowned Depths.",
+  "steps": [
+   "Catalogue 36 different reelbugs with Saltservant Scratch to get the Bedchamber Key.",
+   "Unlock the upstairs bedchamber in Saltbreak Manor, take the Lifeblood Lure and fit it to the Linecaster at a bench.",
+   "Take the Seaswimmer to the Drowned Depths (Meego charts it during the Sea of Sorrow wish) and go down to the bottom pool.",
+   "Cast into the pool to summon Plasmidia, defeat her and take the Deep Pearl."
+  ],
+  "needs": [
+   "pharloom_bay",
+   "seaswimmer",
+   "linecaster",
+   "lifeblood_lure"
+  ],
+  "other": "Drowned Depths charted (Sea of Sorrow wish, after the Bay raid)",
+  "tip": "The pearl blocks one hit and recharges after seven strikes or a bench rest, but a blocked hit still interrupts a bind.",
+  "when": "act2"
+ },
+ "bay:saltpillo": {
+  "area": "Pharloom Bay (Squill's shop); guides also place one in east Scourer's Fort",
+  "how": "Buy it for 360 rosaries from Squill in Pharloom Bay; guides also report one guarded off Scourer's Fort's long eastern shaft.",
+  "steps": [
+   "Reach Pharloom Bay and coax Squill out of the water by Boatbug's pier.",
+   "Buy the Saltpillo from her for 360.",
+   "If it is not in her stock yet, check Scourer's Fort: guides place it in a room off the long vertical shaft in the east, guarded by an enemy."
+  ],
+  "needs": [
+   "pharloom_bay"
+  ],
+  "other": "360 rosaries",
+  "tip": "It is lobbed in an arc, bounces, and bursts into lingering corrosive salt about two seconds later; Pollip Pouch makes the cloud hit harder.",
+  "when": "act2"
+ },
+ "bay:seafarer": {
+  "area": "Scourer's Fort (Undersea), reached via Twin Isles and Sharpshoal Reef",
+  "how": "Follow Strength of the Sea: chart Sharpshoal Reef, ring its four bells to reveal Scourer's Fort, then reclaim the stolen crest inside.",
+  "steps": [
+   "Ferry to Twin Isles (25), climb to the top and use the telescope to chart Sharpshoal Reef.",
+   "On Sharpshoal Reef, read the scourers' note, then ring the bells: the high one near the start twice, the one past the spikes (Clawline) three times, the one inside a spikecrust nest once, the far-right one once.",
+   "Use the telescope that rises at the reef's east edge to chart Scourer's Fort, then ferry there (60).",
+   "Climb the fort, using Clawline on the sail rings, and claim the Seafarer Crest from the room holding the stolen shell."
+  ],
+  "needs": [
+   "clawline",
+   "pharloom_bay"
+  ],
+  "other": "Boatbug fares: Twin Isles 25, Sharpshoal Reef 30, Scourer's Fort 60",
+  "tip": "Claiming it completes Strength of the Sea. Its bind heals in three separate one-mask steps.",
+  "when": "act2"
+ },
+ "bay:seafarer_v2": {
+  "area": "Scourer's Fort, Drowned Depths, the Dauntilus and Hatchery Rock (Undersea)",
+  "how": "Complete Meego's Sea of Sorrow wish: recover the Lodestone, survive the Dauntilus, then beat Captain Blueblood atop Hatchery Rock and bind him.",
+  "steps": [
+   "Repel the Bluebloods' raid on Pharloom Bay (see Captain Blueblood), then take Sea of Sorrow from the Bay wishwall or from Meego atop Scourer's Fort.",
+   "Let Meego chart the Drowned Depths, sail there in the Seaswimmer and take the Lodestone from Dreadclaw.",
+   "Bring it to Meego; when Blueblood seizes it, sail for Hatchery Rock.",
+   "Fight through the Dauntilus when it intercepts you and wreck its engine.",
+   "Beat Blueblood atop Hatchery Rock, then bind him to evolve the Seafarer Crest."
+  ],
+  "needs": [
+   "clawline",
+   "pharloom_bay",
+   "seaswimmer"
+  ],
+  "other": "Seafarer Crest; Captain Blueblood beaten in the Bay",
+  "tip": "Afterwards a wrecked scourer ship on Sharpshoal Reef's east end holds the Brig Key (gauntlet on pickup), which frees the missing Boatbug from the fort's cell.",
+  "when": "act2"
+ },
+ "bosses:Dreadclaw": {
+  "area": "Drowned Depths (Undersea)",
+  "how": "During Meego's Sea of Sorrow wish, follow the Lodestone's trail in the Drowned Depths and defeat the reanimated captain guarding it.",
+  "steps": [
+   "After the Bluebloods' raid on the Bay, accept Sea of Sorrow from Meego atop Scourer's Fort (or the Bay wishwall).",
+   "Talk to Meego to chart the Drowned Depths, then sail there in the Seaswimmer.",
+   "Follow the trail from the abandoned ship to the Lodestone.",
+   "Beat two waves of green scourers, then Dreadclaw, and take the Lodestone."
+  ],
+  "needs": [
+   "clawline",
+   "pharloom_bay",
+   "seaswimmer"
+  ],
+  "other": "Captain Blueblood beaten in the Bay; Sea of Sorrow wish",
+  "tip": "Most of his attacks cost two masks; the Laolas he releases cost one. Tacks and Sting Shard work well in his small arena.",
+  "risk": "Real fight: a death in the two scourer waves or against Dreadclaw ends a Steel Soul save. His cutlass combo can't reach above him, so pogo off his head then, and heal while he winds up Salt Burst.",
+  "when": "act2"
+ },
+ "bosses:Abersham the Insatiable": {
+  "area": "The Salty Shell, then the Pillars (Undersea)",
+  "how": "Take the Abersham wish after the Gamorga events, drive him off the Salty Shell, then finish him atop the Pillars.",
+  "steps": [
+   "After winning the Seaswimmer in Gamorga, take Abersham the Insatiable from the Pharloom Bay wishwall.",
+   "Sail to the Salty Shell, talk to Gurly at the bar and drive Abersham away from the tavern's upper floors.",
+   "Talk to Gurly again to chart the Pillars, sail there and climb the platforming route to the nest.",
+   "Defeat Abersham at the top and take his Groll Plume back to Gurly."
+  ],
+  "needs": [
+   "pharloom_bay",
+   "seaswimmer"
+  ],
+  "other": null,
+  "tip": "Gurly pays a Pale Rosary Necklace for the plume.",
+  "risk": "Real fight, twice: dying at the Salty Shell or atop the Pillars ends a Steel Soul save. Clear the Grolls on the climb, arrive with full silk, and bring homing tools such as Cogflies for when he is airborne.",
+  "when": "act2"
+ },
+ "bosses:Captain Blueblood": {
+  "area": "Hatchery Rock",
+  "how": "Finish Meego’s Sea of Sorrow wish (Dreadclaw, the Dauntilus) and duel Captain Blueblood one last time atop Hatchery Rock.",
+  "steps": [
+   "Beat the Blueblood raid on Pharloom Bay first; it opens Meego’s Sea of Sorrow wish.",
+   "He returns for a final duel atop Hatchery Rock at the end of Meego's Sea of Sorrow wish."
+  ],
+  "needs": [
+   "pharloom_bay",
+   "seaswimmer"
+  ],
+  "other": null,
+  "tip": "Beating him in the Bay unlocks Meego's Sea of Sorrow wish, which leads to Dreadclaw, the Dauntilus and the Seafarer upgrade.",
+  "risk": "Real fights: the Bay raid, the Dauntilus crew and the Hatchery Rock rematch all end a Steel Soul save on death. Treat the raid waves and the captain as one long fight: bind between waves and meet him with full silk.",
+  "when": "act2"
+ },
+ "bosses:Plasmidia": {
+  "area": "Drowned Depths (Undersea), the pool at the very bottom",
+  "how": "Cast the Linecaster fitted with the Lifeblood Lure into the Drowned Depths' bottom pool to lure her out, then win.",
+  "steps": [
+   "Catalogue 36 reelbugs with Saltservant Scratch, open the manor bedchamber with his Bedchamber Key and take the Lifeblood Lure.",
+   "Fit the Lifeblood Lure to the Linecaster at a bench.",
+   "Sail to the Drowned Depths in the Seaswimmer and go down to the deepest pool.",
+   "Cast into the water; Plasmidia rises. Win to take the Deep Pearl."
+  ],
+  "needs": [
+   "pharloom_bay",
+   "seaswimmer",
+   "linecaster",
+   "lifeblood_lure"
+  ],
+  "other": "Drowned Depths charted (Sea of Sorrow wish)",
+  "tip": "Her platforms disappear as the fight goes on, and the last phase is fought entirely in the water.",
+  "risk": "Real fight: a death ends a Steel Soul save. Sprint just as the three rings close on you (that strike costs three masks), and heal during her dive or after her background burst; Injector Band speeds binds.",
+  "when": "act2"
+ },
+ "_access": {
+  "how": "Break the wall behind Pale Lake's Craftmetal in the far-east Putrified Ducts, then try binding the crest in the Chapel of the Seafarer.",
+  "steps": [
+   "Reach Pale Lake by Fleatopia at the far east of the Putrified Ducts (usually through the hidden ceiling passage in the Memorium's map room).",
+   "Swim to the lake's far right, climb the tunnel and break the wall where the Craftmetal lies.",
+   "Follow the tunnels down to the Chapel of the Seafarer and try to bind the crest there: it is a trap, played as a cutscene, not a fight.",
+   "Hornet wakes on a bench in Pharloom Bay; the path above it opens a shortcut to Bilewater. Don't linger in the sea: built-up salt kills.",
+   "Missed it? From Act 3, The Forgotten Sea appears on the Bellhart wishwall and Tipp and Pill point you to Fleatopia; the wall opens with or without the wish."
+  ],
+  "when": "act2"
+ },
+ "_seaswimmer": {
+  "how": "Earn Boatbug's Lightning Bulb through Peep's Bugs Adrift, ferry to stormy Gamorga, and beat Plasmalax beneath its laboratory.",
+  "steps": [
+   "Ferry to Clambite Cove (30), climb to the top, strike the goo off the telescope and use it to chart Gamorga.",
+   "Ferry to the Salty Shell (15), climb through the tavern to the crow's nest and accept Bugs Adrift from Peep.",
+   "Ferry to Reeler's Raft (20), win the gauntlet, take the Lightning Bulb and give it to Boatbug.",
+   "Ferry to Gamorga (70), switch on its three power terminals and take the Researcher's Key inside the building.",
+   "Open the hatch below, read the tablet at the bottom of the lab, then beat Plasmalax in the water beneath to claim the Seaswimmer (Voyager)."
+  ],
+  "when": "act2"
+ },
+ "_completion": "Confirmed: hollowknight.wiki's Completion (Silksong) page (edited 12 Dec 2026) now gives 107%, adding a content-pack table of seven 1% entries: Saltpillo, Linecaster, Salt Satchel, Deep Pearl, Trextant, the Seafarer Crest and the evolved Seafarer Crest. Its Mask Shard (5 upgrades) and Silk Spool (9 upgrades) rows are unchanged, the wiki's Sea of Sorrow item list adds no shards or fragments (only Memory Lockets, a Simple Key and relics), and Mapgenie's DLC-updated map still counts 20 Mask Shards and 18 Spool Fragments. The editor who added the table first guessed the seventh point was the Seafarer upgrade, which your upgradedSeafarerCrest finding settles.",
+ "bosses:Plasmalax": {
+  "area": "Gamorga, beneath the laboratory",
+  "how": "Ferry to stormy Gamorga, power its three terminals, take the Researcher’s Key and beat Plasmalax in the water under the lab.",
+  "steps": [
+   "Ferry to Clambite Cove (30), climb to the top, strike the goo off the telescope and use it to chart Gamorga.",
+   "Ferry to the Salty Shell (15), climb through the tavern to the crow's nest and accept Bugs Adrift from Peep.",
+   "Ferry to Reeler's Raft (20), win the gauntlet, take the Lightning Bulb and give it to Boatbug.",
+   "Ferry to Gamorga (70), switch on its three power terminals and take the Researcher's Key inside the building.",
+   "Open the hatch below, read the tablet at the bottom of the lab, then beat Plasmalax in the water beneath to claim the Seaswimmer (Voyager)."
+  ],
+  "needs": [
+   "pharloom_bay"
+  ],
+  "other": "Boatbug fares; the Lightning Bulb from Peep’s Bugs Adrift wish",
+  "tip": "Beating it gives the Seaswimmer, which the tracker uses to tell this fight is done.",
+  "risk": "Real fight: a death ends a Steel Soul save. Fight it with full silk and bind early; the plasmified water is hostile.",
+  "when": "act2"
+ },
+ "bosses:Blueblood raid": {
+  "area": "Pharloom Bay town",
+  "how": "With the Seaswimmer, return to Pharloom Bay during the Bluebloods’ raid, clear the scourer waves and beat the captain.",
+  "steps": [
+   "Get the Seaswimmer by beating Plasmalax under Gamorga's laboratory.",
+   "Sail back to Pharloom Bay to find the Bluebloods raiding the town.",
+   "Defeat the invading scourers until Captain Blueblood shows up, then beat him (1600 HP per the wiki)."
+  ],
+  "needs": [
+   "pharloom_bay",
+   "seaswimmer"
+  ],
+  "other": null,
+  "tip": "Winning unlocks Meego’s Sea of Sorrow wish, which leads to Dreadclaw, the Dauntilus and the Seafarer upgrade.",
+  "risk": "Real fights: the Bay raid, the Dauntilus crew and the Hatchery Rock rematch all end a Steel Soul save on death. Treat the raid waves and the captain as one long fight: bind between waves and meet him with full silk.",
+  "when": "act2"
+ }
+}

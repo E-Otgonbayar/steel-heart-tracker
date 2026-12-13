@@ -7,8 +7,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = lambda n: os.path.join(ROOT, 'tools', n)
 
 keys = [l.split('\t')[0] for l in open(T('items-for-links.tsv'), encoding='utf-8').read().splitlines()[1:] if l.strip()]
-wiki = json.load(open(T('links-wiki.json'), encoding='utf-8'))
-mapl = json.load(open(T('links-map.json'), encoding='utf-8'))
+wiki, mapl = {}, {}
+for part in ('', '-dlc', '-reelbugs'):             # base game, Pharloom Bay, reelbugs
+    for name, dst in (('wiki', wiki), ('map', mapl)):
+        f = T(f'links{part}-{name}.json')
+        if os.path.exists(f): dst.update(json.load(open(f, encoding='utf-8')))
 
 ok = re.compile(r'^https://[a-z0-9.-]+\.[a-z]{2,}/\S*$')
 links, problems = {}, []

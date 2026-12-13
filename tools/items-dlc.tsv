@@ -1,0 +1,12 @@
+key	name	kind	save check	notes from the game files
+bay:linecaster	Linecaster	red tool (counts 1%)	Tools: 'Linecaster' unlocked	Fishing rod; catches reelbugs. Quest "Reeler's Rite" (Bay Linecaster). Talk flag FisherTalkedLinecaster.
+bay:trextant	Trextant	yellow tool (counts 1%)	Tools: 'Treasure Tracker' unlocked	Sold by the Pharloom Bay shopkeeper for 350 rosaries (Bay Treasure Tracker).
+bay:salt_satchel	Salt Satchel	blue tool (counts 1%)	Tools: 'Salt Satchel' unlocked	Strengthens charged Needle Strikes.
+bay:deep_pearl	Deep Pearl	blue tool (counts 1%)	Tools: 'Deep Pearl' unlocked	Pearl from the Undersea depths; shields against some damage.
+bay:saltpillo	Saltpillo	red tool (counts 1%)	Tools: 'Dustpilo' unlocked	Sold by the Pharloom Bay shopkeeper for 360 rosaries (Bay Saltpilo).
+bay:seafarer	Seafarer Crest	crest (counts 1%)	ToolEquips: 'Seafarer' unlocked	Main quest "Strength of the Sea" (Bay Crest, Pt2, Pt3): reclaim the stolen shell in the Scourer's Fort.
+bay:seafarer_v2	Seafarer Crest upgrade	crest upgrade (counts 1%)	flag upgradedSeafarerCrest	Upgraded Seafarer ("Bind to temporarily empower rends").
+bosses:Dreadclaw	Dreadclaw	boss (not %)	flag defeatedKelpPirateCrew	Kelp-cave pirate boss (Kelp Caves).
+bosses:Abersham the Insatiable	Abersham the Insatiable	boss (not %)	flag defeatedBayGull	Giant gull, quest "Hunt Abersham the Insatiable atop the Pillars".
+bosses:Captain Blueblood	Captain Blueblood	boss (not %), achievement Marauder	bayPirateBossDefeated_posX set	Pirate captain; flagship "The Dauntilus"; main quest "Defeat the Bluebloods".
+bosses:Plasmidia	Plasmidia	boss (not %), achievement Daughter of the Depths	flag defeatedBlueAngel	Blueblood angel boss.

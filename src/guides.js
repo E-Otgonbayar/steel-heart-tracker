@@ -2232,6 +2232,1291 @@ const GUIDES = {
 "other": "Everbloom; not cursed; 100% for Steel Heart",
 "tip": "If a hit would kill you, pause and quit to the menu first: the wiki notes reloading can keep the slot from being marked DEFEATED.",
 "when": "act3"
+},
+"bay:linecaster": {
+"steps": [
+"Reach Scourer's Fort (see the Seafarer Crest) carrying a Simple Key; Squill in Pharloom Bay sells one for 660.",
+"From Meego's room near the top of the fort, keep climbing, break the wooden ceiling and unlock the Simple Key gate.",
+"Climb the tower behind it and use the telescope to chart Saltbreak Manor.",
+"Sail there (Boatbug 45, or the Seaswimmer) and accept Reeler's Rite from Saltservant Scratch in the room below the bench; he gives you the Linecaster."
+],
+"needs": [
+"clawline",
+"pharloom_bay"
+],
+"other": "Simple Key (Squill sells one for 660)",
+"tip": "Any 12 different reelbugs finish Reeler's Rite. Keep cataloguing: 22 species earn the Lava Lure and 36 the Bedchamber Key to the Lifeblood Lure.",
+"when": "act2",
+"area": "Saltbreak Manor (Undersea), charted from the top of Scourer's Fort",
+"how": "Chart Saltbreak Manor from Scourer's Fort's locked telescope tower, then accept Reeler's Rite from Saltservant Scratch, who hands over the Linecaster."
+},
+"bay:trextant": {
+"steps": [
+"Reach Pharloom Bay (see how to get there).",
+"Go to the docks on the right, next to Boatbug, and talk to Squill in the water until she agrees to trade.",
+"Buy the Trextant for 350."
+],
+"needs": [
+"pharloom_bay"
+],
+"other": "350 rosaries",
+"tip": "It pulses and points toward unopened chests, rosary deposits, breakable walls and hidden passages, so wear it while hunting Squib Jigs and Groll Eggs.",
+"when": "act2",
+"area": "Pharloom Bay (Squill's shop by Boatbug's pier)",
+"how": "Buy it for 350 rosaries from Squill, the timid shopkeeper hiding in the water beside Boatbug's pier in Pharloom Bay."
+},
+"bay:salt_satchel": {
+"steps": [
+"Take Retrieve Squib Jigs from the Pharloom Bay wishwall beside Brack.",
+"Bay: climb above the town on the left, break the upper-left wall and finish the platforming room behind it.",
+"Twin Isles: on the main path above Boatbug's landing (use the telescope at the top to chart Sharpshoal Reef). Clambite Cove: the far-right beach.",
+"Sharpshoal Reef: in the long central area, drop into the water and swim left under the ledge into a small cave.",
+"Hand all four in at the Bay wishwall for the Salt Satchel."
+],
+"needs": [
+"pharloom_bay"
+],
+"other": "Boatbug fares: Twin Isles 25, Clambite Cove 30, Sharpshoal Reef 30",
+"tip": "Seawater slowly crusts Hornet with salt and can kill her, so climb out quickly after the reef jig. Guides say Boatbug's first islands need Squill's Island Maps (120).",
+"when": "act2",
+"area": "Pharloom Bay wishwall; jigs in the Bay, Twin Isles, Clambite Cove and Sharpshoal Reef",
+"how": "Finish the Bay wishwall's Retrieve Squib Jigs by finding four jigs in the Bay, Twin Isles, Clambite Cove and Sharpshoal Reef."
+},
+"bay:deep_pearl": {
+"steps": [
+"Catalogue 36 different reelbugs with Saltservant Scratch to get the Bedchamber Key.",
+"Unlock the upstairs bedchamber in Saltbreak Manor, take the Lifeblood Lure and fit it to the Linecaster at a bench.",
+"Take the Seaswimmer to the Drowned Depths (Meego charts it during the Sea of Sorrow wish) and go down to the bottom pool.",
+"Cast into the pool to summon Plasmidia, defeat her and take the Deep Pearl."
+],
+"needs": [
+"pharloom_bay",
+"seaswimmer",
+"linecaster",
+"lifeblood_lure"
+],
+"other": "Drowned Depths charted (Sea of Sorrow wish, after the Bay raid)",
+"tip": "The pearl blocks one hit and recharges after seven strikes or a bench rest, but a blocked hit still interrupts a bind.",
+"when": "act2",
+"area": "Drowned Depths (Undersea), the pool at the very bottom",
+"how": "Beat Plasmidia, summoned by casting the Linecaster with the Lifeblood Lure into the deepest pool of the Drowned Depths."
+},
+"bay:saltpillo": {
+"steps": [
+"Reach Pharloom Bay and coax Squill out of the water by Boatbug's pier.",
+"Buy the Saltpillo from her for 360.",
+"If it is not in her stock yet, check Scourer's Fort: guides place it in a room off the long vertical shaft in the east, guarded by an enemy."
+],
+"needs": [
+"pharloom_bay"
+],
+"other": "360 rosaries",
+"tip": "It is lobbed in an arc, bounces, and bursts into lingering corrosive salt about two seconds later; Pollip Pouch makes the cloud hit harder.",
+"when": "act2",
+"area": "Pharloom Bay (Squill's shop); guides also place one in east Scourer's Fort",
+"how": "Buy it for 360 rosaries from Squill in Pharloom Bay; guides also report one guarded off Scourer's Fort's long eastern shaft."
+},
+"bay:seafarer": {
+"steps": [
+"Ferry to Twin Isles (25), climb to the top and use the telescope to chart Sharpshoal Reef.",
+"On Sharpshoal Reef, read the scourers' note, then ring the bells: the high one near the start twice, the one past the spikes (Clawline) three times, the one inside a spikecrust nest once, the far-right one once.",
+"Use the telescope that rises at the reef's east edge to chart Scourer's Fort, then ferry there (60).",
+"Climb the fort, using Clawline on the sail rings, and claim the Seafarer Crest from the room holding the stolen shell."
+],
+"needs": [
+"clawline",
+"pharloom_bay"
+],
+"other": "Boatbug fares: Twin Isles 25, Sharpshoal Reef 30, Scourer's Fort 60",
+"tip": "Claiming it completes Strength of the Sea. Its bind heals in three separate one-mask steps.",
+"when": "act2",
+"area": "Scourer's Fort (Undersea), reached via Twin Isles and Sharpshoal Reef",
+"how": "Follow Strength of the Sea: chart Sharpshoal Reef, ring its four bells to reveal Scourer's Fort, then reclaim the stolen crest inside."
+},
+"bay:seafarer_v2": {
+"steps": [
+"Repel the Bluebloods' raid on Pharloom Bay (see Captain Blueblood), then take Sea of Sorrow from the Bay wishwall or from Meego atop Scourer's Fort.",
+"Let Meego chart the Drowned Depths, sail there in the Seaswimmer and take the Lodestone from Dreadclaw.",
+"Bring it to Meego; when Blueblood seizes it, sail for Hatchery Rock.",
+"Fight through the Dauntilus when it intercepts you and wreck its engine.",
+"Beat Blueblood atop Hatchery Rock, then bind him to evolve the Seafarer Crest."
+],
+"needs": [
+"clawline",
+"pharloom_bay",
+"seaswimmer"
+],
+"other": "Seafarer Crest; Captain Blueblood beaten in the Bay",
+"tip": "Afterwards a wrecked scourer ship on Sharpshoal Reef's east end holds the Brig Key (gauntlet on pickup), which frees the missing Boatbug from the fort's cell.",
+"when": "act2",
+"area": "Scourer's Fort, Drowned Depths, the Dauntilus and Hatchery Rock (Undersea)",
+"how": "Complete Meego's Sea of Sorrow wish: recover the Lodestone, survive the Dauntilus, then beat Captain Blueblood atop Hatchery Rock and bind him."
+},
+"bosses:Dreadclaw": {
+"steps": [
+"After the Bluebloods' raid on the Bay, accept Sea of Sorrow from Meego atop Scourer's Fort (or the Bay wishwall).",
+"Talk to Meego to chart the Drowned Depths, then sail there in the Seaswimmer.",
+"Follow the trail from the abandoned ship to the Lodestone.",
+"Beat two waves of green scourers, then Dreadclaw, and take the Lodestone."
+],
+"needs": [
+"clawline",
+"pharloom_bay",
+"seaswimmer"
+],
+"other": "Captain Blueblood beaten in the Bay; Sea of Sorrow wish",
+"tip": "Most of his attacks cost two masks; the Laolas he releases cost one. Tacks and Sting Shard work well in his small arena.",
+"when": "act2",
+"area": "Drowned Depths (Undersea)",
+"how": "During Meego's Sea of Sorrow wish, follow the Lodestone's trail in the Drowned Depths and defeat the reanimated captain guarding it.",
+"risk": "Real fight: a death in the two scourer waves or against Dreadclaw ends a Steel Soul save. His cutlass combo can't reach above him, so pogo off his head then, and heal while he winds up Salt Burst."
+},
+"bosses:Abersham the Insatiable": {
+"steps": [
+"After winning the Seaswimmer in Gamorga, take Abersham the Insatiable from the Pharloom Bay wishwall.",
+"Sail to the Salty Shell, talk to Gurly at the bar and drive Abersham away from the tavern's upper floors.",
+"Talk to Gurly again to chart the Pillars, sail there and climb the platforming route to the nest.",
+"Defeat Abersham at the top and take his Groll Plume back to Gurly."
+],
+"needs": [
+"pharloom_bay",
+"seaswimmer"
+],
+"other": null,
+"tip": "Gurly pays a Pale Rosary Necklace for the plume.",
+"when": "act2",
+"area": "The Salty Shell, then the Pillars (Undersea)",
+"how": "Take the Abersham wish after the Gamorga events, drive him off the Salty Shell, then finish him atop the Pillars.",
+"risk": "Real fight, twice: dying at the Salty Shell or atop the Pillars ends a Steel Soul save. Clear the Grolls on the climb, arrive with full silk, and bring homing tools such as Cogflies for when he is airborne."
+},
+"bosses:Captain Blueblood": {
+"steps": [
+"Beat the Blueblood raid on Pharloom Bay first; it opens Meego’s Sea of Sorrow wish.",
+"He returns for a final duel atop Hatchery Rock at the end of Meego's Sea of Sorrow wish."
+],
+"needs": [
+"pharloom_bay",
+"seaswimmer"
+],
+"other": null,
+"tip": "Beating him in the Bay unlocks Meego's Sea of Sorrow wish, which leads to Dreadclaw, the Dauntilus and the Seafarer upgrade.",
+"when": "act2",
+"area": "Hatchery Rock",
+"how": "Finish Meego’s Sea of Sorrow wish (Dreadclaw, the Dauntilus) and duel Captain Blueblood one last time atop Hatchery Rock.",
+"risk": "Real fights: the Bay raid, the Dauntilus crew and the Hatchery Rock rematch all end a Steel Soul save on death. Treat the raid waves and the captain as one long fight: bind between waves and meet him with full silk."
+},
+"bosses:Plasmidia": {
+"steps": [
+"Catalogue 36 reelbugs with Saltservant Scratch, open the manor bedchamber with his Bedchamber Key and take the Lifeblood Lure.",
+"Fit the Lifeblood Lure to the Linecaster at a bench.",
+"Sail to the Drowned Depths in the Seaswimmer and go down to the deepest pool.",
+"Cast into the water; Plasmidia rises. Win to take the Deep Pearl."
+],
+"needs": [
+"pharloom_bay",
+"seaswimmer",
+"linecaster",
+"lifeblood_lure"
+],
+"other": "Drowned Depths charted (Sea of Sorrow wish)",
+"tip": "Her platforms disappear as the fight goes on, and the last phase is fought entirely in the water.",
+"when": "act2",
+"area": "Drowned Depths (Undersea), the pool at the very bottom",
+"how": "Cast the Linecaster fitted with the Lifeblood Lure into the Drowned Depths' bottom pool to lure her out, then win.",
+"risk": "Real fight: a death ends a Steel Soul save. Sprint just as the three rings close on you (that strike costs three masks), and heal during her dive or after her background burst; Injector Band speeds binds."
+},
+"bosses:Plasmalax": {
+"steps": [
+"Ferry to Clambite Cove (30), climb to the top, strike the goo off the telescope and use it to chart Gamorga.",
+"Ferry to the Salty Shell (15), climb through the tavern to the crow's nest and accept Bugs Adrift from Peep.",
+"Ferry to Reeler's Raft (20), win the gauntlet, take the Lightning Bulb and give it to Boatbug.",
+"Ferry to Gamorga (70), switch on its three power terminals and take the Researcher's Key inside the building.",
+"Open the hatch below, read the tablet at the bottom of the lab, then beat Plasmalax in the water beneath to claim the Seaswimmer (Voyager)."
+],
+"needs": [
+"pharloom_bay"
+],
+"other": "Boatbug fares; the Lightning Bulb from Peep’s Bugs Adrift wish",
+"tip": "Beating it gives the Seaswimmer, which the tracker uses to tell this fight is done.",
+"when": "act2",
+"area": "Gamorga, beneath the laboratory",
+"how": "Ferry to stormy Gamorga, power its three terminals, take the Researcher’s Key and beat Plasmalax in the water under the lab.",
+"risk": "Real fight: a death ends a Steel Soul save. Fight it with full silk and bind early; the plasmified water is hostile."
+},
+"bosses:Blueblood raid": {
+"steps": [
+"Get the Seaswimmer by beating Plasmalax under Gamorga's laboratory.",
+"Sail back to Pharloom Bay to find the Bluebloods raiding the town.",
+"Defeat the invading scourers until Captain Blueblood shows up, then beat him (1600 HP per the wiki)."
+],
+"needs": [
+"pharloom_bay",
+"seaswimmer"
+],
+"other": null,
+"tip": "Winning unlocks Meego’s Sea of Sorrow wish, which leads to Dreadclaw, the Dauntilus and the Seafarer upgrade.",
+"when": "act2",
+"area": "Pharloom Bay town",
+"how": "With the Seaswimmer, return to Pharloom Bay during the Bluebloods’ raid, clear the scourer waves and beat the captain.",
+"risk": "Real fights: the Bay raid, the Dauntilus crew and the Hatchery Rock rematch all end a Steel Soul save on death. Treat the raid waves and the captain as one long fight: bind between waves and meet him with full silk."
+},
+"reelbugs:Reelbug Mosquito Spit Larva": {
+"steps": [
+"Go to the Putrified Ducts Bellway station.",
+"Take the passage below and right of the station into the next room.",
+"Fish the muck pool on its floor; the muck pool at the west end of the Pale Lake room is the same water.",
+"It is a Hard catch, so hit the reel as soon as it yanks."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 5 (38%) in these upper Ducts pools, 1 in 3 in the lower ones. Gorrag bites in the same water.",
+"when": "act2",
+"area": "Putrified Ducts",
+"how": "Cast the standard lure into the muck pool in the room just right of the Putrified Ducts Bellway, where the Wreath of Purity lies."
+},
+"reelbugs:Reelbug Tar Slug": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Go down to the lower Deep Docks room where Ballow runs the Diving Bell.",
+"Fish the lava at the bottom of that room; Forge Daughter’s forge lava also works."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 2 catches in 7 (29%) there and 1 in 4 (26%) at the forge, which has a bench. Gem Chuttle shares the lower lava.",
+"when": "act2",
+"area": "Deep Docks",
+"how": "With the Lava Lure on, cast into the lava below Ballow’s Diving Bell in the lower Deep Docks."
+},
+"reelbugs:Reelbug Bone Urchin": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Go to the central Far Fields arena where you fought the Fourth Chorus.",
+"Fish its lava; the lava rooms further east, where Mister Mushroom sits, are just as good."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 1 catch in 4 (24%) in both places. Shardfin bites here too.",
+"when": "act2",
+"area": "Far Fields",
+"how": "With the Lava Lure on, cast into the lava floor of the Fourth Chorus arena in the Far Fields."
+},
+"reelbugs:Reelbug Redleaf": {
+"steps": [
+"Travel to Greymoor.",
+"Go to the room around Halfway Home, the tavern.",
+"Fish the pool beside the tavern’s doors."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (29%); the pool in the room just east of Bellhart gives 27% and is better for Raggle.",
+"when": "act2",
+"area": "Greymoor",
+"how": "Cast the standard lure into the pool just outside Halfway Home in central Greymoor."
+},
+"reelbugs:Reelbug Greyrag": {
+"steps": [
+"Leave Bellhart through its Greymoor-side exit.",
+"In that first room (Shakra sometimes stands guard there), drop to the pool at the bottom.",
+"Cast and wait for the hard pull."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (33%); the pool outside Halfway Home gives 29%.",
+"when": "act2",
+"area": "Greymoor",
+"how": "Cast the standard lure into the pool at the bottom of the first Greymoor room past Bellhart’s Greymoor exit."
+},
+"reelbugs:Reelbug Seahorse": {
+"steps": [
+"Take Meego’s Lodestone task atop Scourer’s Fort, then ride the Seaswimmer to the Drowned Depths.",
+"Fish the pool at the landing.",
+"Any other Drowned Depths pool works if it stays away; odds are similar."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 5 (22%) at the landing and 21% in the upper pools. Lydra shares the water.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the pool right where the Seaswimmer surfaces in the Drowned Depths."
+},
+"reelbugs:Reelbug Bone Worm Tiny": {
+"steps": [
+"Go to the room west of Mosshome and cross the gap into the Wormways.",
+"Enter the long Craggler room with the Simple Key door.",
+"Fish its pool with the normal lure."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"swift_step"
+],
+"other": null,
+"tip": "About 2 catches in 7 (30%) here. With the Lava Lure it also bites in Marrow lava (22% east of the bone-carriage lift).",
+"when": "act2",
+"area": "Wormways",
+"how": "Cast the standard lure (no Lava Lure needed) into the pool in the Wormways’ long Craggler room, just west of Mosshome."
+},
+"reelbugs:Reelbug Bone Basic": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Find the Marrow room with the bone-carriage lift.",
+"Cast into the lava there or one room west."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 2 catches in 7 (29%) there; other Marrow lava gives only 11%.",
+"when": "act2",
+"area": "The Marrow",
+"how": "With the Lava Lure on, cast into the lava in the Marrow room with the bone-carriage lift, or the room just west of it."
+},
+"reelbugs:Reelbug Moss": {
+"steps": [
+"Go to the room west of Mosshome and cross the gap into the Wormways.",
+"Enter the long Craggler room with the Simple Key door.",
+"Fish its pool; the pool left of Moss Grotto’s starting room is nearly as good."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"swift_step"
+],
+"other": null,
+"tip": "About 1 catch in 5 (22%) here, 19% in Moss Grotto. Druid’s Eye makes it bite sooner.",
+"when": "act2",
+"area": "Wormways",
+"how": "Cast the standard lure into the pool in the Wormways’ long Craggler room, just west of Mosshome."
+},
+"reelbugs:Reelbug Dragonfly": {
+"steps": [
+"Drop to the bottom of Moss Grotto, where Hornet first woke up.",
+"Go one room left.",
+"Fish the pool there."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (32%); the pool by the Weavenest Atla bench gives 36%. Ones caught in Lost Verdania fade to silk.",
+"when": "act2",
+"area": "Moss Grotto",
+"how": "Cast the standard lure into the pool in the room left of Moss Grotto’s starting room, at the very bottom of the Grotto."
+},
+"reelbugs:Reelbug Iceshard": {
+"steps": [
+"Take the Slab Bellway and go west into Mount Fay.",
+"Travel to the south-east bench room.",
+"Fish the icy pool in that room."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"clawline"
+],
+"other": null,
+"tip": "About 1 catch in 2 (45%); the other low Mount Fay pools give 35%. Memory Crystal makes ice bugs bite sooner.",
+"when": "act2",
+"area": "Mount Fay",
+"how": "Cast the standard lure into the icy pool in the room of Mount Fay’s south-east bench, where Shakra sells maps."
+},
+"reelbugs:Reelbug Pondskater": {
+"steps": [
+"Leave Bellhart through its Shellwood (west) exit.",
+"In the first room, home to Pondcatchers and Shakra’s map stand, fish the large pond."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 3 catches in 8 (37%). The Memorium’s Shellwood room and the low cave pools by Mosshome give 35%.",
+"when": "act2",
+"area": "Shellwood",
+"how": "Cast the standard lure into the pond in the first Shellwood room west of Bellhart."
+},
+"reelbugs:Reelbug Stick Insect": {
+"steps": [
+"Ride the Bell Beast to the Shellwood Bellway.",
+"Walk a little left of the station.",
+"Fish the small pool there."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (29%); Mandara uses the same pool. The low cave pools between Mosshome and Shellwood give 35%.",
+"when": "act2",
+"area": "Shellwood",
+"how": "Cast the standard lure into the small pool just left of the Bell Beast’s station in the Shellwood Bellway room."
+},
+"reelbugs:Reelbug Scuttler": {
+"steps": [
+"Enter Wisp Thicket through the hidden ceiling passage in far north-west Greymoor.",
+"Go to the room just east of the giant bell at the Thicket’s west end.",
+"Fish its pool; the Slab’s pools give it too."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"faydown_cloak"
+],
+"other": null,
+"tip": "About 1 catch in 3 (35%); 20% in the Slab. Despite its “cages” hint, Sinner’s Road pools give it under 7%.",
+"when": "act2",
+"area": "Wisp Thicket",
+"how": "Cast the standard lure into the pool in the Wisp Thicket room next to the giant bell where Father of the Flame waits."
+},
+"reelbugs:Reelbug Coralnut": {
+"steps": [
+"Get into the Slab’s interior.",
+"Head down to the bottom of the prison around the big ruined lift shaft.",
+"Fish the pool in the Weaver-totem side room, or the other low pools."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": "Slab interior: be captured by a Wardenfly, or open it with the Key of Apostate from the Putrified Ducts",
+"tip": "About 2 catches in 5 (40%) in every Slab pool; Scutter (20%) is the main by-catch.",
+"when": "act2",
+"area": "The Slab",
+"how": "Cast the standard lure into the pools at the bottom of the Slab, such as the one in the side room with the Weaver totem."
+},
+"reelbugs:Reelbug Swamp Worm": {
+"steps": [
+"Enter Sinner’s Road from north-east Greymoor.",
+"Go to its western bench room with the bell bench and Shakra.",
+"Fish any of its muck pools."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"cling_grip"
+],
+"other": null,
+"tip": "About 1 catch in 3 (36%); Mucklip (29%) shares the water.",
+"when": "act2",
+"area": "Sinner's Road",
+"how": "Cast the standard lure into the muck pools of Sinner’s Road’s west bench room, where Shakra sits by the bell bench."
+},
+"reelbugs:Reelbug Mosquito Larva": {
+"steps": [
+"From Pharloom Bay’s town head west through the lift room to its upper-left exit.",
+"Follow the long tunnel toward Bilewater.",
+"Fish the muck pools near its west end; Bilewater’s own muck pools work too."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (36%) in this low Bilewater-type muck, the same in upper Bilewater. Morg and Mucklip also bite.",
+"when": "act2",
+"area": "Pharloom Bay",
+"how": "Cast the standard lure into the maggot-choked muck pools in the tunnel leading west from Pharloom Bay to Bilewater."
+},
+"reelbugs:Reelbug Cucumber": {
+"steps": [
+"Sail to Saltbreak Manor (Boatbug or Seaswimmer).",
+"Stand at the water’s edge near the landing.",
+"Cast into the open sea."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (28%); Squibble and Flinnlin are just as common here. The Pillars give 25%.",
+"when": "act2",
+"area": "Saltbreak Manor",
+"how": "Cast the standard lure into the sea around Saltbreak Manor, from the landing or the gazebo at the island’s right end."
+},
+"reelbugs:Reelbug Urchin": {
+"steps": [
+"Ask the Boatbug for Clambite Cove (30 rosaries).",
+"Cast into the sea next to where you land.",
+"The Salty Shell’s landing is almost as good."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (32%) at Clambite Cove, 30% at the Salty Shell. Sea Criggle is just as common here.",
+"when": "act2",
+"area": "Clambite Cove",
+"how": "Cast the standard lure into the sea right beside Clambite Cove’s landing."
+},
+"reelbugs:Reelbug Sea Crab": {
+"steps": [
+"Take the Boatbug from Pharloom Bay to Clambite Cove.",
+"Fish the sea next to the landing.",
+"In town, the waterfront east of the bench gives it at half the rate."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (32%) at Clambite Cove versus 1 in 6 (16%) in Pharloom Bay’s town.",
+"when": "act2",
+"area": "Clambite Cove",
+"how": "Cast the standard lure into the sea right beside Clambite Cove’s landing."
+},
+"reelbugs:Reelbug Hermit Basic": {
+"steps": [
+"Use the telescope on top of the Twin Isles to reveal Sharpshoal Reef, then sail there.",
+"Stay at the landing at the west end.",
+"Cast into the sea next to the boat."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": "Sharpshoal Reef: inspect the telescope on the Twin Isles",
+"tip": "About 1 catch in 2 (53%) at the landing; mid-reef gives 30% and the east end 19%.",
+"when": "act2",
+"area": "Sharpshoal Reef",
+"how": "Cast the standard lure into the sea right at Sharpshoal Reef’s landing on the reef’s west side."
+},
+"reelbugs:Reelbug Sea Slug": {
+"steps": [
+"Rest at the bench in Pharloom Bay’s town.",
+"Walk west past the wishwall to the end of the waterfront.",
+"Cast into the sea there."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 5 (39%) at the west end and 1 in 3 off the rest of the town. Squibble shares these waters.",
+"when": "act2",
+"area": "Pharloom Bay",
+"how": "Cast the standard lure into the sea at the far west end of Pharloom Bay’s town, below the wishwall."
+},
+"reelbugs:Reelbug Spindle": {
+"steps": [
+"Ask the Boatbug on Pharloom Bay’s pier for the Twin Isles (25 rosaries), or take the Seaswimmer.",
+"Stay by the landing and cast into the sea."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (28%); The Pillars give 25% and the Salty Shell 15%.",
+"when": "act2",
+"area": "Twin Isles",
+"how": "Cast the standard lure into the sea right beside the Twin Isles landing."
+},
+"reelbugs:Reelbug Prawn Baby": {
+"steps": [
+"Rest at the Pharloom Bay bench and walk west past the wishwall.",
+"Cast into the sea at the end of the waterfront.",
+"Inside Scourer’s Fort, the pool in the room right of the landing works just as well."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 5 (39%) here, 40% in the Fort’s inner pool and 28% around Saltbreak Manor.",
+"when": "act2",
+"area": "Pharloom Bay",
+"how": "Cast the standard lure into the sea at the far west end of Pharloom Bay’s town, below the wishwall."
+},
+"reelbugs:Reelbug Cauldron Bug": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Go to The Cauldron in the eastern Underworks.",
+"Fish the lava in the Clawline chamber."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 3 catches in 10 (29%) there, 13% in the Cauldron’s other lava. A one-time Pristine Core can also be reeled up there.",
+"when": "act2",
+"area": "Underworks",
+"how": "With the Lava Lure on, cast into the lava in the Cauldron chamber of the Underworks where you won the Clawline."
+},
+"reelbugs:Reelbug Redwing": {
+"steps": [
+"Go to Pale Lake at the far east end of the Putrified Ducts.",
+"Go through the broken wall beside the Craftmetal and start down toward Pharloom Bay.",
+"Fish any of the clear pools along that descent."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 5 (40%) on the descent; Pale Lake itself gives 23%. Floonid and Fleur share these pools.",
+"when": "act2",
+"area": "Pharloom Bay",
+"how": "Cast the standard lure into the clear pools along the descent from Pale Lake down to the Chapel of the Seafarer."
+},
+"reelbugs:Reelbug Gourd": {
+"steps": [
+"Go to the Putrified Ducts Bellway.",
+"Take the passage below and right of the station into the next room.",
+"Fish the muck pool on its floor; any Putrified Ducts muck pool can give it."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 4 (23%) in the upper Ducts pools, 21% in the lower ones. Hard catch: answer the bite fast.",
+"when": "act2",
+"area": "Putrified Ducts",
+"how": "Cast the standard lure into the muck pool in the room just right of the Putrified Ducts Bellway, where the Wreath of Purity lies."
+},
+"reelbugs:Reelbug Gold Spindle": {
+"steps": [
+"Climb into the High Halls from the top-left of the Choral Chambers.",
+"Make your way up to the Cogfly workshop.",
+"Fish the flowing water there; Gildspindle is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"clawline"
+],
+"other": null,
+"tip": "About 3 catches in 10 (30%) up top and 29% in the lower halls. A one-time Shard Bundle can also bite in the workshop.",
+"when": "act2",
+"area": "High Halls",
+"how": "Cast the standard lure into the fast-flowing water in the Cogfly workshop at the top of the High Halls."
+},
+"reelbugs:Reelbug Blue Prawn": {
+"steps": [
+"Collect the Lifeblood Lure from Saltbreak Manor’s bedchamber and swap to it at a bench.",
+"Sail to Gamorga.",
+"Fish the sea at the landing or along the shore to its left."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lifeblood_lure"
+],
+"other": "Lifeblood Lure (Bedchamber Key at 36 species); ferrying to Gamorga needs the Lightning Bulb from Bugs Adrift",
+"tip": "About 1 catch in 3 (33%); the pools in Saltbreak Manor’s hidden basement give 1 in 2. Deep Pearl makes plasmified bugs bite sooner.",
+"when": "act2",
+"area": "Gamorga",
+"how": "With the Lifeblood Lure on, cast into the sea right at Gamorga’s landing."
+},
+"reelbugs:Reelbug Chunky": {
+"steps": [
+"Travel to Craw Lake in east Greymoor.",
+"Fish the lake, or the water in the room right of it where a lost flea waits.",
+"Squarb is a Hard catch, so react quickly."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 5 (42%); Act 3’s Court of Craws room has the same odds. The lake can also give a one-time Frayed Rosary String.",
+"when": "act2",
+"area": "Greymoor",
+"how": "Cast the standard lure into Craw Lake, the big lake in eastern Greymoor."
+},
+"reelbugs:Reelbug Kelp Jelly": {
+"steps": [
+"Ride the Seaswimmer to the Drowned Depths.",
+"From the landing, head west into the caves that end at the explorers’ tent camp.",
+"Fish the pools along the way; Laoma is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 5 (20%) in the west caves and 17% in the east caves (bench room).",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the pools of the Drowned Depths’ western caves."
+},
+"reelbugs:Reelbug Worm": {
+"steps": [
+"Ride the Seaswimmer to the Drowned Depths.",
+"Fish the pool at the landing.",
+"The upper pools further in are almost as good."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 5 (22%) at the landing, 21% in the upper pools. Sorsha shares the water.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the pool right where the Seaswimmer surfaces in the Drowned Depths."
+},
+"reelbugs:Reelbug Jelly": {
+"steps": [
+"Ride the Seaswimmer to the Drowned Depths.",
+"Walk right from the landing to the next pool in the same cave.",
+"Stay in the upper caves; deeper pools rarely give it."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 5 (21%) in the upper pools, 14% in the east caves and under 10% elsewhere.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the upper pools of the Drowned Depths, starting with the second pool in the landing cave."
+},
+"reelbugs:Reelbug Deep Worm": {
+"steps": [
+"Get the Lifeblood Lure and swap to it at a bench.",
+"Ride the Seaswimmer to the Drowned Depths and find the kelp-camp bench just off the western caves.",
+"Fish the pool beside it; Plasmified Gel bites there too."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer",
+"lifeblood_lure"
+],
+"other": "Lifeblood Lure (Bedchamber Key at 36 species); Drowned Depths by Seaswimmer after Meego’s Lodestone task",
+"tip": "About 1 catch in 7 (15%) in the lower caves, 14% in the deepest pool once Plasmidia is beaten. Volt Filament makes it bite sooner.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "With the Lifeblood Lure on, cast into the pool beside a lower-cave bench in the Drowned Depths."
+},
+"reelbugs:Reelbug Bone Worm": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"From the bone-carriage lift room, go one room east.",
+"Fish the lava there; Borne is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 1 catch in 4 (22%) there and in the room west of the Deep Docks Bellway; 18% in the lift room.",
+"when": "act2",
+"area": "The Marrow",
+"how": "With the Lava Lure on, cast into the lava one Marrow room east of the bone-carriage lift, on the way to the Deep Docks."
+},
+"reelbugs:Reelbug Rock": {
+"steps": [
+"Rest at the forge’s bench and equip the Lava Lure.",
+"Cast into the forge’s lava pool.",
+"Weavenest Atla’s easternmost lava room is slightly better."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 1 catch in 5 (21%) at the forge, 23% in Weavenest Atla’s east lava. Lavaslig and Gem Chuttle also bite at the forge.",
+"when": "act2",
+"area": "Deep Docks",
+"how": "With the Lava Lure on, cast into the lava pool in Forge Daughter’s forge in the Deep Docks."
+},
+"reelbugs:Reelbug Iceflake": {
+"steps": [
+"Rest at Mount Fay’s south-east bench.",
+"Go one room west, into the room with icy water.",
+"Climb to its upper pool and fish there."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"clawline"
+],
+"other": null,
+"tip": "About 2 catches in 5 (39%) in the upper pool, 22% in the lower ones. Memory Crystal makes it bite sooner.",
+"when": "act2",
+"area": "Mount Fay",
+"how": "Cast the standard lure into the upper pool of the icy room just west of Mount Fay’s south-east bench."
+},
+"reelbugs:Reelbug Kite": {
+"steps": [
+"Ride the Bell Beast to the Shellwood Bellway.",
+"Walk a little left of the station.",
+"Fish the small pool there; other upper Shellwood pools work too."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (29%) in upper Shellwood’s pools and 19% in the pond west of Bellhart.",
+"when": "act2",
+"area": "Shellwood",
+"how": "Cast the standard lure into the small pool just left of the Bell Beast’s station in the Shellwood Bellway room."
+},
+"reelbugs:Reelbug Mucklip": {
+"steps": [
+"Reach Styx’s nest from east Greymoor’s shortcut or from Sinner’s Road.",
+"Fish the muck pool near the bench.",
+"The pools in Green Prince’s room lower on the road are just as good."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"cling_grip"
+],
+"other": null,
+"tip": "About 3 catches in 10 (30%) in lower Sinner’s Road, 29% in the west bench room. Hard catch.",
+"when": "act2",
+"area": "Sinner's Road",
+"how": "Cast the standard lure into the muck pool by the bench in Styx’s nest, the Sinner’s Road room above east Greymoor."
+},
+"reelbugs:Reelbug Muckbaby": {
+"steps": [
+"Enter Bilewater (from Sinner’s Road, or the tunnel west of Pharloom Bay).",
+"Find the long dead-end tunnel midway up Bilewater’s east side.",
+"Take off Wreath of Purity, then fish the bile below the platforms."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"cling_grip"
+],
+"other": null,
+"tip": "About 3 catches in 5 (63%) here, 26% in the dead-end room left of the Seafarer chapel above Pharloom Bay. Wreath of Purity slows its bites.",
+"when": "act2",
+"area": "Bilewater",
+"how": "Cast the standard lure into the bile under the long east-side Bilewater tunnel where Slubberlugs leap out, home of a Mask Shard."
+},
+"reelbugs:Reelbug Hermit Point": {
+"steps": [
+"Sail to Sharpshoal Reef (revealed by the Twin Isles telescope).",
+"Cross the hermit-infested middle of the reef to its east end.",
+"Cast into the sea there; Cone Hermit is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": "Sharpshoal Reef: inspect the telescope on the Twin Isles",
+"tip": "About 1 catch in 2 (48%) at the east end, 30% mid-reef, 21% at the landing.",
+"when": "act2",
+"area": "Sharpshoal Reef",
+"how": "Cast the standard lure into the sea at the far east end of Sharpshoal Reef."
+},
+"reelbugs:Reelbug Hermit Pod": {
+"steps": [
+"Sail to Sharpshoal Reef (revealed by the Twin Isles telescope).",
+"Cross the middle of the reef, past the hermit reelers, to its east end.",
+"Cast into the sea there."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": "Sharpshoal Reef: inspect the telescope on the Twin Isles",
+"tip": "About 1 catch in 4 (24%) at the east end, 19% mid-reef, 16% at the landing. Cone Hermit is the main by-catch.",
+"when": "act2",
+"area": "Sharpshoal Reef",
+"how": "Cast the standard lure into the sea at the far east end of Sharpshoal Reef."
+},
+"reelbugs:Reelbug Red Crab": {
+"steps": [
+"Take the Abersham the Insatiable wish and beat Abersham when it attacks the Salty Shell.",
+"Gurly then tells you where the Pillars are; sail there.",
+"Fish the sea beside the landing."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": "The Pillars unlock after the first Abersham fight at the Salty Shell",
+"tip": "About 1 catch in 4 (25%); Clambite Cove gives 16% if the Pillars are not open yet.",
+"when": "act2",
+"area": "The Pillars",
+"how": "Cast the standard lure into the sea right beside the landing at the Pillars."
+},
+"reelbugs:Reelbug Shardswimmer": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Go to The Cauldron in the eastern Underworks.",
+"Fish the lava in the Clawline chamber; the Fourth Chorus arena’s lava also works."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 3 catches in 10 (29%) here and 24% in the Far Fields lava. Hitting a landed Shardfin knocks out Shell Shards.",
+"when": "act2",
+"area": "Underworks",
+"how": "With the Lava Lure on, cast into the lava in the Cauldron chamber of the Underworks where you won the Clawline."
+},
+"reelbugs:Reelbug Cloverleaf": {
+"steps": [
+"Enter the Memorium from the Choral Chambers hallway between Songclave and Cogwork Core.",
+"Go to the floor below the Memorium Ventrica station and head west into the green Verdania room.",
+"Fish its pool."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"faydown_cloak",
+"clawline"
+],
+"other": null,
+"tip": "About 1 catch in 2 (48%). Greenleaf caught in Lost Verdania fades to silk, so fish here instead.",
+"when": "act2",
+"area": "Memorium",
+"how": "Cast the standard lure into the pool in the Memorium’s Verdania room, the spool chamber below the Memorium Ventrica."
+},
+"reelbugs:Reelbug White Flit": {
+"steps": [
+"Travel to Pale Lake (Fleatopia) at the east end of the Putrified Ducts.",
+"Stand on the shore of the clear lake, near the Craftmetal and the wall to Pharloom Bay.",
+"Cast into the lake; Fleur is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 2 (45%) in Pale Lake, 20% in the pools on the way down to Pharloom Bay.",
+"when": "act2",
+"area": "Putrified Ducts",
+"how": "Cast the standard lure into Pale Lake itself, the big clear lake at Fleatopia in the far east of the Putrified Ducts."
+},
+"reelbugs:Reelbug Angel": {
+"steps": [
+"Climb into the High Halls from the top-left of the Choral Chambers.",
+"Make your way up to the Cogfly workshop.",
+"Fish the flowing water there; Engel is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"clawline"
+],
+"other": null,
+"tip": "About 1 catch in 4 (24%) at the top, under 1 in 10 in the lower halls. Gildspindle shares the water.",
+"when": "act2",
+"area": "High Halls",
+"how": "Cast the standard lure into the fast-flowing water in the Cogfly workshop at the top of the High Halls."
+},
+"reelbugs:Reelbug Grand Jelly": {
+"steps": [
+"Ride the Seaswimmer to the Drowned Depths.",
+"Descend to the lowest cave and take its left exit to the deep pool.",
+"Fish with the normal lure; the Lifeblood Lure there calls up Plasmidia instead."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 4 (23%). Lady’s Veil shares this pool.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the deepest pool of the Drowned Depths, in the far-left room off the lowest cave."
+},
+"reelbugs:Reelbug Deep Fly": {
+"steps": [
+"Ride the Seaswimmer to the Drowned Depths.",
+"Descend to the lowest cave and take its left exit to the deep pool.",
+"Fish with the normal lure (the Lifeblood Lure summons Plasmidia here)."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer"
+],
+"other": "Drowned Depths open once Meego (top of Scourer’s Fort) sends you for the Lodestone; reach them by Seaswimmer",
+"tip": "About 1 catch in 3 (36%), a little better with the normal lure since Plasmamor can’t bite. Volt Filament makes it bite sooner.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "Cast the standard lure into the deepest pool of the Drowned Depths, in the far-left room off the lowest cave."
+},
+"reelbugs:Reelbug Rock Glow": {
+"steps": [
+"Equip the Lava Lure at a bench.",
+"Go down to the lower Deep Docks room where Ballow runs the Diving Bell.",
+"Fish the lava at the bottom of that room; Gem Chuttle is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lava_lure"
+],
+"other": "Lava Lure: Scratch gives it at 22 species",
+"tip": "About 2 catches in 7 (29%) there and 13% at Forge Daughter’s forge.",
+"when": "act2",
+"area": "Deep Docks",
+"how": "With the Lava Lure on, cast into the lava below Ballow’s Diving Bell in the lower Deep Docks."
+},
+"reelbugs:Reelbug Deep Jelly": {
+"steps": [
+"Get the Lifeblood Lure and equip it at a bench.",
+"Sail to Gamorga.",
+"Walk a few steps right of the landing and fish before the hole down to the basement."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lifeblood_lure"
+],
+"other": "Lifeblood Lure (Bedchamber Key at 36 species); ferrying to Gamorga needs the Lightning Bulb from Bugs Adrift",
+"tip": "About 1 catch in 4 (24%) there and 13% at the landing itself. Deep Pearl makes it bite sooner.",
+"when": "act2",
+"area": "Gamorga",
+"how": "With the Lifeblood Lure on, cast into the short stretch of water just right of Gamorga’s landing, before the drop into the basement."
+},
+"reelbugs:Reelbug Blue Tock": {
+"steps": [
+"Get the Lifeblood Lure and equip it at a bench.",
+"Sail to Gamorga and walk right from the landing past the basement drop.",
+"Fish the long shoreline beyond it."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"lifeblood_lure"
+],
+"other": "Lifeblood Lure (Bedchamber Key at 36 species); ferrying to Gamorga needs the Lightning Bulb from Bugs Adrift",
+"tip": "About 1 catch in 3 (36%) on the east shore, 20% at the landing. Deep Pearl makes it bite sooner.",
+"when": "act2",
+"area": "Gamorga",
+"how": "With the Lifeblood Lure on, cast into the sea along Gamorga’s east shore, past the hole down to the basement."
+},
+"reelbugs:Reelbug Blue Jelly": {
+"steps": [
+"Get the Lifeblood Lure and swap to it at a bench.",
+"Ride the Seaswimmer to the Drowned Depths.",
+"Fish the pool beside the kelp-camp bench just off the western caves."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"seaswimmer",
+"lifeblood_lure"
+],
+"other": "Lifeblood Lure (Bedchamber Key at 36 species); Drowned Depths by Seaswimmer after Meego’s Lodestone task",
+"tip": "About 1 catch in 5 (19-20%) in the west and lower caves; it never bites in the deepest pool. Deep Pearl makes it bite sooner.",
+"when": "act2",
+"area": "Drowned Depths",
+"how": "With the Lifeblood Lure on, cast into the pool beside a lower-cave bench in the Drowned Depths, or in the western caves."
+},
+"reelbugs:Reelbug Grand Iceflake": {
+"steps": [
+"In Act 3, go south and west from Mount Fay’s south-east bench.",
+"In the room west of the big chasm, Silk Soar from the rock floating in the icy water into Brightvein.",
+"Fish the pool inside Brightvein."
+],
+"needs": [
+"act3",
+"pharloom_bay",
+"linecaster",
+"clawline",
+"silk_soar"
+],
+"other": null,
+"tip": "About 2 catches in 5 (42%). Before Act 3 it only turns up rarely (10%) in the upper pool west of the south-east bench.",
+"when": "act3",
+"area": "Mount Fay",
+"how": "Cast the standard lure into the pool inside Brightvein, the coldshard cave of Mount Fay reached with Silk Soar."
+},
+"reelbugs:Reelbug Sail": {
+"steps": [
+"In Act 3, Silk Soar up the Hunter’s March statue room and pull the lever that opens the bridge to the Far Fields.",
+"Head east to Sprintmaster Swift and the bench inside the giant skeleton.",
+"Fish the shallow water along his track."
+],
+"needs": [
+"act3",
+"pharloom_bay",
+"linecaster",
+"silk_soar"
+],
+"other": null,
+"tip": "Better than 1 catch in 2 (56%). Hard catch. Whitewing also bites here.",
+"when": "act3",
+"area": "Far Fields",
+"how": "Cast the standard lure into the shallow water on Sprintmaster Swift’s race track in the Frontier, at the far east edge of the Far Fields."
+},
+"reelbugs:Reelbug Goldsack": {
+"steps": [
+"Climb to Bilehaven at the top of Bilewater.",
+"Rest at the bench in Groal the Great’s arena.",
+"Fish the muck pool there or other upper Bilewater pools."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"faydown_cloak"
+],
+"other": null,
+"tip": "Rare: about 1 catch in 7 (14%) in upper Bilewater, 8% in the lower Putrified Ducts. Hard catch; keep casting at the same water.",
+"when": "act2",
+"area": "Bilewater",
+"how": "Cast the standard lure into the muck pools of upper Bilewater, such as the one beside the bench in Groal’s arena in Bilehaven."
+},
+"reelbugs:Reelbug Flit": {
+"steps": [
+"Sail to Saltbreak Manor.",
+"Cast into the open sea near the landing.",
+"Once you own the Seaswimmer, Boatbug’s Flinn-catching trips take you to open sea where it is the only bite."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 2 catches in 7 (28%) at the Manor and 21% around Scourer’s Fort.",
+"when": "act2",
+"area": "Saltbreak Manor",
+"how": "Cast the standard lure into the sea around Saltbreak Manor, from the landing or the gazebo at the island’s right end."
+},
+"reelbugs:Reelbug Servitor": {
+"steps": [
+"Play the Needolin at the door in east Moss Grotto to enter Weavenest Atla.",
+"Go to the Weavenest bench room.",
+"Fish its pool; the pools in Moss Mother’s arena just west are the same water."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"needolin"
+],
+"other": null,
+"tip": "About 1 catch in 2 (45%); the pools in Weavenest Murglin (Bilewater) give 35%. Weavelight makes it bite sooner.",
+"when": "act2",
+"area": "Weavenest Atla",
+"how": "Cast the standard lure into the pool right beside the bench in Weavenest Atla."
+},
+"reelbugs:Reelbug Long Kite": {
+"steps": [
+"Go to Pale Lake at the far east end of the Putrified Ducts.",
+"Pass the broken wall by the Craftmetal and head down toward Pharloom Bay.",
+"Fish the clear pools along the descent; it is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster"
+],
+"other": null,
+"tip": "About 1 catch in 3 (32%) there, 23% in Pale Lake. Shakra’s master’s cave in upper-east Bilewater (opens during Trail’s End) gives 35%.",
+"when": "act2",
+"area": "Pharloom Bay",
+"how": "Cast the standard lure into the clear pools along the descent from Pale Lake down to the Chapel of the Seafarer."
+},
+"reelbugs:Reelbug Wispcroak": {
+"steps": [
+"Enter Wisp Thicket through the hidden ceiling passage in far north-west Greymoor.",
+"Cross to the room just east of the giant bell at the Thicket’s west end.",
+"Fish its pool; Ooglig is a Hard catch."
+],
+"needs": [
+"act2",
+"pharloom_bay",
+"linecaster",
+"faydown_cloak"
+],
+"other": null,
+"tip": "About 2 catches in 5 (43%). Scutter also bites here.",
+"when": "act2",
+"area": "Wisp Thicket",
+"how": "Cast the standard lure into the pool in the Wisp Thicket room next to the giant bell where Father of the Flame waits."
 }
 };
 const ROUTE = [
@@ -2399,3 +3684,35 @@ const ROUTE = [
 ]
 }
 ];
+const GUIDE_EXTRA = {
+"_access": {
+"how": "Break the wall behind Pale Lake's Craftmetal in the far-east Putrified Ducts, then try binding the crest in the Chapel of the Seafarer.",
+"steps": [
+"Reach Pale Lake by Fleatopia at the far east of the Putrified Ducts (usually through the hidden ceiling passage in the Memorium's map room).",
+"Swim to the lake's far right, climb the tunnel and break the wall where the Craftmetal lies.",
+"Follow the tunnels down to the Chapel of the Seafarer and try to bind the crest there: it is a trap, played as a cutscene, not a fight.",
+"Hornet wakes on a bench in Pharloom Bay; the path above it opens a shortcut to Bilewater. Don't linger in the sea: built-up salt kills.",
+"Missed it? From Act 3, The Forgotten Sea appears on the Bellhart wishwall and Tipp and Pill point you to Fleatopia; the wall opens with or without the wish."
+],
+"when": "act2"
+},
+"_seaswimmer": {
+"how": "Earn Boatbug's Lightning Bulb through Peep's Bugs Adrift, ferry to stormy Gamorga, and beat Plasmalax beneath its laboratory.",
+"steps": [
+"Ferry to Clambite Cove (30), climb to the top, strike the goo off the telescope and use it to chart Gamorga.",
+"Ferry to the Salty Shell (15), climb through the tavern to the crow's nest and accept Bugs Adrift from Peep.",
+"Ferry to Reeler's Raft (20), win the gauntlet, take the Lightning Bulb and give it to Boatbug.",
+"Ferry to Gamorga (70), switch on its three power terminals and take the Researcher's Key inside the building.",
+"Open the hatch below, read the tablet at the bottom of the lab, then beat Plasmalax in the water beneath to claim the Seaswimmer (Voyager)."
+],
+"when": "act2"
+},
+"_completion": "Confirmed: hollowknight.wiki's Completion (Silksong) page (edited 12 Dec 2026) now gives 107%, adding a content-pack table of seven 1% entries: Saltpillo, Linecaster, Salt Satchel, Deep Pearl, Trextant, the Seafarer Crest and the evolved Seafarer Crest. Its Mask Shard (5 upgrades) and Silk Spool (9 upgrades) rows are unchanged, the wiki's Sea of Sorrow item list adds no shards or fragments (only Memory Lockets, a Simple Key and relics), and Mapgenie's DLC-updated map still counts 20 Mask Shards and 18 Spool Fragments. The editor who added the table first guessed the seventh point was the Seafarer upgrade, which your upgradedSeafarerCrest finding settles.",
+"_fishing": {
+"linecaster": "Saltservant Scratch gives it in Saltbreak Manor when you accept Reeler’s Rite (Linecaster, internal “Bay Linecaster”, plus lure and net). Find the manor through the Twin Isles, Sharpshoal Reef and Scourer’s Fort telescopes (the Fort one needs a Simple Key), then ferry there. Drop into the sea right of the manor and swim left underneath to reach Scratch. Bellhart’s old fisher only comments on the rod.",
+"lures": "Squib Jigs aren’t lures but 4 quest items for the Bay wishwall’s Retrieve Squib Jigs (reward: Salt Satchel): Pharloom Bay’s upper-left maggot-pool climb, Twin Isles, Clambite Cove’s far-right shore, and a hidden cave under Sharpshoal Reef’s middle. The Linecaster Lure comes with the rod; Scratch gives the Lava Lure at 22 species and, at 36, the Bedchamber Key to the manor bedchamber holding the Lifeblood Lure. Swap lures at benches.",
+"board": "Hand catches to Saltservant Scratch in Saltbreak Manor; each new species goes on one of 60 hanging boards in his chamber (save field ReelbugsDeposited). DeskPlacedReelbugList is only a Bellhome collection-desk flag. Every catch handed over pays 5 rosaries (common), 8 (uncommon) or 15 (rare), duplicates included. 12 species finish Reeler’s Rite (Memory Locket plus rosaries), 22 bring the Lava Lure, 36 the Bedchamber Key.",
+"memento": "Yes: once all 60 species hang on Scratch’s boards, talking to him gives the Reeler’s Memento and the Angler achievement (flag BayMansionAttendantGaveMemento). It can be shown on a Bellhome shelf via the desk. Reelbugs caught in Lost Verdania fade into silk and never count, so take Greenleaf in the Memorium.",
+"basics": "Equip the Linecaster (red tool): each cast costs 1 silk and holding Skill throws farther. Small tugs are nibbles; on the hard yank hit Skill repeatedly, as reelbugs struggle while junk and loot (rosaries, shard bundles) take one press. Open water away from walls and the Magnetite Dice bring bites sooner, small pools can run dry, and species you keep missing grow likelier with each cast."
+}
+};

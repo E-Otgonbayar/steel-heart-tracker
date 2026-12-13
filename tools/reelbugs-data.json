@@ -1,0 +1,1630 @@
+[
+ {
+  "key": "reelbugs:Reelbug Mosquito Spit Larva",
+  "item": "Reelbug Mosquito Spit Larva",
+  "name": "Spit Squittle",
+  "tier": 0,
+  "region": "Aqueduct",
+  "hint": "Within once flowing waters turned sick and stagnant.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Small",
+  "spots": [
+   [
+    "Swamp Aqueduct High",
+    38.5
+   ],
+   [
+    "Swamp Aqueduct Low",
+    33.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Tar Slug",
+  "item": "Reelbug Tar Slug",
+  "name": "Lavaslig",
+  "tier": 0,
+  "region": "Docks",
+  "hint": "Near steel structures, built to mine blazing stone.",
+  "lure": "Lava",
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Lava Dock Low",
+    28.6
+   ],
+   [
+    "Lava Dock Mid",
+    26.3
+   ],
+   [
+    "Lava Dock High",
+    20.0
+   ],
+   [
+    "Lava",
+    11.1
+   ],
+   [
+    "Lava Fields Left",
+    5.6
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Bone Urchin",
+  "item": "Reelbug Bone Urchin",
+  "name": "Skurklin",
+  "tier": 0,
+  "region": "Far Fields",
+  "hint": "Across cindered fields at Pharloom's base.",
+  "lure": "Lava",
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Lava Fields Right",
+    23.8
+   ],
+   [
+    "Lava Fields_Mid",
+    23.8
+   ],
+   [
+    "Lava Fields Left",
+    13.9
+   ],
+   [
+    "Lava",
+    11.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Redleaf",
+  "item": "Reelbug Redleaf",
+  "name": "Greyleaf",
+  "tier": 0,
+  "region": "Greymoor",
+  "hint": "Upon the moors, in still, dark pools.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Greymoor High",
+    28.6
+   ],
+   [
+    "Greymoor Low",
+    26.7
+   ],
+   [
+    "Greymoor Craw",
+    20.8
+   ],
+   [
+    "Greymoor Wisp",
+    8.7
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Greyrag",
+  "item": "Reelbug Greyrag",
+  "name": "Raggle",
+  "tier": 0,
+  "region": "Greymoor",
+  "hint": "Upon the moors, in still, dark pools.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Greymoor Low",
+    33.3
+   ],
+   [
+    "Greymoor High",
+    28.6
+   ],
+   [
+    "Greymoor Craw Room",
+    20.8
+   ],
+   [
+    "Greymoor Craw",
+    20.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Seahorse",
+  "item": "Reelbug Seahorse",
+  "name": "Sorsha",
+  "tier": 0,
+  "region": "Kelp Caves",
+  "hint": "In wet caves choked with salt and kelp.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Large",
+  "spots": [
+   [
+    "Bay Kelp Entrance",
+    21.7
+   ],
+   [
+    "Bay Kelp Upper",
+    20.8
+   ],
+   [
+    "Bay Kelp West",
+    19.6
+   ],
+   [
+    "Bay Kelp Lower",
+    18.9
+   ],
+   [
+    "Bay Kelp East",
+    16.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Bone Worm Tiny",
+  "item": "Reelbug Bone Worm Tiny",
+  "name": "Chask",
+  "tier": 0,
+  "region": "Marrow",
+  "hint": "Beneath the bone, in lava lakes.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Moss Crawl",
+    29.6
+   ],
+   [
+    "Lava Marrow Right",
+    22.2
+   ],
+   [
+    "Lava Marrow Left",
+    14.3
+   ],
+   [
+    "Lava Marrow Weave",
+    13.6
+   ],
+   [
+    "Lava Fields Left",
+    11.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Bone Basic",
+  "item": "Reelbug Bone Basic",
+  "name": "Marrowmunda",
+  "tier": 0,
+  "region": "Marrow",
+  "hint": "Beneath the bone, in lava lakes.",
+  "lure": "Lava",
+  "difficulty": "Easy",
+  "size": "Medium",
+  "spots": [
+   [
+    "Lava Marrow Left",
+    28.6
+   ],
+   [
+    "Lava",
+    11.1
+   ],
+   [
+    "Lava Marrow Right",
+    11.1
+   ],
+   [
+    "Lava Dock High",
+    7.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Moss",
+  "item": "Reelbug Moss",
+  "name": "Mosspuggle",
+  "tier": 0,
+  "region": "Moss",
+  "hint": "In vibrant moss, far from these waters.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Moss Crawl",
+    22.2
+   ],
+   [
+    "Moss",
+    19.4
+   ],
+   [
+    "Moss Weave",
+    16.7
+   ],
+   [
+    "Bonegrave",
+    12.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Dragonfly",
+  "item": "Reelbug Dragonfly",
+  "name": "Pendralin",
+  "tier": 0,
+  "region": "Moss",
+  "hint": "In vibrant moss, far from these waters.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Moss Weave Low",
+    36.4
+   ],
+   [
+    "Moss",
+    32.3
+   ],
+   [
+    "Moss Weave",
+    27.8
+   ],
+   [
+    "Bonegrave",
+    25.6
+   ],
+   [
+    "Memorium Verdania",
+    23.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Iceshard",
+  "item": "Reelbug Iceshard",
+  "name": "Okara-kara",
+  "tier": 0,
+  "region": "Peak",
+  "hint": "Search inside the frosted peak.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Peak Low",
+    45.5
+   ],
+   [
+    "Peak Mid",
+    34.8
+   ],
+   [
+    "Peak Core",
+    20.8
+   ],
+   [
+    "Peak High",
+    11.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Pondskater",
+  "item": "Reelbug Pondskater",
+  "name": "Pondpollo",
+  "tier": 0,
+  "region": "Shellwood",
+  "hint": "It hides within the tangled wood.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Shellwood Low",
+    37.0
+   ],
+   [
+    "Memorium Shellwood",
+    34.8
+   ],
+   [
+    "Shellwood Under",
+    34.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Stick Insect",
+  "item": "Reelbug Stick Insect",
+  "name": "Splinterswim",
+  "tier": 0,
+  "region": "Shellwood",
+  "hint": "It hides within the tangled wood.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Shellwood Under",
+    34.5
+   ],
+   [
+    "Shellwood High",
+    28.6
+   ],
+   [
+    "Memorium Shellwood",
+    21.7
+   ],
+   [
+    "Shellwood Low",
+    7.4
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Scuttler",
+  "item": "Reelbug Scuttler",
+  "name": "Scutter",
+  "tier": 0,
+  "region": "Sinners Road",
+  "hint": "Cast beside the many cages.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Greymoor Wisp",
+    34.8
+   ],
+   [
+    "Slab",
+    20.0
+   ],
+   [
+    "Memorium Shellwood",
+    17.4
+   ],
+   [
+    "Shellwood Under",
+    17.2
+   ],
+   [
+    "Moss Weave",
+    13.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Coralnut",
+  "item": "Reelbug Coralnut",
+  "name": "Crust Urchin",
+  "tier": 0,
+  "region": "Slab",
+  "hint": "In the fortress prison, where crust meets stone.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Slab",
+    40.0
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Swamp Worm",
+  "item": "Reelbug Swamp Worm",
+  "name": "Morg",
+  "tier": 0,
+  "region": "Swamp",
+  "hint": "In waters choked by maggots and muck.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Swamp Sinners Mid",
+    35.7
+   ],
+   [
+    "Swamp Sinners High",
+    29.4
+   ],
+   [
+    "Swamp Bilewater Pens Outer",
+    21.7
+   ],
+   [
+    "Swamp Sinners Low",
+    18.2
+   ],
+   [
+    "Swamp Bilewater Low",
+    18.2
+   ],
+   [
+    "Swamp Bilewater High",
+    17.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Mosquito Larva",
+  "item": "Reelbug Mosquito Larva",
+  "name": "Squittle",
+  "tier": 0,
+  "region": "Swamp",
+  "hint": "In waters choked by maggots and muck.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Swamp Bilewater Low",
+    36.4
+   ],
+   [
+    "Swamp Bilewater High",
+    35.7
+   ],
+   [
+    "Swamp Bilewater Weavehome",
+    27.6
+   ],
+   [
+    "Swamp Bilewater Pens Outer",
+    13.0
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Cucumber",
+  "item": "Reelbug Cucumber",
+  "name": "Cuegong",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Mansion",
+    28.2
+   ],
+   [
+    "Bay Pillars",
+    25.0
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Urchin",
+  "item": "Reelbug Urchin",
+  "name": "Salt Urchin",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Clam",
+    32.3
+   ],
+   [
+    "Bay Tavern",
+    30.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Sea Crab",
+  "item": "Reelbug Sea Crab",
+  "name": "Sea Criggle",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Clam",
+    32.3
+   ],
+   [
+    "Bay Town",
+    16.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Hermit Basic",
+  "item": "Reelbug Hermit Basic",
+  "name": "Shell Hermit",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Reef Left",
+    52.6
+   ],
+   [
+    "Bay Reef Mid",
+    29.6
+   ],
+   [
+    "Bay Reef Right",
+    19.0
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Sea Slug",
+  "item": "Reelbug Sea Slug",
+  "name": "Slig",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Left",
+    38.5
+   ],
+   [
+    "Bay Town",
+    32.3
+   ],
+   [
+    "Bay Tavern",
+    30.3
+   ],
+   [
+    "Swamp Bilewater Weavehome Salt",
+    22.7
+   ],
+   [
+    "Bay Twins",
+    22.2
+   ],
+   [
+    "Bay Kelp Entrance",
+    21.7
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Spindle",
+  "item": "Reelbug Spindle",
+  "name": "Spindlefin",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Twins",
+    27.8
+   ],
+   [
+    "Bay Pillars",
+    25.0
+   ],
+   [
+    "Bay Tavern",
+    15.2
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Prawn Baby",
+  "item": "Reelbug Prawn Baby",
+  "name": "Squibble",
+  "tier": 0,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Fort Inside",
+    40.0
+   ],
+   [
+    "Bay Left",
+    38.5
+   ],
+   [
+    "Bay Fort",
+    34.5
+   ],
+   [
+    "Bay Town",
+    32.3
+   ],
+   [
+    "Bay Mansion",
+    28.2
+   ],
+   [
+    "Swamp Bilewater Weavehome Salt",
+    22.7
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Cauldron Bug",
+  "item": "Reelbug Cauldron Bug",
+  "name": "Smelg",
+  "tier": 0,
+  "region": "Understore",
+  "hint": "In smelting pools buried below the gilded capital.",
+  "lure": "Lava",
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Lava Cauldron Core",
+    29.4
+   ],
+   [
+    "Lava Cauldron",
+    13.2
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Redwing",
+  "item": "Reelbug Redwing",
+  "name": "Whitewing",
+  "tier": 0,
+  "region": "White Lake",
+  "hint": "Swimming shallow in the purest, palest waters.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "White Lake Descent",
+    40.0
+   ],
+   [
+    "Shakra Master Cave Outer",
+    35.3
+   ],
+   [
+    "Sprintmaster Cave",
+    27.8
+   ],
+   [
+    "White Lake",
+    22.7
+   ],
+   [
+    "Shakra Master Cave",
+    11.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Gourd",
+  "item": "Reelbug Gourd",
+  "name": "Gorrag",
+  "tier": 1,
+  "region": "Aqueduct",
+  "hint": "Within once flowing waters turned sick and stagnant.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Swamp Aqueduct High",
+    23.1
+   ],
+   [
+    "Swamp Aqueduct Low",
+    20.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Gold Spindle",
+  "item": "Reelbug Gold Spindle",
+  "name": "Gildspindle",
+  "tier": 1,
+  "region": "Citadel",
+  "hint": "Atop the grand citadel, in waters flowing fast.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Small",
+  "spots": [
+   [
+    "Citadel Towers High",
+    30.3
+   ],
+   [
+    "Citadel Towers Low",
+    28.6
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Blue Prawn",
+  "item": "Reelbug Blue Prawn",
+  "name": "Plasmified Squibble",
+  "tier": 1,
+  "region": "Gamorga",
+  "hint": "Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.",
+  "lure": "Lifeblood",
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Mansion Basement",
+    50.0
+   ],
+   [
+    "Bay Raft",
+    35.7
+   ],
+   [
+    "Bay Blue Island Left",
+    33.3
+   ],
+   [
+    "Bay Treasure Island",
+    29.4
+   ],
+   [
+    "Bay Blue Island Right",
+    27.6
+   ],
+   [
+    "Bay Blue Island Basement",
+    26.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Chunky",
+  "item": "Reelbug Chunky",
+  "name": "Squarb",
+  "tier": 1,
+  "region": "Greymoor",
+  "hint": "Upon the moors, in still, dark pools.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Greymoor Craw Room",
+    41.7
+   ],
+   [
+    "Greymoor Craw",
+    41.7
+   ],
+   [
+    "Greymoor Low",
+    3.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Kelp Jelly",
+  "item": "Reelbug Kelp Jelly",
+  "name": "Laoma",
+  "tier": 1,
+  "region": "Kelp Caves",
+  "hint": "In wet caves choked with salt and kelp.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Large",
+  "spots": [
+   [
+    "Bay Kelp West",
+    19.6
+   ],
+   [
+    "Bay Kelp East",
+    16.9
+   ],
+   [
+    "Bay Kelp Upper",
+    8.3
+   ],
+   [
+    "Bay Kelp Lower",
+    7.5
+   ],
+   [
+    "Bay Kelp Entrance",
+    4.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Worm",
+  "item": "Reelbug Worm",
+  "name": "Lydra",
+  "tier": 1,
+  "region": "Kelp Caves",
+  "hint": "In wet caves choked with salt and kelp.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Kelp Entrance",
+    21.7
+   ],
+   [
+    "Bay Kelp Upper",
+    20.8
+   ],
+   [
+    "Bay Kelp Lower",
+    18.9
+   ],
+   [
+    "Bay Kelp East",
+    16.9
+   ],
+   [
+    "Bay Kelp West",
+    9.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Jelly",
+  "item": "Reelbug Jelly",
+  "name": "Sea Gel",
+  "tier": 1,
+  "region": "Kelp Caves",
+  "hint": "In wet caves choked with salt and kelp.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Kelp Upper",
+    20.8
+   ],
+   [
+    "Bay Kelp East",
+    13.6
+   ],
+   [
+    "Bay Kelp West",
+    9.8
+   ],
+   [
+    "Bay Kelp Lower",
+    9.4
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Deep Worm",
+  "item": "Reelbug Deep Worm",
+  "name": "Plasmamor",
+  "tier": 1,
+  "region": "Kelp Caves Plasmified",
+  "hint": "In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.",
+  "lure": "Lifeblood",
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Kelp Lower",
+    15.1
+   ],
+   [
+    "Bay Kelp Deep",
+    13.6
+   ],
+   [
+    "Bay Kelp West",
+    9.8
+   ],
+   [
+    "Bay Kelp East",
+    8.5
+   ],
+   [
+    "Bay Kelp Entrance",
+    6.5
+   ],
+   [
+    "Bay Kelp Upper",
+    6.3
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Bone Worm",
+  "item": "Reelbug Bone Worm",
+  "name": "Borne",
+  "tier": 1,
+  "region": "Marrow",
+  "hint": "Beneath the bone, in lava lakes.",
+  "lure": "Lava",
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Lava Marrow Right",
+    22.2
+   ],
+   [
+    "Lava Marrow Left",
+    17.9
+   ],
+   [
+    "Lava Marrow Weave",
+    13.6
+   ],
+   [
+    "Lava",
+    11.1
+   ],
+   [
+    "Lava Dock High",
+    7.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Rock",
+  "item": "Reelbug Rock",
+  "name": "Chuttle",
+  "tier": 1,
+  "region": "Marrow",
+  "hint": "Beneath the bone, in lava lakes.",
+  "lure": "Lava",
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Lava Marrow Weave",
+    22.7
+   ],
+   [
+    "Lava Dock Mid",
+    21.1
+   ],
+   [
+    "Lava Dock Low",
+    14.3
+   ],
+   [
+    "Lava Fields Left",
+    13.9
+   ],
+   [
+    "Lava Dock High",
+    12.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Iceflake",
+  "item": "Reelbug Iceflake",
+  "name": "Mneminite",
+  "tier": 1,
+  "region": "Peak",
+  "hint": "Search inside the frosted peak.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Peak High",
+    39.2
+   ],
+   [
+    "Peak Mid",
+    21.7
+   ],
+   [
+    "Peak Core",
+    20.8
+   ],
+   [
+    "Peak Low",
+    9.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Kite",
+  "item": "Reelbug Kite",
+  "name": "Mandara",
+  "tier": 1,
+  "region": "Shellwood",
+  "hint": "It hides within the tangled wood.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Shellwood High",
+    28.6
+   ],
+   [
+    "Shellwood Low",
+    18.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Mucklip",
+  "item": "Reelbug Mucklip",
+  "name": "Mucklip",
+  "tier": 1,
+  "region": "Sinners Road",
+  "hint": "Cast beside the many cages.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Small",
+  "spots": [
+   [
+    "Swamp Sinners Low",
+    30.3
+   ],
+   [
+    "Swamp Sinners Mid",
+    28.6
+   ],
+   [
+    "Swamp Sinners High",
+    23.5
+   ],
+   [
+    "Swamp Bilewater Low",
+    10.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Muckbaby",
+  "item": "Reelbug Muckbaby",
+  "name": "Scradlug",
+  "tier": 1,
+  "region": "Swamp",
+  "hint": "In waters choked by maggots and muck.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Swamp Bilewater Pens",
+    62.5
+   ],
+   [
+    "Swamp Bilewater Pens Outer",
+    26.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Hermit Point",
+  "item": "Reelbug Hermit Point",
+  "name": "Cone Hermit",
+  "tier": 1,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Reef Right",
+    47.6
+   ],
+   [
+    "Bay Reef Mid",
+    29.6
+   ],
+   [
+    "Bay Reef Left",
+    21.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Hermit Pod",
+  "item": "Reelbug Hermit Pod",
+  "name": "Pod Hermit",
+  "tier": 1,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Reef Right",
+    23.8
+   ],
+   [
+    "Bay Reef Mid",
+    18.5
+   ],
+   [
+    "Bay Reef Left",
+    15.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Red Crab",
+  "item": "Reelbug Red Crab",
+  "name": "Red Grendis",
+  "tier": 1,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Treasure Island",
+    29.4
+   ],
+   [
+    "Bay Pillars",
+    25.0
+   ],
+   [
+    "Bay Clam",
+    16.1
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Shardswimmer",
+  "item": "Reelbug Shardswimmer",
+  "name": "Shardfin",
+  "tier": 1,
+  "region": "Understore",
+  "hint": "In smelting pools buried below the gilded capital.",
+  "lure": "Lava",
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Lava Cauldron Core",
+    29.4
+   ],
+   [
+    "Lava Fields Right",
+    23.8
+   ],
+   [
+    "Lava Fields_Mid",
+    23.8
+   ],
+   [
+    "Lava Cauldron",
+    13.2
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Cloverleaf",
+  "item": "Reelbug Cloverleaf",
+  "name": "Greenleaf",
+  "tier": 1,
+  "region": "Verdania",
+  "hint": "Once alive in green caves lost to time. Could it still exist?",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Memorium Verdania",
+    47.6
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug White Flit",
+  "item": "Reelbug White Flit",
+  "name": "Fleur",
+  "tier": 1,
+  "region": "White Lake",
+  "hint": "Swimming shallow in the purest, palest waters.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "White Lake",
+    45.5
+   ],
+   [
+    "White Lake Descent",
+    20.0
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Angel",
+  "item": "Reelbug Angel",
+  "name": "Engel",
+  "tier": 2,
+  "region": "Citadel",
+  "hint": "Atop the grand citadel, in waters flowing fast.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Large",
+  "spots": [
+   [
+    "Citadel Towers High",
+    24.2
+   ],
+   [
+    "Citadel Towers Low",
+    8.6
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Grand Jelly",
+  "item": "Reelbug Grand Jelly",
+  "name": "Grand Sea Gel",
+  "tier": 2,
+  "region": "Deep Cave",
+  "hint": "They wait in the dark at the sea's deepest depth.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Large",
+  "spots": [
+   [
+    "Bay Kelp Deep",
+    22.7
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Deep Fly",
+  "item": "Reelbug Deep Fly",
+  "name": "Lady's Veil",
+  "tier": 2,
+  "region": "Deep Cave",
+  "hint": "They wait in the dark at the sea's deepest depth.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Large",
+  "spots": [
+   [
+    "Bay Kelp Deep",
+    36.4
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Rock Glow",
+  "item": "Reelbug Rock Glow",
+  "name": "Gem Chuttle",
+  "tier": 2,
+  "region": "Docks",
+  "hint": "Near steel structures, built to mine blazing stone.",
+  "lure": "Lava",
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Lava Dock Low",
+    28.6
+   ],
+   [
+    "Lava Dock Mid",
+    13.2
+   ],
+   [
+    "Lava",
+    11.1
+   ],
+   [
+    "Lava Marrow Weave",
+    4.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Deep Jelly",
+  "item": "Reelbug Deep Jelly",
+  "name": "Plasmella",
+  "tier": 2,
+  "region": "Gamorga",
+  "hint": "Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.",
+  "lure": "Lifeblood",
+  "difficulty": "Easy",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Blue Island Right",
+    24.1
+   ],
+   [
+    "Bay Blue Island Left",
+    13.3
+   ],
+   [
+    "Bay Blue Island",
+    10.7
+   ],
+   [
+    "Bay Blue Island Basement",
+    7.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Blue Tock",
+  "item": "Reelbug Blue Tock",
+  "name": "Watertokk",
+  "tier": 2,
+  "region": "Gamorga",
+  "hint": "Around the island wreathed in storm. Their shell has been overtaken by a foreign substance.",
+  "lure": "Lifeblood",
+  "difficulty": "Normal",
+  "size": "Medium",
+  "spots": [
+   [
+    "Bay Blue Island",
+    35.7
+   ],
+   [
+    "Bay Blue Island Left",
+    20.0
+   ],
+   [
+    "Bay Blue Island Right",
+    13.8
+   ],
+   [
+    "Bay Blue Island Basement",
+    13.2
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Blue Jelly",
+  "item": "Reelbug Blue Jelly",
+  "name": "Plasmified Gel",
+  "tier": 2,
+  "region": "Kelp Caves Plasmified",
+  "hint": "In wet caves choked with salt and kelp. Their shell has been overtaken by a foreign substance.",
+  "lure": "Lifeblood",
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Kelp West",
+    19.6
+   ],
+   [
+    "Bay Kelp Lower",
+    18.9
+   ],
+   [
+    "Bay Kelp East",
+    16.9
+   ],
+   [
+    "Bay Kelp Entrance",
+    10.9
+   ],
+   [
+    "Bay Kelp Upper",
+    10.4
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Grand Iceflake",
+  "item": "Reelbug Grand Iceflake",
+  "name": "Mnemonodite",
+  "tier": 2,
+  "region": "Peak",
+  "hint": "Search inside the frosted peak.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Medium",
+  "spots": [
+   [
+    "Peak Core",
+    41.7
+   ],
+   [
+    "Peak High",
+    9.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Sail",
+  "item": "Reelbug Sail",
+  "name": "Salornia",
+  "tier": 2,
+  "region": "Sprintmaster Cave",
+  "hint": "Through sparkling waters in the bones of an ancient beast.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Sprintmaster Cave",
+    55.6
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Goldsack",
+  "item": "Reelbug Goldsack",
+  "name": "Golsac",
+  "tier": 2,
+  "region": "Swamp",
+  "hint": "In waters choked by maggots and muck.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Swamp Bilewater High",
+    14.3
+   ],
+   [
+    "Swamp Aqueduct Low",
+    8.3
+   ],
+   [
+    "Swamp Aqueduct High",
+    3.8
+   ],
+   [
+    "Swamp Bilewater Low",
+    1.8
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Flit",
+  "item": "Reelbug Flit",
+  "name": "Flinnlin",
+  "tier": 2,
+  "region": "Undersea",
+  "hint": "They swim the vast, dark sea.",
+  "lure": null,
+  "difficulty": "Easy",
+  "size": "Small",
+  "spots": [
+   [
+    "Bay Open Sea",
+    100.0
+   ],
+   [
+    "Bay Mansion",
+    28.2
+   ],
+   [
+    "Bay Raft",
+    21.4
+   ],
+   [
+    "Bay Fort",
+    20.7
+   ],
+   [
+    "Bay Treasure Island",
+    5.9
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Servitor",
+  "item": "Reelbug Servitor",
+  "name": "Servitor Lis",
+  "tier": 2,
+  "region": "Weave",
+  "hint": "Beside the moss, in a shrine of spiders.",
+  "lure": null,
+  "difficulty": "Normal",
+  "size": "Small",
+  "spots": [
+   [
+    "Moss Weave Low",
+    45.5
+   ],
+   [
+    "Swamp Bilewater Weavehome Salt",
+    36.4
+   ],
+   [
+    "Swamp Bilewater Weavehome",
+    34.5
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Long Kite",
+  "item": "Reelbug Long Kite",
+  "name": "Floonid",
+  "tier": 2,
+  "region": "White Lake",
+  "hint": "Swimming shallow in the purest, palest waters.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Small",
+  "spots": [
+   [
+    "Shakra Master Cave Outer",
+    35.3
+   ],
+   [
+    "White Lake Descent",
+    32.0
+   ],
+   [
+    "Shakra Master Cave",
+    27.8
+   ],
+   [
+    "White Lake",
+    22.7
+   ]
+  ]
+ },
+ {
+  "key": "reelbugs:Reelbug Wispcroak",
+  "item": "Reelbug Wispcroak",
+  "name": "Ooglig",
+  "tier": 2,
+  "region": "Wisp",
+  "hint": "Above the grey plains, in a grove grown thick.",
+  "lure": null,
+  "difficulty": "Hard",
+  "size": "Medium",
+  "spots": [
+   [
+    "Greymoor Wisp",
+    43.5
+   ]
+  ]
+ }
+]

@@ -11,6 +11,9 @@ read = lambda n: open(os.path.join(SRC, n), encoding='utf-8').read()
 shell, css, engine, data, app = (read(n) for n in ('shell.html', 'ui.css', 'engine.js', 'data.js', 'app.js'))
 links = read('links.js')
 guides = read('guides.js')
+# The 60 reelbugs, extracted from the game's own data (region, hint, lure, tier, fishing spots and odds).
+reelbugs = 'const REELBUGS = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'reelbugs-data.json'), encoding='utf-8')),
+                                        ensure_ascii=False, separators=(',', ':')) + ';\n'
 demo = json.loads(read('demo-save.json'))
 
 
@@ -31,7 +34,7 @@ def page(pwa):
                  .replace('<!--LINK-->', f'<a href="{REPO}">Source and install guide on GitHub</a>.')
                  .replace('/*CSS*/', css)
                  .replace('/*ENGINE*/', engine)
-                 .replace('/*DATA*/', data + links + guides + extra)
+                 .replace('/*DATA*/', reelbugs + data + links + guides + extra)
                  .replace('/*APP*/', app))
 
 
@@ -88,3 +91,22 @@ if '--embed' in sys.argv:
     out = sys.argv[sys.argv.index('--embed') + 1]
     open(out, 'w', encoding='utf-8', newline='\n').write(page(False))
     print('embed version ->', out)
+
+# A complete document without the app-install bits (service worker, manifest), for the Claude artifact
+# and the offline copy. The icon is inlined so it works from anywhere.
+if '--artifact' in sys.argv:
+    out = sys.argv[sys.argv.index('--artifact') + 1]
+    body = page(False)
+    cut = body.index('<div class="wrap">')
+    ico = 'data:image/svg+xml,' + logo_svg.replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('\n', '')
+    search = ('<meta name="claude:search" content="A Hollow Knight: Silksong completion tracker that reads your save file and '
+              'checks off every mask shard, spool fragment, tool, crest, boss and Pharloom Bay item toward 107%, plus all 60 '
+              'reelbugs for fishing. Guides with map and wiki links, what to do next, and the Steel Heart achievement.">\n')
+    head = body[:cut].strip().replace('</title>\n', '</title>\n' + search, 1)
+    doc = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+           '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+           f'<link rel="icon" href="{ico}">\n'
+           '<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>\n'
+           + head + '\n</head>\n<body>\n' + body[cut:] + '\n</body>\n</html>\n')
+    open(out, 'w', encoding='utf-8', newline='\n').write(doc)
+    print('standalone version ->', out)

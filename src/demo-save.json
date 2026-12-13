@@ -1,6 +1,6 @@
 {
  "playerData": {
-  "version": "1.0.30000",
+  "version": "1.1.33339",
   "permadeathMode": 1,
   "playTime": 95040.0,
   "CompletedEndings": 0,
@@ -224,6 +224,20 @@
       "IsUnlocked": true,
       "IsHidden": false
      }
+    },
+    {
+     "Name": "Linecaster",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
+    },
+    {
+     "Name": "Treasure Tracker",
+     "Data": {
+      "IsUnlocked": true,
+      "IsHidden": false
+     }
     }
    ]
   },
@@ -258,6 +272,12 @@
      "Data": {
       "IsUnlocked": true
      }
+    },
+    {
+     "Name": "Seafarer",
+     "Data": {
+      "IsUnlocked": true
+     }
     }
    ]
   },
@@ -278,7 +298,72 @@
    ]
   },
   "Collectables": {
-   "savedData": []
+   "savedData": [
+    {
+     "Name": "Reelbug Kelp Jelly",
+     "Data": {
+      "Amount": 1
+     }
+    }
+   ]
+  },
+  "ReelbugsDeposited": {
+   "savedData": [
+    {
+     "Name": "Reelbug Sea Crab",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Urchin",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Sea Slug",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Hermit Basic",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Greyrag",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Redleaf",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Moss",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Seahorse",
+     "Data": {
+      "IsDeposited": true
+     }
+    },
+    {
+     "Name": "Reelbug Jelly",
+     "Data": {
+      "IsDeposited": true
+     }
+    }
+   ]
   },
   "hasNeedolin": true,
   "hasDash": true,
@@ -306,7 +391,10 @@
   "wardBossDefeated": true,
   "defeatedBoneFlyerGiantGolemScene": true,
   "defeatedWispPyreEffigy": true,
-  "completionPercentage": 53
+  "visitedBayTown": true,
+  "bayIntroSequenceCompleted": true,
+  "defeatedKelpPirateCrew": true,
+  "completionPercentage": 56
  },
  "sceneData": {
   "persistentBools": {

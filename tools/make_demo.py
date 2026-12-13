@@ -9,21 +9,25 @@ tools = ['Bone Necklace', 'Compass', 'Silk Spear', 'Straight Pin', 'Bell Bind', 
          'Tri Pin', 'Flea Brew', 'Poison Pouch', 'Weighted Anklet', 'Rosary Magnet', 'Quickbind', 'Parry',
          'Dead Mans Purse', 'Fractured Mask', 'Curve Claws', 'Sting Shard', 'Harpoon', 'Multibind', 'Tack',
          'Brolly Spike', 'Scuttlebrace', 'Wallcling', 'Spool Extender', 'White Ring', 'Silk Charge', 'Lava Charm',
-         'Dazzle Bind', 'Cogwork Saw']
-crests = ['Hunter', 'Reaper', 'Warrior', 'Wanderer', 'Toolmaster']
+         'Dazzle Bind', 'Cogwork Saw', 'Linecaster', 'Treasure Tracker']
+crests = ['Hunter', 'Reaper', 'Warrior', 'Wanderer', 'Toolmaster', 'Seafarer']
 flags = ['hasNeedolin', 'hasDash', 'hasWalljump', 'hasHarpoonDash', 'hasChargeSlash', 'hasBrolly', 'act2Started',
          'PurchasedBonebottomHeartPiece', 'PurchasedBelltownSpoolSegment', 'PurchasedForgeToolKit',
          'PurchasedPilgrimsRestToolPouch',
          'defeatedMossMother', 'defeatedBellBeast', 'defeatedSplinterQueen', 'spinnerDefeated',
          'defeatedBoneFlyerGiant', 'defeatedSongGolem', 'defeatedLastJudge', 'defeatedPhantom',
          'defeatedCoralDrillers', 'defeatedCoralDrillerSolo', 'defeatedCogworkDancers', 'defeatedTrobbio',
-         'wardBossDefeated', 'defeatedBoneFlyerGiantGolemScene', 'defeatedWispPyreEffigy']
+         'wardBossDefeated', 'defeatedBoneFlyerGiantGolemScene', 'defeatedWispPyreEffigy',
+         'visitedBayTown', 'bayIntroSequenceCompleted', 'defeatedKelpPirateCrew']   # Pharloom Bay (game 1.1)
+deposited = ['Reelbug Sea Crab', 'Reelbug Urchin', 'Reelbug Sea Slug', 'Reelbug Hermit Basic', 'Reelbug Greyrag',
+             'Reelbug Redleaf', 'Reelbug Moss', 'Reelbug Seahorse', 'Reelbug Jelly']
+caught = ['Reelbug Kelp Jelly']
 quests = ['Beastfly Hunt', 'Crow Feathers']
 mask_rooms = ['Crawl_02', 'Dock_08', 'Bone_East_20', 'Shellwood_14', 'Weave_05b', 'Song_09', 'Library_05', 'Shadow_13']
 spool_rooms = ['Bone_11b', 'Bone_East_13', 'Greymoor_02', 'Weave_11', 'Peak_01', 'Song_19_entrance', 'Under_10', 'Cog_07']
 
 pd = {
-    'version': '1.0.30000', 'permadeathMode': 1, 'playTime': 26.4 * 3600, 'CompletedEndings': 0,
+    'version': '1.1.33339', 'permadeathMode': 1, 'playTime': 26.4 * 3600, 'CompletedEndings': 0,
     'maxHealthBase': 7, 'heartPieces': 2,          # 8 world + Pebb + Beastfly wish = 10 shards
     'silkMax': 13, 'silkSpoolParts': 1,            # 8 world + Frey = 9 fragments
     'silkRegenMax': 2, 'nailUpgrades': 2, 'ToolKitUpgrades': 2, 'ToolPouchUpgrades': 2,
@@ -31,7 +35,8 @@ pd = {
     'Tools': {'savedData': [{'Name': n, 'Data': {'IsUnlocked': True, 'IsHidden': False}} for n in tools]},
     'ToolEquips': {'savedData': [{'Name': n, 'Data': {'IsUnlocked': True}} for n in crests]},
     'QuestCompletionData': {'savedData': [{'Name': n, 'Data': {'IsCompleted': True}} for n in quests]},
-    'Collectables': {'savedData': []},
+    'Collectables': {'savedData': [{'Name': n, 'Data': {'Amount': 1}} for n in caught]},
+    'ReelbugsDeposited': {'savedData': [{'Name': n, 'Data': {'IsDeposited': True}} for n in deposited]},
 }
 pd.update({f: True for f in flags})
 pd['completionPercentage'] = (len(tools) + len(crests) - 1 + pd['nailUpgrades'] + pd['ToolKitUpgrades']

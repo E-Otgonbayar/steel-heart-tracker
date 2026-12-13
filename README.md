@@ -31,7 +31,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.
    - **Map ↗**: [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map), zoomed to that exact item, boss or merchant.
    - **Wiki ↗**: the [Hollow Knight Wiki](https://hollowknight.wiki) section on how to get it. It usually has a map picture and a screenshot of the room.
-5. **Achievements**: all 52 are listed, with progress (for example *12 / 20 shards*).
+5. **Achievements**: all 56 are listed (including Pharloom Bay's four), with progress (for example *12 / 20 shards*).
    - With `shared.dat` open, each one shows **Unlocked** exactly as the game recorded it.
    - Without it, they show what your save has done.
 6. Leave it open while you play. In Chrome and Edge it re-reads both files every time the game saves, so:
@@ -76,6 +76,13 @@ Every 1% the game counts, exactly as the game adds it up:
 | Crests | 6 | Hunter, the starting crest, doesn't count |
 | Sylphsong and Everbloom | 1 each | |
 | Tools and silk skills | 57 | Upgrades count once. Steel Soul's Shell Satchel replaces Dead Bug's Purse |
+| **Pharloom Bay** (expansion) | 7 | Linecaster, Saltpillo, Salt Satchel, Deep Pearl, Trextant, the Seafarer Crest and its upgrade |
+
+With the free **Pharloom Bay** expansion (game version 1.1) completion goes up to **107%**. Steel Heart still needs 100%, so you can leave out any 7%. The tracker also lists the expansion's four bosses (Dreadclaw, Abersham the Insatiable, Captain Blueblood, Plasmidia), which don't count toward completion.
+
+### Reelbugs (fishing)
+
+All **60 reelbugs** you catch with the Linecaster, grouped by where they live. Each row shows its rarity, the lure it needs (Lava Lure for lava pools, Lifeblood Lure for plasmified ones), the game's own hint and the fishing spots where it bites most, with the odds taken from the game's spawn tables. It ticks off when the reelbug is handed in at the reelbug board, and flags ones you've caught but not handed in yet. Handing in all of them earns the Reeler's Memento (achievement *Angler*). Reelbugs don't count toward completion.
 
 It also lists the bosses that give counted items or block the ending. Each fight is marked *dangerous* or *safe to lose*, because memory fights don't end a Steel Soul run.
 
@@ -83,13 +90,15 @@ It also lists the bosses that give counted items or block the ending. Each fight
 
 Steel Heart is *"Achieve 100% game completion and finish the game in Steel Soul mode."*
 
-- 7% only exists in **Act 3**: Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails. So 100% is only possible in Act 3.
-- That means the ending that awards it is **Sister of the Void**: beat **Lost Lace** at 100% without dying. The achievement pops on the completion screen after the credits.
+- It pops on the completion screen of an ending that rolls the credits, if the Steel Soul save is at 100% or more at that moment.
+- 7% only exists in **Act 3**: Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails. Before the expansion that meant 100% only in Act 3, so the ending was **Sister of the Void** (beat **Lost Lace**).
+- **Pharloom Bay** opens midway through Act 2 and adds 7%. So 100% is now possible before Act 3: everything outside Act 3 plus all seven Pharloom Bay items, then the **Weaver Queen** ending (bind Grand Mother Silk) awards Steel Heart, with nothing to spare. Going on to Act 3 and Lost Lace instead leaves 7% you can skip.
 - Get the curse cured (Witch Crest) before you fight Grand Mother Silk. A cursed Hornet can't heal or use tools. To reach Act 3 you must trap her with the Soul Snare (Snared Silk).
 
 ## How accurate is it?
 
-- **The percentage** uses the game's own formula, read from the game code of version 1.0.30000. On real saves from 0% to 100% it matched the game's stored percentage.
+- **The percentage** uses the game's own formula, read from the game code (version 1.0.30000, and again for 1.1.33339 with Pharloom Bay, which added the Seafarer upgrade). On real saves from 0% to 104% it matched the game's stored percentage.
+- **Pharloom Bay and reelbugs** come from the game's own data files: the item list, each reelbug's region, hint, lure, reward tier and fishing-spot odds. No mask shards or spool fragments were added: none of the 71 new rooms or shops has one.
 - **Shards and fragments**: each pickup is checked against the save's record of which rooms you collected it in.
 - **Where-to-find hints and guides** are written in our own words from the [Hollow Knight Wiki](https://hollowknight.wiki) and [PinDrop](https://pindrop.gg/hollow-knight-silksong). A few details may be off.
 - **"You can get this now"** only checks the movement abilities and the act your save has reached. Keys, rosaries and earlier wishes are listed in each guide but not checked.

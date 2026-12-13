@@ -1,4 +1,5 @@
-const TYPE_LABEL = { red: 'Red tool', blue: 'Blue tool', yellow: 'Yellow tool', skill: 'Silk skill' };
+const TYPE_LABEL = { red: 'Red tool', blue: 'Blue tool', yellow: 'Yellow tool', skill: 'Silk skill', crest: 'Crest' };
+const TIER_LABEL = ['Common', 'Uncommon', 'Rare'];
 const TYPE_GROUP = { skill: 'Silk skills', red: 'Red tools (attack)', blue: 'Blue tools (defence)', yellow: 'Yellow tools (exploration)' };
 const T = (keys, name, type, area, how, req, warn) => ({ name, type, area, how, req, warn, chk: ['tool', [].concat(keys)] });
 const MS = (room, area, how, req, warn) => ({ name: 'Mask Shard', source: 'world', room, area, how, req, warn, chk: ['scene', room, 'Heart Piece'] });
@@ -152,6 +153,23 @@ const DATA = {
     T('Sprintmaster', 'Silkspeed Anklets', 'yellow', 'Weavenest Cindril, Far Fields', 'Open the Needolin door in far-east Far Fields and sprint across every pressure plate without stopping.', 'Needolin, Swift Step'),
     T('Thief Charm', 'Thief’s Mark', 'yellow', 'Blasted Steps (Grindle’s hideout)', 'Buy from Grindle for 350.', 'Faydown Cloak'),
   ],
+  // Pharloom Bay (the free expansion in game version 1.1): 5 tools and the Seafarer Crest plus its upgrade,
+  // 1% each, so completion now goes up to 107%.
+  bay: [
+    { id: 'linecaster', name: 'Linecaster', type: 'red', chk: ['tool', ['Linecaster']] },
+    { id: 'saltpillo', name: 'Saltpillo', type: 'red', chk: ['tool', ['Dustpilo']] },
+    { id: 'salt_satchel', name: 'Salt Satchel', type: 'blue', chk: ['tool', ['Salt Satchel']] },
+    { id: 'deep_pearl', name: 'Deep Pearl', type: 'blue', chk: ['tool', ['Deep Pearl']] },
+    { id: 'trextant', name: 'Trextant', type: 'yellow', chk: ['tool', ['Treasure Tracker']] },
+    { id: 'seafarer', name: 'Seafarer Crest', type: 'crest', chk: ['crest', 'Seafarer'] },
+    { id: 'seafarer_v2', name: 'Seafarer Crest upgrade', type: 'crest', chk: ['flag', 'upgradedSeafarerCrest'] },
+  ],
+  // The 60 reelbugs you catch with the Linecaster and hand in at the reelbug board (tools/reelbugs-data.json,
+  // extracted from the game's own data: region, hint, lure, reward tier and fishing spots with their odds).
+  reelbugs: (typeof REELBUGS !== 'undefined' ? REELBUGS : []).map(r => ({
+    id: r.item, name: r.name, tier: r.tier, region: r.region, hint: r.hint, lure: r.lure, difficulty: r.difficulty,
+    spots: r.spots, chk: ['reelbug', r.item],
+  })),
   bosses: [
     { name: 'Moss Mother', area: 'Moss Grotto', act: 1, req: true, gives: 'First boss; opens the way out of Moss Grotto.', chk: ['flag', 'defeatedMossMother'] },
     { name: 'Bell Beast', area: 'The Marrow', act: 1, req: true, gives: 'Silk Heart 1 and the Bellways.', chk: ['flag', 'defeatedBellBeast'] },
@@ -185,6 +203,12 @@ const DATA = {
     { name: 'Shrine Guardian Seth', area: 'Shrine by the Grand Gate lift', act: 3, heart: 1, risk: 1, gives: 'Opens the way to Nyleth.', note: 'A normal fight: a death here ends the run. Skip Nyleth if you take the other three hearts.', chk: ['flag', 'defeatedSeth'] },
     { name: 'Nyleth', area: 'Grand Gate shrine, past Seth', act: 3, heart: 1, safe: 1, gives: 'Pollen Heart (Old Heart for the Everbloom).', note: 'Memory fight: losing does not end a Steel Soul run.', chk: ['flag', 'defeatedFlowerQueen'] },
     { name: 'Lost Lace', area: 'The Abyss (the Void)', act: 3, req: true, risk: 1, gives: 'Sister of the Void ending: the fight that awards Steel Heart.', note: 'Widely called the hardest fight, and a real death. Needs the Everbloom and no curse.', chk: ['bit', 'CompletedEndings', 8] },
+    { name: 'Dreadclaw', area: 'Kelp Caves, Pharloom Bay', dlc: 1, req: false, gives: 'Pirate captain of the kelp caves; leads on with the pirate story.', chk: ['flag', 'defeatedKelpPirateCrew'] },
+    { name: 'Abersham the Insatiable', area: 'The Pillars, Pharloom Bay', dlc: 1, req: false, gives: 'The giant gull hunted for the tavern.', chk: ['flag', 'defeatedBayGull'] },
+    { name: 'Plasmalax', area: 'Beneath the laboratory, Gamorga', dlc: 1, req: false, gives: 'The Seaswimmer (achievement Voyager). The save has no defeat flag, so the Seaswimmer tells.', chk: ['flag', 'UnlockedBaySubmersible'] },
+    { name: 'Blueblood raid', area: 'Pharloom Bay town', dlc: 1, req: false, gives: 'First fight with Captain Blueblood and his scourers; opens Meego’s Sea of Sorrow wish.', chk: ['flag', 'defeatedBayTownAssault'] },
+    { name: 'Captain Blueblood', area: 'Hatchery Rock', dlc: 1, req: false, gives: 'Final duel at the end of the Sea of Sorrow wish. Achievement Marauder.', chk: ['any', ['nonzero', 'bayPirateBossDefeated_posX'], ['flag', 'tavernMollusc_bluebloodDefeated']] },
+    { name: 'Plasmidia', area: 'Pharloom Bay', dlc: 1, req: false, gives: 'Achievement Daughter of the Depths.', chk: ['flag', 'defeatedBlueAngel'] },
   ],
 };
 
@@ -194,9 +218,9 @@ const ENDINGS = [
   { bit: 4, name: 'Snared Silk', act: 'Act 2', how: 'Defeat Grand Mother Silk and trap her with the Soul Snare.' },
   { bit: 8, name: 'Sister of the Void', act: 'Act 3', how: 'Defeat Lost Lace and free Pharloom.' },
 ];
-const ENDING_NOTE = 'Seven percent only exists in Act 3 (Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails), so 100% is only reachable in Act 3. Getting there means trapping Grand Mother Silk (Snared Silk). That makes Sister of the Void the ending that awards Steel Heart: beat Lost Lace at 100% without dying.';
+const ENDING_NOTE = 'Steel Heart pops on the completion screen of an ending that rolls the credits, if this Steel Soul save is at 100% or more. In the base game 7% only exists in Act 3 (Silk Soar, Shaman Crest, Everbloom, the last needle upgrade, four mask shards, Pin Badge and Pale Nails), so it meant beating Lost Lace (Sister of the Void). Pharloom Bay opens midway through Act 2 and adds 7%, so 100% is now possible before Act 3: everything outside Act 3 plus all seven Pharloom Bay items, and then the Weaver Queen ending awards it, with nothing to spare. Going on to Act 3 and Lost Lace leaves 7% you can skip.';
 
-// All 52 achievements (id as the game records it in shared.dat, name, description).
+// All 56 achievements (id as the game records it in shared.dat, name, description); the last 4 are Pharloom Bay's.
 const ACHIEVEMENTS = [
   ['STEEL_SOUL_FULL', 'Steel Heart', 'Achieve 100% game completion and finish the game in Steel Soul mode'],
   ['STEEL_SOUL', 'Steel Soul', 'Finish the game in Steel Soul mode'],
@@ -250,4 +274,8 @@ const ACHIEVEMENTS = [
   ['ENDING_D', 'Twisted Child', 'Defeat Grand Mother Silk while cursed'],
   ['ENDING_E', 'Sister of the Void', 'Defeat Lost Lace and free Pharloom'],
   ['HERALD_WISH', 'Passing of the Age', 'Grant the Herald’s wish and finish the game'],
+  ['BAY_DEFEAT_BLUEBLOOD', 'Marauder', 'Defeat Captain Blueblood'],
+  ['BAY_DEFEAT_ANGEL', 'Daughter of the Depths', 'Defeat Plasmidia'],
+  ['BAY_GET_SUB', 'Voyager', 'Acquire the Seaswimmer'],
+  ['BAY_GET_MEMENTO', 'Angler', 'Receive the Reeler’s Memento'],
 ].map(([id, name, desc]) => ({ id, name, desc }));

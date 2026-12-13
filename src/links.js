@@ -640,5 +640,297 @@ const LINKS = {
 "endings:Sister of the Void": {
 "wiki": "https://hollowknight.wiki/w/Endings_(Silksong)#Ending_4:_Sister_of_the_Void",
 "map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-abyss_12-restbench-171_76"
+},
+"bay:linecaster": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#How_to_Acquire",
+"map": "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116872"
+},
+"bay:trextant": {
+"wiki": "https://hollowknight.wiki/w/Trextant#How_to_Acquire",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649433"
+},
+"bay:salt_satchel": {
+"wiki": "https://hollowknight.wiki/w/Salt_Satchel#How_to_Acquire",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"bay:deep_pearl": {
+"wiki": "https://hollowknight.wiki/w/Deep_Pearl#How_to_Acquire",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"bay:saltpillo": {
+"wiki": "https://hollowknight.wiki/w/Saltpillo#How_to_Acquire",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649433"
+},
+"bay:seafarer": {
+"wiki": "https://hollowknight.wiki/w/Seafarer_Crest",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649792"
+},
+"bay:seafarer_v2": {
+"wiki": "https://hollowknight.wiki/w/Sea_of_Sorrow_(Wish)#Wish",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"bosses:Dreadclaw": {
+"wiki": "https://hollowknight.wiki/w/Dreadclaw",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"bosses:Abersham the Insatiable": {
+"wiki": "https://hollowknight.wiki/w/Abersham_the_Insatiable#In-game_Events",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649810"
+},
+"bosses:Captain Blueblood": {
+"wiki": "https://hollowknight.wiki/w/Captain_Blueblood",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649433"
+},
+"bosses:Plasmidia": {
+"wiki": "https://hollowknight.wiki/w/Plasmidia#Location",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"reelbugs:Reelbug Mosquito Spit Larva": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-tool-aqueduct_06-maggot-charm-1262_84"
+},
+"reelbugs:Reelbug Tar Slug": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-npc-dock_12-ballow-diving-bell-npc-254_548"
+},
+"reelbugs:Reelbug Bone Urchin": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-boss-bone_east_08_boss_golem"
+},
+"reelbugs:Reelbug Redleaf": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-lift-greymoor_03-hornet-cage-rect-lift-gr-276_146"
+},
+"reelbugs:Reelbug Greyrag": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-shop-greymoor_08-mapper-standguard-npc-305_58"
+},
+"reelbugs:Reelbug Seahorse": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Bone Worm Tiny": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-mask-shard-crawl_02-heart-piece-222_48"
+},
+"reelbugs:Reelbug Bone Basic": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-lift-bone_16-bone-carriage-989_129"
+},
+"reelbugs:Reelbug Moss": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-mask-shard-crawl_02-heart-piece-222_48"
+},
+"reelbugs:Reelbug Dragonfly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-rosary-tut_01-rosary-set-frayed-440_204"
+},
+"reelbugs:Reelbug Iceshard": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-peak_02-restbench-657_79"
+},
+"reelbugs:Reelbug Pondskater": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-shop-shellwood_01-mapper-standguard-npc-1150_78"
+},
+"reelbugs:Reelbug Stick Insect": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bellway-shellwood_19-door-fasttravelexit-585_63"
+},
+"reelbugs:Reelbug Scuttler": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-rosary-wisp_02-rosary-set-medium-1113_380"
+},
+"reelbugs:Reelbug Coralnut": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-relic-slab_12-weaver-totem-slab-bottom-985_275"
+},
+"reelbugs:Reelbug Swamp Worm": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-dust_10-restbench-1222_450"
+},
+"reelbugs:Reelbug Mosquito Larva": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-shop-shadow_23-mapper-sit-npc-356_79"
+},
+"reelbugs:Reelbug Cucumber": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Urchin": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Sea Crab": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Hermit Basic": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Sea Slug": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Spindle": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Prawn Baby": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Cauldron Bug": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-weaver-shrine-under_18-shrine-weaver-ability-264_132"
+},
+"reelbugs:Reelbug Redwing": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Gourd": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-tool-aqueduct_06-maggot-charm-1262_84"
+},
+"reelbugs:Reelbug Gold Spindle": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-tool-hang_09-craft-pickup-711_357"
+},
+"reelbugs:Reelbug Blue Prawn": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Chunky": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-rosary-greymoor_15-rosary-set-frayed-644_242"
+},
+"reelbugs:Reelbug Kelp Jelly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Worm": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Jelly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Deep Worm": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Bone Worm": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-npc-bone_09-citadel-library-npc-1303_100"
+},
+"reelbugs:Reelbug Rock": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-room_forge-restbench-585_319"
+},
+"reelbugs:Reelbug Iceflake": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-peak_02-restbench-657_79"
+},
+"reelbugs:Reelbug Kite": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bellway-shellwood_19-door-fasttravelexit-585_63"
+},
+"reelbugs:Reelbug Mucklip": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-dust_11-restbench-1110_28"
+},
+"reelbugs:Reelbug Muckbaby": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-mask-shard-shadow_13-heart-piece-3093_636"
+},
+"reelbugs:Reelbug Hermit Point": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Hermit Pod": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Red Crab": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Shardswimmer": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-weaver-shrine-under_18-shrine-weaver-ability-264_132"
+},
+"reelbugs:Reelbug Cloverleaf": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-spool-arborium_09-silk-spool-190_331"
+},
+"reelbugs:Reelbug White Flit": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Angel": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-tool-hang_09-craft-pickup-711_357"
+},
+"reelbugs:Reelbug Grand Jelly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Deep Fly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Rock Glow": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-npc-dock_12-ballow-diving-bell-npc-254_548"
+},
+"reelbugs:Reelbug Deep Jelly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Blue Tock": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Blue Jelly": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Grand Iceflake": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-mask-shard-peak_06-heart-piece-281_2263"
+},
+"reelbugs:Reelbug Sail": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-sprintmaster_cave-restbench-496_130"
+},
+"reelbugs:Reelbug Goldsack": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-shadow_18-restbench-611_107"
+},
+"reelbugs:Reelbug Flit": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Servitor": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-bench-weave_07-restbench-309_1057"
+},
+"reelbugs:Reelbug Long Kite": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-item-aqueduct_05-tool-metal-3269_177"
+},
+"reelbugs:Reelbug Wispcroak": {
+"wiki": "https://hollowknight.wiki/w/Linecaster#Reelbugs",
+"map": "https://pindrop.gg/hollow-knight-silksong/map?marker=ss-rosary-wisp_02-rosary-set-medium-1113_380"
+},
+"bosses:Plasmalax": {
+"wiki": "https://hollowknight.wiki/w/Plasmalax",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649598"
+},
+"bosses:Blueblood raid": {
+"wiki": "https://hollowknight.wiki/w/Captain_Blueblood",
+"map": "https://game8.co/games/Hollow-Knight-Silksong/archives/649433"
 }
 };
