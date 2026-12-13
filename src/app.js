@@ -496,7 +496,7 @@ function showTab(id, scroll) {
   if (!TABS.some(t => t.id === id)) return;
   state.tab = id;
   try { localStorage.setItem('shk-tab', id); } catch (e) {}
-  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed frame */ }
   document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
   document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
   updateCount();
