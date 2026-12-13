@@ -22,7 +22,7 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    Then open the numbered folder (your Steam account) and pick the slot.
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
-3. The page has tabs: **Next steps**, **By area**, **Shops**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing**, **Wishes**, **Fleas**, **Journal** and Achievements, each showing how many things are left. Start with **Next steps**. It reads your save and shows:
+3. The page has tabs: **Next steps**, **By area**, **Shops**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing**, **Wishes**, **Fleas**, **Journal**, **Void Masses** and Achievements, each showing how many things are left. On a wide screen they sit in a list down the left side, grouped into Plan, Completion and More. On a narrower screen they form a row you can slide (drag it, use the mouse wheel or the ‹ › arrows), and on a phone you can also swipe left or right across the page to change tab. Start with **Next steps**. It reads your save and shows:
    - **Since last time**: what you collected since you last opened this save here (with play time and completion before and after), and a log of earlier sessions. It is kept in your browser only.
    - the next step on the main route to Lost Lace (20 milestones),
    - the ability that would open the most items you're missing,
@@ -32,7 +32,8 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    - **Shops**: every must-buy item by merchant, with prices, what you can buy now, Act 3 sellers, and the rosaries you carry (rosary strings included).
    - **Search**: type a name, area or merchant and press **Enter** to jump straight to it (**/** starts a search anywhere).
    - **Wishes**: all 63 wishes from the game's own quest data, by wishwall (Bellhart, Songclave, Bone Bottom, Pharloom Bay), people you meet and courier runs. Taken wishes show how many of each thing you have (for example *12 / 25 Ragpelt*) and say when they are ready to hand in; rewards that count toward completion link to their item.
-   - **Journal**: all 265 Hunter’s Journal entries in the game’s own order with your kills against each entry’s count (*7 / 20 kills*), sortable by closest to complete, with progress toward Keen Hunter (Nuu’s wish, 100 entries) and True Hunter (every required entry, then the Hunter’s Memento).
+   - **Journal**: all 265 Hunter’s Journal entries in the game’s own order, each with its picture, the regions where it lives, and your kills against the entry’s count (*7 / 20 kills*). You can sort by closest to complete. It also shows progress toward Keen Hunter (Nuu’s wish, 100 entries) and True Hunter (every required entry, then the Hunter’s Memento). Entries that need a special encounter say so: **Garmond & Zaza** is recorded only by winning Garmond’s friendly duel on the roof above the Whispering Vaults in Act 2, and the tracker tells you when a save has missed it (in Act 3, or once the pair have settled in Songclave).
+   - **Void Masses**: all 47 Void Masses of Act 3 by region and room (45 in Steel Soul, where Styx’s nest is already gone), which ones your save has destroyed, which are still standing in rooms you have passed, and your progress toward the Dark Hearts wish (12) and the journal entry (8).
    - **Fleas**: all 30 fleas for The Lost Fleas (including Kratt, Vog and the Huge Flea), grouped by area with where to look and what you need, and the caravan's rewards at 5, 12, 22 and 30.
 4. Every item, boss and ending has:
    - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.
@@ -121,6 +122,8 @@ Steel Heart is *"Achieve 100% game completion and finish the game in Steel Soul 
   - Wiki links go to each page's "How to Acquire" or "Location" section, checked to exist with the wiki's API.
   - A future PinDrop update could move some markers.
 - **Dashed diamonds**: the save doesn't record that pickup on its own. The category total above it is still exact.
+- **Void Masses** come from the game’s own rooms (every room that holds one), and the save records each one as destroyed or still standing. They are grouped by the region the game’s map gives each room, with a few border rooms moved to match the wiki’s count per area. One or two may still sit under a neighbouring region.
+- **Journal places** come from scanning the game’s rooms for each creature. A creature listed in a room appears there or is fought there; the Memorium’s specimen halls show up for many creatures and are listed last. **Journal pictures** are loaded from the [Hollow Knight Wiki](https://hollowknight.wiki) when you are online.
 
 ## For developers
 

@@ -90,9 +90,15 @@
   <div class="slots" id="slots" hidden></div>
   <div class="banner" id="banner" hidden></div>
 
-  <main>
+  <main class="board">
+    <nav class="sidenav" id="sidenav" aria-label="Sections"></nav>
+    <div class="board-main">
     <div class="tools-bar">
-      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+      <div class="tabs-wrap">
+        <button class="tab-arrow prev" id="tabs-prev" type="button" aria-label="Show earlier tabs" hidden>‹</button>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+        <button class="tab-arrow next" id="tabs-next" type="button" aria-label="Show more tabs" hidden>›</button>
+      </div>
       <div class="seg" id="filter" role="group" aria-label="Show">
         <button type="button" data-f="missing" aria-pressed="true">To do</button>
         <button type="button" data-f="all" aria-pressed="false">Everything</button>
@@ -105,6 +111,7 @@
       <span class="count" id="count"></span>
     </div>
     <div id="ledger"></div>
+    </div>
   </main>
 
   <footer>

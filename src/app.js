@@ -18,6 +18,8 @@ function contextOf(save) {
     has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
     amount: n => (coll[n] && coll[n].Amount) || 0,
     deposited: n => !!(deposited[n] && deposited[n].IsDeposited),
+    // a persistent object in a room: true / false once the room was loaded with it, undefined before
+    boolOf: (scene, id) => { const e = bools.find(b => String(b.SceneName).toLowerCase() === scene && b.ID === id); return e ? e.Value === true : undefined; },
     scene: (scene, id) => {
       const re = new RegExp('^' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( \\(\\d+\\))?$');
       return bools.some(e => e.SceneName === scene && e.Value === true && re.test(e.ID));
@@ -168,10 +170,19 @@ function evaluate(save) {
   const perm1 = c.num('permadeathMode') === 1;
   const journalList = (typeof JOURNAL !== 'undefined' ? JOURNAL : []).map((r, i) => {
     const k = kills[r.key] || {}, n = Number(k.Kills) || 0;
-    return { key: 'journal:' + r.key, cat: 'journal', n: i + 1, name: r.name, need: r.kills, kills: n, status: n >= r.kills,
-      recorded: n > 0 || !!r.always, required: (r.req === 1 || (r.req === 2 && perm1)) && !r.always, steelOnly: r.req === 2, never: r.req === 0, always: !!r.always };
+    const e = { key: 'journal:' + r.key, cat: 'journal', n: i + 1, name: r.name, need: r.kills, kills: n, status: n >= r.kills,
+      recorded: n > 0 || !!r.always, required: (r.req === 1 || (r.req === 2 && perm1)) && !r.always, steelOnly: r.req === 2, never: r.req === 0, always: !!r.always,
+      img: r.img || '', places: r.places || [], more: r.more || 0, area: (r.places || []).join(', ') };
+    return JOURNAL_SPECIAL[r.key] ? Object.assign(e, JOURNAL_SPECIAL[r.key](c, e)) : e;
   });
   const journal = journalList.filter(e => e.kills > 0).length;   // Hunter's Journal entries recorded (Bugs of Pharloom counts these)
+  // Void Masses (Act 3): every one from the game's scenes; the save marks each room's mass once it was loaded, true when destroyed.
+  const act3 = c.flag('blackThreadWorld') || c.flag('act3_wokeUp');
+  const voids = (typeof VOIDS !== 'undefined' ? VOIDS : []).map(v => {
+    const r = c.boolOf(v.scene, v.id);   // Styx's nest is marked before Act 3 too, so "seen" only counts once Act 3 began
+    return withGate(c, { key: 'void:' + v.scene + ':' + v.id, cat: 'void', name: 'Void Mass', area: v.area, room: v.room, status: r === true,
+      seen: r !== undefined && act3, act3, styx: !!v.styx, absent: !!v.styx && perm1, warn: 'It fights back: a real fight in Steel Soul.', gateNeeds: ['act3'] });
+  });
   const wishes = (typeof WISHES !== 'undefined' ? WISHES : []).map(w => {
     const done = w.steps[w.steps.length - 1].some(k => c.quest(k));
     const taken = !done && w.steps.some(alt => alt.some(k => c.questOn(k)));
@@ -183,7 +194,7 @@ function evaluate(save) {
   const wishDone = Object.fromEntries(wishes.map(w => [w.name, w.status]));
   wishes.forEach(w => { w.afterMissing = (w.after || []).filter(n => !wishDone[n]); if (w.afterMissing.length) w.ready = false; });
   return {
-    c, cats, total, bosses, endingsBits, route, fleas, wishes, journal: journalList,
+    c, cats, total, bosses, endingsBits, route, fleas, wishes, journal: journalList, voids,
     stored: Number(c.pd.completionPercentage) || 0,
     perm: c.num('permadeathMode'),
     hours: c.num('playTime') / 3600,
@@ -296,7 +307,7 @@ const progress = { base: {}, rec: {}, sid: Date.now() };
 // open or closed state of a fold, by key, with a default when the user has not touched it
 const foldAttr = (key, dflt) => ` data-key="${key}"${state.open.has(key) || (dflt && !state.shut.has(key)) ? ' open' : ''}`;
 function snapOf(m) {
-  const got = [...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || [])].filter(i => i.status === true).map(i => i.key);
+  const got = [...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || []), ...(m.voids || [])].filter(i => i.status === true).map(i => i.key);
   // achievements as this save alone shows them: shared.dat is account-wide and would look like progress
   evalAchievements(m, null).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
   // A fingerprint: the game appends new tools, items and wishes to the end of these lists, so the first few names
@@ -357,7 +368,7 @@ function ago(t) {
 
 // Names for what was gained: items with their region when the name is shared (Mask Shard), bosses, achievements.
 function gainedList(m, keys, max) {
-  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || [])].map(i => [i.key, i]));
+  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || []), ...(m.journal || []), ...(m.voids || [])].map(i => [i.key, i]));
   const ach = new Map((m.ach || []).map(a => ['ach:' + a.id, a]));
   const shown = keys.slice(0, max).map(k => {
     const it = items.get(k), a = ach.get(k);
@@ -539,7 +550,9 @@ function searchIndex(m) {
   }
   (m.wishes || []).forEach(w => out.push({ kind: 'item', name: w.name, area: w.area || '', meta: `Wish · ${w.type}`, done: !!w.status, key: w.key, target: rowId(w), tab: 'wishes', extra: [w.todo, w.reward, w.from].join(' ') }));
   (m.fleas || []).forEach(f => out.push({ kind: 'item', name: f.named ? f.name : `Flea, ${f.area}`, area: f.area, meta: 'Flea', done: !!f.status, key: f.key, target: rowId(f), tab: 'fleas', extra: f.how }));
-  (m.journal || []).forEach(e => out.push({ kind: 'item', name: e.name, area: '', meta: `Journal · ${e.kills} / ${e.need} kills`, done: e.status, key: e.key, target: rowId(e), tab: 'journal', extra: 'hunter journal' }));
+  (m.journal || []).forEach(e => out.push({ kind: 'item', name: e.name, area: e.places[0] || '', meta: `Journal · ${e.kills} / ${e.need} kills`, done: e.status, key: e.key, target: rowId(e), tab: 'journal', extra: 'hunter journal' }));
+  (m.voids || []).filter(v => !v.absent).forEach(v => out.push({ kind: 'item', name: `Void Mass, ${v.area}`, area: v.area, meta: `Void Mass · ${v.room}${v.status ? '' : v.seen ? ' · still there' : ''}`, done: v.status, key: v.key, target: rowId(v), tab: 'void', extra: 'void mass abyss mass black thread core ' + v.room }));
+  out.push({ kind: 'section', name: 'Void Masses', target: 'void', tab: 'void', meta: 'Void Masses tab' });
   out.push({ kind: 'section', name: 'Wishes', target: 'wishes', tab: 'wishes', meta: 'Wishes tab' }, { kind: 'section', name: 'Fleas', target: 'fleas', tab: 'fleas', meta: 'Fleas tab' }, { kind: 'section', name: 'Hunter’s Journal', target: 'journal', tab: 'journal', meta: 'Journal tab' });
   for (const b of m.bosses) out.push({ kind: 'item', name: b.name, area: b.area || '', meta: b.dlc ? 'Pharloom Bay boss' : 'Boss',
     done: !!b.status, key: b.key, target: rowId(b), tab: b.dlc ? 'bay' : 'bosses', extra: b.gives || '' });
@@ -813,6 +826,7 @@ function areaList(m) {
   m.bosses.forEach(b => put(b, 'bosses'));
   (m.fleas || []).forEach(f => put(f, 'fleas'));
   (m.wishes || []).filter(w => w.area).forEach(w => put(w, 'wishes'));
+  (m.voids || []).filter(v => !v.absent).forEach(v => put(v, 'void'));
   const list = [...map.values()];
   list.forEach(a => {
     a.total = a.things.length;
@@ -827,7 +841,7 @@ function areaList(m) {
 function areaRow(t) {
   const kind = t.cat === 'bosses' ? 'Boss' : CAT_LABEL[t.cat];
   const it = { ...t.it, kindLabel: t.it.type || kind === t.it.name ? '' : kind };
-  const html = t.cat === 'bosses' ? bossRow(it) : t.cat === 'fleas' ? fleaRow(it) : t.cat === 'wishes' ? wishRow(it) : itemRow(it);
+  const html = t.cat === 'bosses' ? bossRow(it) : t.cat === 'fleas' ? fleaRow(it) : t.cat === 'wishes' ? wishRow(it) : t.cat === 'void' ? voidRow(it) : itemRow(it);
   return html.replace(' id="it-', ' id="ar-');              // the same row also lives in its own tab
 }
 
@@ -1131,11 +1145,16 @@ function journalRow(e) {
     + (e.steelOnly ? `<span class="chip req">${e.required ? 'needed in Steel Soul' : 'only needed in Steel Soul'}</span>` : '')
     + (e.always ? '<span class="chip">always in the journal</span>' : '');
   const left = Math.max(0, e.need - e.kills);
-  return `<li class="item jrow ${st}" id="${rowId(e)}">
+  return `<li class="item jrow ${st}${e.miss ? ' missed' : ''}" id="${rowId(e)}">
     <span class="mk" aria-label="${st}"></span>
-    <div><div class="nm">${esc(e.name)}${chips}</div>
+    <div class="jbody">${journalPic(e)}<div>
+      <div class="nm">${esc(e.name)}${chips}${e.miss ? '<span class="chip miss">missed</span>' : ''}</div>
+      ${journalPlaces(e)}
       <div class="jprog"><span class="bar"><i style="width:${Math.min(100, 100 * e.kills / e.need).toFixed(1)}%"></i></span>
-        <span><b>${e.kills}</b> / ${e.need} ${e.need === 1 ? 'kill' : 'kills'}${e.status ? ' · complete' : e.kills ? ` · ${left} to go` : ' · not recorded yet'}</span></div></div>
+        <span><b>${e.kills}</b> / ${e.need} ${e.need === 1 ? 'kill' : 'kills'}${e.status ? ' · complete' : e.kills ? ` · ${left} to go` : ' · not recorded yet'}</span></div>
+      ${e.how ? `<div class="how">${esc(e.how)}</div>` : ''}
+      ${e.miss ? `<div class="warn">${esc(e.miss)}</div>` : ''}
+      ${e.tip ? `<div class="gate ok">${esc(e.tip)}</div>` : ''}</div></div>
     <div class="where"><span class="jn">#${e.n}</span></div></li>`;
 }
 
@@ -1164,10 +1183,85 @@ function renderJournal(m) {
     ${sorted.length ? `<ul class="items">${sorted.map(journalRow).join('')}</ul>` : '<p class="empty">Every entry complete. Choose Everything to see them.</p>'}</section>`;
 }
 
+/* ---------- Hunter's Journal extras ---------- */
+// Entries the journal records only through one encounter rather than ordinary kills. Garmond & Zaza: the save gets
+// a kill only for winning Garmond's friendly duel on the roof above the Whispering Vaults (scene Library_09, which
+// checks metGarmond, garmondInLibrary, garmondLibraryOffered/Met/DefeatedHornet, garmondInEnclave and blackThreadWorld).
+// The pair stop offering it once they settle in Songclave (after the Threefold Melody and the Fine Pins wish) and in Act 3.
+const JOURNAL_SPECIAL = {
+  Garmond_Zaza: (c, e) => {
+    if (e.status) return { how: 'Recorded by winning Garmond’s friendly duel.' };
+    const act3 = c.flag('blackThreadWorld') || c.flag('act3_wokeUp');
+    const gone = act3 || c.flag('garmondInEnclave') || c.flag('garmondBlackThreadDefeated');
+    return {
+      how: 'Not a normal kill: this entry is recorded only by winning the friendly duel Garmond offers on the roof above the Whispering Vaults in Act 2 (open the roof shortcut to get there). Losing it costs nothing, even in Steel Soul.',
+      miss: gone ? (act3 ? 'Missed on this save: the duel is no longer offered in Act 3, so this entry can’t be recorded any more.'
+        : 'Missed on this save: Garmond and Zaza have settled in Songclave and no longer duel.') : '',
+      tip: gone ? '' : c.flag('garmondLibraryOffered') ? 'Garmond has offered the duel: go back up and win it.'
+        : !c.flag('metGarmond') ? 'Talk to Garmond whenever you meet him: if you never speak to him he may not wait for you on the roof.'
+        : 'Do it before getting the Threefold Melody and finishing the Fine Pins wish, after which they settle in Songclave.',
+    };
+  },
+  Garmond: (c, e) => ({ how: e.status ? 'Defeated in Act 3.' : 'Fought once in Act 3, for the wish Hero’s Call.' }),
+};
+const WIKI_IMG = 'https://cdn.wikimg.net/en/hkwiki/images/';
+function journalPic(e) {
+  if (!e.img) return '<span class="jpic none" aria-hidden="true"></span>';
+  const file = e.img.split('/').pop();
+  return `<img class="jpic" src="${WIKI_IMG}thumb/${esc(e.img)}/60px-${esc(file)}" srcset="${WIKI_IMG}${esc(e.img)} 2x" width="52" height="52" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'jpic none'}))">`;
+}
+function journalPlaces(e) {
+  if (!e.places.length) return '';
+  return `<div class="place sm jpl">${e.places.map(r => `<a class="pl-r" href="#areas" data-area="${esc(r)}" title="Everything in ${esc(r)}">${esc(r)}</a>`).join('')}${e.more ? `<span class="pl-d">+${e.more} more</span>` : ''}</div>`;
+}
+
+/* ---------- Void Masses ---------- */
+function voidRow(v) {
+  const st = v.status ? 'done' : v.absent ? 'unknown' : 'missing';
+  const chips = (v.styx ? `<span class="chip">${v.absent ? 'not in Steel Soul' : 'Styx’s nest'}</span>` : '') + (v.status || v.absent ? '' : dangerChip(v));
+  return `<li class="item ${st}" id="${rowId(v)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">Void Mass${chips}</div>
+      ${placeTag(v.area)}
+      ${v.status || v.absent ? '' : gateLine(v)}
+      <div class="how">${v.status ? 'Destroyed.' : v.absent ? 'Styx’s nest is already destroyed in Steel Soul, so this one never appears.'
+        : !v.act3 ? 'Appears in this room in Act 3.' : v.seen ? 'You have been in this room in Act 3 and it is still there.' : 'You have not been in this room since Act 3 began.'}</div></div>
+    <div class="where"><code title="Room name in the game files">${esc(v.room)}</code></div></li>`;
+}
+
+function renderVoid(m) {
+  const list = m.voids || [];
+  if (!list.length) return '';
+  const total = list.filter(v => !v.absent).length, done = list.filter(v => v.status).length;
+  const act3 = m.c.flag('act3_wokeUp') || m.c.flag('blackThreadWorld');
+  const je = (m.journal || []).find(e => e.key === 'journal:Black Thread Core');
+  const wish = (m.wishes || []).find(w => w.name === 'Dark Hearts');
+  const areas = [...new Set(list.map(v => v.area))];
+  const groups = areas.map(a => {
+    const all = list.filter(v => v.area === a && !v.absent);
+    const rows = list.filter(v => v.area === a && matches(v) && !(state.filter === 'missing' && v.absent))
+      .sort((x, y) => (x.status === true) - (y.status === true) || (y.seen - x.seen));
+    return rows.length ? `<h3 class="sub-h">${esc(a)}<span class="sub-n">${all.filter(v => v.status).length} / ${all.length}</span></h3>
+      <ul class="items">${rows.map(voidRow).join('')}</ul>` : '';
+  }).join('');
+  return `<section class="cat" id="void-list"><div class="cat-head"><h2>Void Masses</h2>
+      <span class="tally"><b>${done}</b> / ${total} destroyed</span></div>
+    <div class="fishhead"><div class="fh-num"><b>${done}</b><span>/ ${total} destroyed</span></div>
+      <div class="fh-bar"><div class="bar big"><i style="width:${(100 * done / Math.max(1, total)).toFixed(1)}%"></i></div>
+        <ul class="ms-list"><li class="ms${done >= 12 ? ' got' : ''}" style="left:${(100 * 12 / total).toFixed(1)}%"><span class="ms-dot"></span><span class="ms-l">12<span class="ms-t"><br>Dark Hearts</span></span></li></ul></div>
+      <div class="fh-stats">
+        <span class="fstat${wish && wish.status ? ' ok' : ''}">${wish && wish.status ? '✓' : '○'} Dark Hearts <i>${wish && wish.status ? 'wish granted (a Mask Shard)' : `destroy 12 for the Bellhart wish (a Mask Shard)${done >= 12 ? ': ready to hand in' : ''}`}</i></span>
+        ${je ? `<span class="fstat${je.status ? ' ok' : ''}">${je.status ? '✓' : '○'} Journal entry <i>${je.kills} / ${je.need} kills</i></span>` : ''}</div>
+      <p class="fwait">${act3 ? `${list.filter(v => !v.status && !v.absent && v.seen).length} you have already passed are still standing; ${list.filter(v => !v.seen && !v.absent).length} rooms you have not been in during Act 3.`
+        : 'Void Masses only appear in Act 3. This save is not there yet, so nothing can be destroyed now.'}</p></div>
+    <p class="cat-note">All ${list.length} Void Masses from the game’s own rooms${m.perm === 1 ? ' (45 in Steel Soul, where Styx’s nest is already gone)' : ''}, grouped by the region the game’s map puts each room in, so a few border rooms sit under a neighbour. They do not come back once destroyed.</p>
+    ${groups || '<p class="empty">All destroyed. Choose Everything to see them.</p>'}</section>`;
+}
+
 /* ---------- what to focus on next ---------- */
-const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12, fleas: 13, wishes: 14, journal: 15 };
+const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12, fleas: 13, wishes: 14, journal: 15, void: 16 };
 const CAT_LABEL = { abilities: 'Ability', bosses: 'Boss', crests: 'Crest', hearts: 'Silk Heart', needle: 'Needle', masks: 'Mask Shard',
-  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug', fleas: 'Flea', wishes: 'Wish', journal: 'Journal entry' };
+  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug', fleas: 'Flea', wishes: 'Wish', journal: 'Journal entry', void: 'Void Mass' };
 
 function focusLink(it, text) {
   return `<a class="jump" href="#${rowId(it)}" data-key="${esc(it.key)}">${esc(text || it.name)}</a>`;
@@ -1283,18 +1377,19 @@ function linkRow(it) {
 
 /* ---------- tabs ---------- */
 const TABS = [
-  { id: 'next', label: 'Next steps' },
-  { id: 'areas', label: 'By area' },
-  { id: 'shops', label: 'Shops' },
-  { id: 'collectibles', label: 'Collectibles', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
-  { id: 'tools', label: 'Tools', cats: ['tools'] },
-  { id: 'bosses', label: 'Bosses & endings' },
-  { id: 'bay', label: 'Pharloom Bay', cats: ['bay'] },
-  { id: 'fishing', label: 'Fishing' },
-  { id: 'wishes', label: 'Wishes' },
-  { id: 'fleas', label: 'Fleas' },
-  { id: 'journal', label: 'Journal' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'next', label: 'Next steps', group: 'Plan' },
+  { id: 'areas', label: 'By area', group: 'Plan' },
+  { id: 'shops', label: 'Shops', group: 'Plan' },
+  { id: 'collectibles', label: 'Collectibles', group: 'Completion', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
+  { id: 'tools', label: 'Tools', cats: ['tools'], group: 'Completion' },
+  { id: 'bosses', label: 'Bosses & endings', group: 'Completion' },
+  { id: 'bay', label: 'Pharloom Bay', cats: ['bay'], group: 'Completion' },
+  { id: 'fishing', label: 'Fishing', group: 'More' },
+  { id: 'wishes', label: 'Wishes', group: 'More' },
+  { id: 'fleas', label: 'Fleas', group: 'More' },
+  { id: 'journal', label: 'Journal', group: 'More' },
+  { id: 'void', label: 'Void Masses', group: 'More' },
+  { id: 'achievements', label: 'Achievements', group: 'More' },
 ];
 const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
 try { const t = (location.hash || '').slice(1) || localStorage.getItem('shk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
@@ -1310,6 +1405,7 @@ function showTab(id, scroll) {
   try { localStorage.setItem('shk-tab', id); } catch (e) {}
   try { if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed frame */ }
   document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#sidenav .side-tab').forEach(b => b.setAttribute('aria-current', b.dataset.tab === id ? 'page' : 'false'));
   document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
   updateCount();
   scrollTabIntoView();
@@ -1321,11 +1417,33 @@ function revealElement(el) {
   if (pane && pane.hidden) showTab(pane.dataset.tab);
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
+// The tab row slides: arrows at its ends when it overflows, the mouse wheel and a drag scroll it sideways.
+function tabArrows() {
+  const bar = $('#tabs');
+  if (!bar) return;
+  const more = bar.scrollWidth > bar.clientWidth + 2;
+  const atStart = bar.scrollLeft <= 2, atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2;
+  $('#tabs-prev').hidden = !more || atStart;
+  $('#tabs-next').hidden = !more || atEnd;
+  bar.classList.toggle('fade-l', more && !atStart);
+  bar.classList.toggle('fade-r', more && !atEnd);
+}
+// Go to the tab before or after the current one (swipes on phones).
+function stepTab(d) {
+  const i = TABS.findIndex(t => t.id === state.tab), n = TABS[i + d];
+  if (!n) return;
+  showTab(n.id);
+  const bar = $('.tools-bar');
+  if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+}
 // Keep the selected tab visible in the sideways-scrolling tab bar (phones).
 function scrollTabIntoView() {
   const bar = $('#tabs'), b = bar && bar.querySelector('.tab[aria-selected="true"]');
-  if (b && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth))
-    bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
+  if (b) {   // centre the open tab when it is out of view (on-screen boxes: the row sits inside the arrows' wrapper)
+    const br = bar.getBoundingClientRect(), r = b.getBoundingClientRect();
+    if (br.width && (r.left < br.left + 8 || r.right > br.right - 8)) bar.scrollTo({ left: bar.scrollLeft + (r.left + r.width / 2) - (br.left + br.width / 2), behavior: 'instant' });
+  }
+  tabArrows();
 }
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
@@ -1433,6 +1551,7 @@ function renderLedger(m) {
   add('wishes', renderWishes(m), (m.wishes || []).filter(w => !w.status).length);
   add('fleas', renderFleas(m), (m.fleas || []).filter(f => !f.status).length);
   add('journal', renderJournal(m), (m.journal || []).filter(e => e.required && !e.status).length);
+  add('void', renderVoid(m), (m.voids || []).filter(v => !v.status && !v.absent).length);
   add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
@@ -1447,6 +1566,16 @@ function renderLedger(m) {
   $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
   if (refocus) { const el = document.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
   $('#tabs').classList.toggle('searching', !!state.q);
+  // The same tabs as a list down the left on wide screens, in groups
+  let lastGroup = '';
+  $('#sidenav').innerHTML = TABS.map(t => {
+    const head = t.group && t.group !== lastGroup ? `<span class="side-h">${esc(t.group)}</span>` : '';
+    lastGroup = t.group || lastGroup;
+    return `${head}<button class="side-tab" type="button" data-tab="${t.id}" aria-current="${t.id === state.tab ? 'page' : 'false'}">
+      <span>${esc(t.label)}</span>${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`;
+  }).join('');
+  $('#sidenav').classList.toggle('searching', !!state.q);
+  tabArrows();
   updateCount();
   scrollTabIntoView();
 }
@@ -1910,7 +2039,47 @@ function init() {
     }
   });
   // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward, fishing rarity filter
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  let dragMoved = false;
+  $('#tabs').addEventListener('click', e => { if (dragMoved) { dragMoved = false; return; } const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  $('#sidenav').addEventListener('click', e => {
+    const b = e.target.closest('.side-tab');
+    if (!b) return;
+    showTab(b.dataset.tab);
+    const main = $('.board-main');
+    if (main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'start' });
+  });
+  // Slide the tab row: arrows, mouse wheel, and drag with the mouse (touch screens scroll it natively)
+  const tabsEl = $('#tabs');
+  $('#tabs-prev').addEventListener('click', () => tabsEl.scrollBy({ left: -tabsEl.clientWidth * 0.7, behavior: 'smooth' }));
+  $('#tabs-next').addEventListener('click', () => tabsEl.scrollBy({ left: tabsEl.clientWidth * 0.7, behavior: 'smooth' }));
+  tabsEl.addEventListener('scroll', tabArrows, { passive: true });
+  window.addEventListener('resize', tabArrows);
+  tabsEl.addEventListener('wheel', e => {
+    if (tabsEl.scrollWidth <= tabsEl.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    tabsEl.scrollBy({ left: e.deltaY, behavior: 'instant' });
+  }, { passive: false });
+  let drag = null;
+  tabsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, left: tabsEl.scrollLeft }; });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) { dragMoved = true; tabsEl.classList.add('dragging'); }
+    if (dragMoved) tabsEl.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => { if (drag) { drag = null; tabsEl.classList.remove('dragging'); setTimeout(() => { dragMoved = false; }, 0); } });
+  // Swipe left or right on the page (touch screens) for the next or previous tab
+  let touch = null;
+  $('#ledger').addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    touch = e.touches.length === 1 && !e.target.closest('input, textarea, select, .tabs, .track, pre, .scroll') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+  }, { passive: true });
+  $('#ledger').addEventListener('touchend', e => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+    if (Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy) && Date.now() - touch.at < 700) stepTab(dx < 0 ? 1 : -1);
+    touch = null;
+  }, { passive: true });
   document.addEventListener('click', e => {
     const gt = e.target.closest('[data-goto]');
     if (gt) {

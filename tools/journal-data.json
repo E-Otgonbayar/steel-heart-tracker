@@ -5,420 +5,753 @@
 "kills": 25,
 "type": 0,
 "req": 1,
-"always": 1
+"always": 1,
+"img": "9/92/HJ_Mossgrub.png",
+"places": [
+"Moss Grotto",
+"Memorium",
+"Weavenest Atla"
+]
 },
 {
 "key": "MossBone Crawler Fat",
 "name": "Massive Mossgrub",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/60/HJ_Massive_Mossgrub.png",
+"places": [
+"Memorium"
+]
 },
 {
 "key": "MossBone Fly",
 "name": "Mossmir",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a6/HJ_Mossmir.png",
+"places": [
+"Moss Grotto",
+"Memorium",
+"Weavenest Atla"
+]
 },
 {
 "key": "Mossbone Mother",
 "name": "Moss Mother",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fe/HJ_Moss_Mother.png",
+"places": [
+"Moss Grotto",
+"Weavenest Atla"
+]
 },
 {
 "key": "Aspid Collector",
 "name": "Aknid",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/36/HJ_Aknid.png",
+"places": [
+"Bone Bottom",
+"Moss Grotto",
+"Bonegrave",
+"Wormways"
+],
+"more": 1
 },
 {
 "key": "Bone Goomba",
 "name": "Skull Scuttler",
 "kills": 35,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/32/HJ_Skull_Scuttler.png",
+"places": [
+"The Marrow",
+"Deep Docks",
+"Bone Bottom",
+"Far Fields"
+],
+"more": 1
 },
 {
 "key": "Bone Goomba Bounce Fly",
 "name": "Skullwing",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b3/HJ_Skullwing.png",
+"places": [
+"Deep Docks",
+"Weavenest Atla"
+]
 },
 {
 "key": "Bone Goomba Large",
 "name": "Skull Brute",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/ab/HJ_Skull_Brute.png",
+"places": [
+"The Marrow",
+"Far Fields",
+"Memorium"
+]
 },
 {
 "key": "Skull King",
 "name": "Skull Tyrant",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/3d/HJ_Skull_Tyrant.png",
+"places": [
+"The Marrow",
+"Bone Bottom"
+]
 },
 {
 "key": "Bone Crawler",
 "name": "Kilik",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d7/HJ_Kilik.png",
+"places": [
+"The Marrow",
+"Hunter’s March",
+"Memorium"
+]
 },
 {
 "key": "Bone Flyer",
 "name": "Beastfly",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b7/HJ_Beastfly.png",
+"places": [
+"Far Fields",
+"The Marrow",
+"Hunter’s March",
+"Deep Docks"
+],
+"more": 1
 },
 {
 "key": "Bone Flyer Giant",
 "name": "Savage Beastfly",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4a/HJ_Savage_Beastfly.png",
+"places": [
+"Hunter’s March",
+"Far Fields"
+]
 },
 {
 "key": "Bone Circler",
 "name": "Caranid",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e9/HJ_Caranid.png",
+"places": [
+"The Marrow",
+"Far Fields",
+"Deep Docks",
+"Hunter’s March"
+],
+"more": 2
 },
 {
 "key": "Bone Circler Vicious",
 "name": "Vicious Caranid",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0e/HJ_Vicious_Caranid.png",
+"places": [
+"Far Fields",
+"Deep Docks",
+"Hunter’s March",
+"Memorium"
+]
 },
 {
 "key": "Bone Hopper",
 "name": "Hardbone Hopper",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/78/HJ_Hardbone_Hopper.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Bone Hopper Giant",
 "name": "Hardbone Elder",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/66/HJ_Hardbone_Elder.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Bone Spitter",
 "name": "Tarmite",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a1/HJ_Tarmite.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Bone Roller",
 "name": "Mawling",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/16/HJ_Mawling.png",
+"places": [
+"Moss Grotto",
+"Weavenest Atla",
+"Memorium"
+]
 },
 {
 "key": "Bone Thumper",
 "name": "Marrowmaw",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/53/HJ_Marrowmaw.png",
+"places": [
+"Moss Grotto",
+"Weavenest Atla",
+"Memorium"
+]
 },
 {
 "key": "Spine Floater",
 "name": "Hoker",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/55/HJ_Hoker.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Rock Roller",
 "name": "Flintbeetle",
 "kills": 3,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "d/d0/HJ_Flintbeetle.png",
+"places": [
+"The Marrow",
+"Bone Bottom"
+]
 },
 {
 "key": "Rhino",
 "name": "Rhinogrund",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1a/HJ_Rhinogrund.png",
+"places": [
+"Far Fields",
+"Memorium"
+]
 },
 {
 "key": "Crypt Worm",
 "name": "Gromling",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a6/HJ_Gromling.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Bone Worm",
 "name": "Grom",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b0/HJ_Grom.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Bone Beast",
 "name": "Bell Beast",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ef/HJ_Bell_Beast.png",
+"places": [
+"The Marrow"
+]
 },
 {
 "key": "Pilgrim 03",
 "name": "Pilgrim Groveller",
 "kills": 35,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c0/HJ_Pilgrim_Groveller.png",
+"places": [
+"Bone Bottom",
+"The Marrow",
+"Bonegrave",
+"Far Fields"
+],
+"more": 3
 },
 {
 "key": "Pilgrim 01",
 "name": "Pilgrim Pouncer",
 "kills": 35,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4f/HJ_Pilgrim_Pouncer.png",
+"places": [
+"Bone Bottom",
+"The Marrow",
+"Bonegrave",
+"Far Fields"
+],
+"more": 3
 },
 {
 "key": "Pilgrim 04",
 "name": "Pilgrim Hornfly",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b6/HJ_Pilgrim_Hornfly.png",
+"places": [
+"Bonegrave",
+"Shellwood",
+"Far Fields",
+"Wormways"
+],
+"more": 1
 },
 {
 "key": "Pilgrim 02",
 "name": "Pilgrim Hulk",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/8e/HJ_Pilgrim_Hulk.png",
+"places": [
+"Far Fields",
+"Bonegrave",
+"Deep Docks",
+"Shellwood"
+]
 },
 {
 "key": "Pilgrim Bell Thrower",
 "name": "Pilgrim Bellbearer",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/8f/HJ_Pilgrim_Bellbearer.png",
+"places": [
+"Bonegrave",
+"Blasted Steps",
+"Greymoor",
+"Shellwood"
+]
 },
 {
 "key": "Pilgrim Fly",
 "name": "Winged Pilgrim",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/50/HJ_Winged_Pilgrim.png",
+"places": [
+"The Marrow",
+"Bonegrave",
+"Blasted Steps",
+"Bone Bottom"
+],
+"more": 4
 },
 {
 "key": "Pilgrim 05",
 "name": "Elder Pilgrim",
 "kills": 5,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6c/HJ_Elder_Pilgrim.png",
+"places": [
+"The Marrow",
+"Bonegrave",
+"Blasted Steps",
+"Greymoor"
+],
+"more": 1
 },
 {
 "key": "Pilgrim Bellthrower Fly",
 "name": "Winged Pilgrim Bellbearer",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/32/HJ_Winged_Pilgrim_Bellbearer.png",
+"places": [
+"Blasted Steps",
+"Wormways",
+"Greymoor",
+"Shellwood"
+]
 },
 {
 "key": "Pilgrim Hiker",
 "name": "Pilgrim Hiker",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/7f/HJ_Pilgrim_Hiker.png",
+"places": [
+"Blasted Steps"
+]
 },
 {
 "key": "Pilgrim StaffWielder",
 "name": "Pilgrim Guide",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b6/HJ_Pilgrim_Guide.png",
+"places": [
+"Bonegrave",
+"Greymoor",
+"The Marrow",
+"Shellwood"
+]
 },
 {
 "key": "Pilgrim Moss Spitter",
 "name": "Overgrown Pilgrim",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/26/HJ_Overgrown_Pilgrim.png",
+"places": [
+"Bone Bottom",
+"Bonegrave",
+"Wormways"
+]
 },
 {
 "key": "Rosary Pilgrim",
 "name": "Covetous Pilgrim",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ee/HJ_Covetous_Pilgrim.png",
+"places": [
+"Bonegrave",
+"Bilewater",
+"Shellwood"
+]
 },
 {
 "key": "Rosary Thief",
 "name": "Snitchfly",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c5/HJ_Snitchfly.png",
+"places": [
+"Far Fields",
+"Bone Bottom",
+"Blasted Steps",
+"High Halls"
+],
+"more": 3
 },
 {
 "key": "Tar Slug",
 "name": "Lavalug",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f5/HJ_Lavalug.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Tar Slug Huge",
 "name": "Lavalarga",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a4/HJ_Lavalarga.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Dock Worker",
 "name": "Smelt Shoveller",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/aa/HJ_Smelt_Shoveller.png",
+"places": [
+"Deep Docks",
+"Far Fields",
+"The Marrow"
+]
 },
 {
 "key": "Dock Flyer",
 "name": "Flintstone Flyer",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fb/HJ_Flintstone_Flyer.png",
+"places": [
+"Deep Docks",
+"The Marrow",
+"Far Fields"
+]
 },
 {
 "key": "Dock Bomber",
 "name": "Flintflame Flyer",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/03/HJ_Flintflame_Flyer.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Shield Dock Worker",
 "name": "Smokerock Sifter",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b6/HJ_Smokerock_Sifter.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Dock Charger",
 "name": "Deep Diver",
 "kills": 5,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/ce/HJ_Deep_Diver.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Dock Guard Thrower",
 "name": "Forebrothers Signis & Gron",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f3/HJ_Forebrothers_Signis_%26_Gron.png",
+"places": [
+"Deep Docks"
+]
 },
 {
 "key": "Small Crab",
 "name": "Cragglite",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/ae/HJ_Cragglite.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Roof Crab",
 "name": "Craggler",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c0/HJ_Craggler.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Fields Flock Flyers",
 "name": "Brushflit",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/70/HJ_Brushflit.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Fields Goomba",
 "name": "Fertid",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d2/HJ_Fertid.png",
+"places": [
+"Far Fields",
+"Deep Docks"
+]
 },
 {
 "key": "Fields Flyer",
 "name": "Flapping Fertid",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d3/HJ_Flapping_Fertid.png",
+"places": [
+"Far Fields",
+"Deep Docks"
+]
 },
 {
 "key": "Song Golem",
 "name": "Fourth Chorus",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bc/HJ_Fourth_Chorus.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Bone Hunter Tiny",
 "name": "Skarrlid",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fe/HJ_Skarrlid.png",
+"places": [
+"Hunter’s March",
+"Far Fields"
+]
 },
 {
 "key": "Bone Hunter Buzzer",
 "name": "Skarrwing",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e3/HJ_Skarrwing.png",
+"places": [
+"Hunter’s March",
+"Far Fields"
+]
 },
 {
 "key": "Bone Hunter Child",
 "name": "Skarr Scout",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ec/HJ_Skarr_Scout.png",
+"places": [
+"Far Fields",
+"Hunter’s March",
+"Deep Docks"
+]
 },
 {
 "key": "Bone Hunter",
 "name": "Skarr Stalker",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1a/HJ_Skarr_Stalker.png",
+"places": [
+"Hunter’s March",
+"Far Fields",
+"Deep Docks"
+]
 },
 {
 "key": "Bone Hunter Fly",
 "name": "Spear Skarr",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1f/HJ_Spear_Skarr.png",
+"places": [
+"Hunter’s March",
+"Far Fields",
+"The Marrow",
+"Deep Docks"
+]
 },
 {
 "key": "Bone Hunter Throw",
 "name": "Skarrgard",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1b/HJ_Skarrgard.png",
+"places": [
+"Hunter’s March",
+"Far Fields"
+]
 },
 {
 "key": "Bone Hunter Trapper",
 "name": "Gurr the Outcast",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/02/HJ_Gurr_the_Outcast.png",
+"places": [
+"Far Fields"
+]
 },
 {
 "key": "Bone Hunter Chief",
 "name": "Last Claw",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/2b/HJ_Last_Claw.png",
+"places": [
+"Hunter’s March"
+]
 },
 {
 "key": "Hunter Queen",
@@ -431,6 +764,10 @@
 "Bone Hunter Child",
 "Bone Hunter",
 "Bone Hunter Fly"
+],
+"img": "2/2d/HJ_Skarrsinger_Karmelita.png",
+"places": [
+"Hunter’s March"
 ]
 },
 {
@@ -438,63 +775,103 @@
 "name": "Mite",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a2/HJ_Mite.png",
+"places": [
+"Greymoor",
+"Sinner’s Road",
+"Hunter’s March"
+]
 },
 {
 "key": "Mitefly",
 "name": "Fluttermite",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d7/HJ_Fluttermite.png",
+"places": [
+"Greymoor",
+"Hunter’s March"
+]
 },
 {
 "key": "Gnat Giant",
 "name": "Mitemother",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f3/HJ_Mitemother.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Farmer Catcher",
 "name": "Dreg Catcher",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/ff/HJ_Dreg_Catcher.png",
+"places": [
+"Greymoor",
+"Wisp Thicket"
+]
 },
 {
 "key": "Farmer Scissors",
 "name": "Silk Snipper",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/dc/HJ_Silk_Snipper.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Farmer Centipede",
 "name": "Thread Raker",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f5/HJ_Thread_Raker.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Vampire Gnat",
 "name": "Moorwing",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/55/HJ_Moorwing.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Wisp",
 "name": "Wisp",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/eb/HJ_Wisp.png",
+"places": [
+"Wisp Thicket"
+]
 },
 {
 "key": "Farmer Wisp",
 "name": "Burning Bug",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6b/HJ_Burning_Bug.png",
+"places": [
+"Wisp Thicket"
+]
 },
 {
 "key": "Wisp Pyre Effigy",
@@ -505,6 +882,10 @@
 "others": [
 "Wisp",
 "Farmer Wisp"
+],
+"img": "c/c1/HJ_Father_of_the_Flame.png",
+"places": [
+"Bellhart"
 ]
 },
 {
@@ -512,42 +893,66 @@
 "name": "Craw",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bd/HJ_Craw.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crowman",
 "name": "Tallcraw",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/26/HJ_Tallcraw.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crowman Dagger",
 "name": "Squatcraw",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/da/HJ_Squatcraw.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crowman Juror Tiny",
 "name": "Craw Juror",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ed/HJ_Craw_Juror.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crowman Juror",
 "name": "Tallcraw Juror",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0e/HJ_Tallcraw_Juror.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crowman Dagger Juror",
 "name": "Squatcraw Juror",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ef/HJ_Squatcraw_Juror.png",
+"places": [
+"Greymoor"
+]
 },
 {
 "key": "Crawfather",
@@ -559,6 +964,10 @@
 "Crowman Juror Tiny",
 "Crowman Juror",
 "Crowman Dagger Juror"
+],
+"img": "0/03/HJ_Crawfather.png",
+"places": [
+"Greymoor"
 ]
 },
 {
@@ -566,56 +975,93 @@
 "name": "Muckmaggot",
 "kills": 80,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e5/HJ_Muckmaggot.png",
+"places": [
+"Bilewater",
+"Pharloom Bay",
+"Drowned Depths",
+"Shellwood"
+],
+"more": 25
 },
 {
 "key": "Dustroach Pollywog",
 "name": "Slubberlug",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/2b/HJ_Slubberlug.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Dustroach",
 "name": "Muckroach",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/8d/HJ_Muckroach.png",
+"places": [
+"Sinner’s Road"
+]
 },
 {
 "key": "Bloat Roach",
 "name": "Bloatroach",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/66/HJ_Bloatroach.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Roachfeeder Short",
 "name": "Roachcatcher",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/94/HJ_Roachcatcher.png",
+"places": [
+"Greymoor",
+"Sinner’s Road"
+]
 },
 {
 "key": "Roachfeeder Tall",
 "name": "Roachfeeder",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/88/HJ_Roachfeeder.png",
+"places": [
+"Sinner’s Road"
+]
 },
 {
 "key": "Roachkeeper",
 "name": "Roachkeeper",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/2e/HJ_Roachkeeper.png",
+"places": [
+"Sinner’s Road"
+]
 },
 {
 "key": "Roachkeeper Chef Tiny",
 "name": "Roachserver",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e0/HJ_Roachserver.png",
+"places": [
+"Sinner’s Road"
+]
 },
 {
 "key": "Roachkeeper Chef",
@@ -625,6 +1071,10 @@
 "req": 1,
 "others": [
 "Roachkeeper Chef Tiny"
+],
+"img": "9/94/HJ_Disgraced_Chef_Lugoli.png",
+"places": [
+"Sinner’s Road"
 ]
 },
 {
@@ -632,357 +1082,586 @@
 "name": "Wraith",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/eb/HJ_Wraith.png",
+"places": [
+"Sinner’s Road"
+]
 },
 {
 "key": "Swamp Drifter",
 "name": "Mothleaf Lagnia",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/51/HJ_Mothleaf_Lagnia.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Swamp Goomba",
 "name": "Miremite",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/15/HJ_Miremite.png",
+"places": [
+"Bilewater",
+"Pharloom Bay"
+]
 },
 {
 "key": "Swamp Mosquito",
 "name": "Swamp Squit",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f5/HJ_Swamp_Squit.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Swamp Mosquito Skinny",
 "name": "Spit Squit",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/81/HJ_Spit_Squit.png",
+"places": [
+"Putrified Ducts"
+]
 },
 {
 "key": "Swamp Muckman",
 "name": "Stilkin",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a5/HJ_Stilkin.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Swamp Muckman Tall",
 "name": "Stilkin Trapper",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/44/HJ_Stilkin_Trapper.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Swamp Shaman",
 "name": "Groal the Great",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/3d/HJ_Groal_the_Great.png",
+"places": [
+"Bilewater"
+]
 },
 {
 "key": "Swamp Barnacle",
 "name": "Barnak",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/50/HJ_Barnak.png",
+"places": [
+"Putrified Ducts"
+]
 },
 {
 "key": "Swamp Ductsucker",
 "name": "Ductsucker",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4f/HJ_Ductsucker.png",
+"places": [
+"Putrified Ducts"
+]
 },
 {
 "key": "Pond Skater",
 "name": "Pond Skipper",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/06/HJ_Pond_Skipper.png",
+"places": [
+"Shellwood",
+"Memorium"
+]
 },
 {
 "key": "Pilgrim Fisher",
 "name": "Pondcatcher",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a2/HJ_Pondcatcher.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Shellwood Gnat",
 "name": "Shellwood Gnat",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e8/HJ_Shellwood_Gnat.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Shellwood Wasp",
 "name": "Wood Wasp",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5a/HJ_Wood_Wasp.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Stick Insect",
 "name": "Splinter",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/61/HJ_Splinter.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Stick Insect Charger",
 "name": "Splinterhorn",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/91/HJ_Splinterhorn.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Stick Insect Flyer",
 "name": "Splinterbark",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/00/HJ_Splinterbark.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Splinter Queen",
 "name": "Sister Splinter",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5b/HJ_Sister_Splinter.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Flower Drifter",
 "name": "Phacia",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/57/HJ_Phacia.png",
+"places": [
+"Shellwood",
+"Memorium"
+]
 },
 {
 "key": "Bloom Shooter",
 "name": "Pollenica",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/dc/HJ_Pollenica.png",
+"places": [
+"Shellwood",
+"Memorium"
+]
 },
 {
 "key": "Bloom Puncher",
 "name": "Gahlia",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c1/HJ_Gahlia.png",
+"places": [
+"Shellwood",
+"Memorium"
+]
 },
 {
 "key": "Seth",
 "name": "Shrine Guardian Seth",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e0/HJ_Shrine_Guardian_Seth.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Flower Queen",
 "name": "Nyleth",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/90/HJ_Nyleth.png",
+"places": [
+"Shellwood"
+]
 },
 {
 "key": "Bell Goomba",
 "name": "Furm",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fe/HJ_Furm.png",
+"places": [
+"Bellhart",
+"Wisp Thicket"
+]
 },
 {
 "key": "Bell Fly",
 "name": "Winged Furm",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/18/HJ_Winged_Furm.png",
+"places": [
+"Bellhart"
+]
 },
 {
 "key": "Blade Spider",
 "name": "Pharlid",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/2b/HJ_Pharlid.png",
+"places": [
+"Blasted Steps",
+"Whispering Vaults",
+"Putrified Ducts",
+"Verdania"
+],
+"more": 3
 },
 {
 "key": "Blade Spider Hang",
 "name": "Pharlid Diver",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a0/HJ_Pharlid_Diver.png",
+"places": [
+"Whispering Vaults",
+"Putrified Ducts",
+"Verdania",
+"The Cradle"
+],
+"more": 2
 },
 {
 "key": "Shell Fossil Mimic",
 "name": "Shardillard",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f4/HJ_Shardillard.png",
+"places": [
+"The Marrow",
+"Far Fields",
+"Sands of Karak",
+"Wormways"
+],
+"more": 1
 },
 {
 "key": "Sand Centipede",
 "name": "Sandcarver",
 "kills": 40,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/7f/HJ_Sandcarver.png",
+"places": [
+"Blasted Steps",
+"Sands of Karak",
+"Greymoor"
+]
 },
 {
 "key": "Coral Judge Child",
 "name": "Squirrm",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/8e/HJ_Squirrm.png",
+"places": [
+"Blasted Steps"
+]
 },
 {
 "key": "Coral Judge",
 "name": "Judge",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/cd/HJ_Judge.png",
+"places": [
+"Blasted Steps"
+]
 },
 {
 "key": "Last Judge",
 "name": "Last Judge",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c0/HJ_Last_Judge.png",
+"places": [
+"Blasted Steps"
+]
 },
 {
 "key": "Coral Spike Goomba",
 "name": "Coral Furm",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/14/HJ_Coral_Furm.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Conch Shooter",
 "name": "Driznit",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/57/HJ_Driznit.png",
+"places": [
+"Blasted Steps",
+"Sands of Karak",
+"Memorium"
+]
 },
 {
 "key": "Coral Conch Shooter Heavy",
 "name": "Driznarga",
 "kills": 14,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/94/HJ_Driznarga.png",
+"places": [
+"Sands of Karak",
+"Blasted Steps",
+"Memorium"
+]
 },
 {
 "key": "Coral Conch Stabber",
 "name": "Pokenabbin",
 "kills": 16,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/37/HJ_Pokenabbin.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Conch Driller",
 "name": "Conchfly",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1e/HJ_Conchfly.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Conch Driller Giant",
 "name": "Great Conchfly",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bc/HJ_Great_Conchfly.png",
+"places": [
+"Blasted Steps",
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Goombas",
 "name": "Crustcrawler",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a2/HJ_Crustcrawler.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Goomba Large",
 "name": "Crustcrag",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1b/HJ_Crustcrag.png",
+"places": [
+"Memorium"
+]
 },
 {
 "key": "Coral Swimmer Fat",
 "name": "Kai",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a7/HJ_Kai.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Poke Swimmer",
 "name": "Spinebeak Kai",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b0/HJ_Spinebeak_Kai.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Spike Swimmer",
 "name": "Steelspine Kai",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9b/HJ_Steelspine_Kai.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Swimmer Small",
 "name": "Yuma",
 "kills": 16,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ec/HJ_Yuma.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Big Jellyfish",
 "name": "Yumama",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/66/HJ_Yumama.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Warrior",
 "name": "Karaka",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/20/HJ_Karaka.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Flyer",
 "name": "Kakri",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ea/HJ_Kakri.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Flyer Throw",
 "name": "Yago",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ea/HJ_Yago.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Brawler",
 "name": "Karak Gor",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bd/HJ_Karak_Gor.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Hunter",
 "name": "Alita",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4b/HJ_Alita.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral Bubble Brute",
 "name": "Corrcrust Karaka",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e7/HJ_Corrcrust_Karaka.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Coral King",
@@ -1003,6 +1682,10 @@
 "Spike Swimmer",
 "Coral Goombas",
 "Coral Big Jellyfish"
+],
+"img": "4/42/HJ_Crust_King_Khann.png",
+"places": [
+"Sands of Karak"
 ]
 },
 {
@@ -1010,217 +1693,375 @@
 "name": "Watcher at the Edge",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bf/HJ_Watcher_at_the_Edge.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Zap Core Enemy",
 "name": "Voltvyrm",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/db/HJ_Voltvyrm.png",
+"places": [
+"Sands of Karak"
+]
 },
 {
 "key": "Citadel Bat",
 "name": "Drapefly",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f5/HJ_Drapefly.png",
+"places": [
+"Whispering Vaults",
+"High Halls",
+"Underworks",
+"Choral Chambers"
+],
+"more": 4
 },
 {
 "key": "Citadel Bat Large",
 "name": "Drapelord",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/11/HJ_Drapelord.png",
+"places": [
+"Whispering Vaults",
+"Memorium"
+]
 },
 {
 "key": "Mite Heavy",
 "name": "Drapemite",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/df/HJ_Drapemite.png",
+"places": [
+"Whispering Vaults",
+"Underworks",
+"Cogwork Core",
+"The Slab"
+],
+"more": 2
 },
 {
 "key": "Understore Mite Giant",
 "name": "Giant Drapemite",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/08/HJ_Giant_Drapemite.png",
+"places": [
+"High Halls",
+"Whispering Vaults",
+"Whiteward"
+]
 },
 {
 "key": "Understore Small",
 "name": "Underworker",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a4/HJ_Underworker.png",
+"places": [
+"Underworks",
+"Cogwork Core"
+]
 },
 {
 "key": "Pilgrim 03 Understore",
 "name": "Underscrub",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b7/HJ_Underscrub.png",
+"places": [
+"Underworks"
+]
 },
 {
 "key": "Pilgrim Staff Understore",
 "name": "Undersweep",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/71/HJ_Undersweep.png",
+"places": [
+"Underworks"
+]
 },
 {
 "key": "Understore Poker",
 "name": "Underpoke",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/84/HJ_Underpoke.png",
+"places": [
+"Underworks",
+"Cogwork Core"
+]
 },
 {
 "key": "Understore Thrower",
 "name": "Underloft",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d0/HJ_Underloft.png",
+"places": [
+"Underworks",
+"Cogwork Core"
+]
 },
 {
 "key": "Understore Heavy",
 "name": "Undercrank",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6a/HJ_Undercrank.png",
+"places": [
+"Underworks",
+"Cogwork Core"
+]
 },
 {
 "key": "Song Pilgrim 01",
 "name": "Envoy",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/7f/HJ_Envoy.png",
+"places": [
+"Choral Chambers",
+"High Halls"
+]
 },
 {
 "key": "Pilgrim 01 Song",
 "name": "Choir Pouncer",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/18/HJ_Choir_Pouncer.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"Cogwork Core"
+]
 },
 {
 "key": "Pilgrim 02 Song",
 "name": "Choir Hornhead",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/02/HJ_Choir_Hornhead.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"Cogwork Core"
+]
 },
 {
 "key": "Pilgrim 03 Song",
 "name": "Choir Bellbearer",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/16/HJ_Choir_Bellbearer.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"High Halls"
+]
 },
 {
 "key": "Pilgrim 04 Song",
 "name": "Choir Flyer",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c1/HJ_Choir_Flyer.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"Cogwork Core"
+]
 },
 {
 "key": "Pilgrim Stomper Song",
 "name": "Choir Elder",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b8/HJ_Choir_Elder.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults"
+]
 },
 {
 "key": "Song Pilgrim 03",
 "name": "Choristor",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/3a/HJ_Choristor.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"High Halls",
+"The Slab"
+]
 },
 {
 "key": "Song Reed",
 "name": "Reed",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b8/HJ_Reed.png",
+"places": [
+"Choral Chambers",
+"Whispering Vaults",
+"High Halls",
+"The Slab"
+]
 },
 {
 "key": "Song Reed Grand",
 "name": "Grand Reed",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/cc/HJ_Grand_Reed.png",
+"places": [
+"High Halls",
+"Choral Chambers"
+]
 },
 {
 "key": "Song Heavy Sentry",
 "name": "Choir Clapper",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bf/HJ_Choir_Clapper.png",
+"places": [
+"High Halls"
+]
 },
 {
 "key": "Song Handmaiden",
 "name": "Clawmaiden",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/20/HJ_Clawmaiden.png",
+"places": [
+"High Halls",
+"Choral Chambers"
+]
 },
 {
 "key": "Arborium Keeper",
 "name": "Memoria",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/92/HJ_Memoria.png",
+"places": [
+"Memorium"
+]
 },
 {
 "key": "Song Administrator",
 "name": "Minister",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/87/HJ_Minister.png",
+"places": [
+"High Halls"
+]
 },
 {
 "key": "Song Pilgrim Maestro",
 "name": "Maestro",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/73/HJ_Maestro.png",
+"places": [
+"High Halls"
+]
 },
 {
 "key": "Song Knight",
 "name": "Second Sentinel",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/56/HJ_Second_Sentinel.png",
+"places": [
+"Choral Chambers",
+"High Halls"
+]
 },
 {
 "key": "Song Threaded Husk",
 "name": "Dreg Husk",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/10/HJ_Dreg_Husk.png",
+"places": [
+"Whiteward"
+]
 },
 {
 "key": "Song Threaded Husk Spin",
 "name": "Dregwheel",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bd/HJ_Dregwheel.png",
+"places": [
+"Whiteward"
+]
 },
 {
 "key": "Song Pilgrim 02",
 "name": "Surgeon",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/44/HJ_Surgeon.png",
+"places": [
+"Whiteward"
+]
 },
 {
 "key": "Song Creeper",
 "name": "Mortician",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0a/HJ_Mortician.png",
+"places": [
+"Whiteward"
+]
 },
 {
 "key": "Conductor Boss",
@@ -1231,6 +2072,10 @@
 "others": [
 "Song Threaded Husk",
 "Song Threaded Husk Spin"
+],
+"img": "e/e9/HJ_The_Unravelled.png",
+"places": [
+"Whiteward"
 ]
 },
 {
@@ -1238,105 +2083,166 @@
 "name": "Cogwork Underfly",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/09/HJ_Cogwork_Underfly.png",
+"places": [
+"Underworks"
+]
 },
 {
 "key": "Understore Automaton EX",
 "name": "Cogwork Hauler",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6f/HJ_Cogwork_Hauler.png",
+"places": [
+"Underworks"
+]
 },
 {
 "key": "Song Automaton Goomba",
 "name": "Cogwork Crawler",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f2/HJ_Cogwork_Crawler.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Automaton Fly",
 "name": "Cogworker",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/75/HJ_Cogworker.png",
+"places": [
+"Cogwork Core",
+"Choral Chambers"
+]
 },
 {
 "key": "Song Automaton Fly Spike",
 "name": "Cogwork Spine",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/76/HJ_Cogwork_Spine.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Automaton 01",
 "name": "Cogwork Choirbug",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/91/HJ_Cogwork_Choirbug.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Automaton 02",
 "name": "Cogwork Cleanser",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4a/HJ_Cogwork_Cleanser.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Automaton Shield",
 "name": "Cogwork Defender",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/77/HJ_Cogwork_Defender.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Automaton Ball",
 "name": "Cogwork Clapper",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/91/HJ_Cogwork_Clapper.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Clockwork Dancer",
 "name": "Cogwork Dancers",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/66/HJ_Cogwork_Dancers.png",
+"places": [
+"Cogwork Core"
+]
 },
 {
 "key": "Song Scholar Acolyte",
 "name": "Vaultborn",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/10/HJ_Vaultborn.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Lightbearer",
 "name": "Lampbearer",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d5/HJ_Lampbearer.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Scrollkeeper",
 "name": "Scrollreader",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6c/HJ_Scrollreader.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Scholar",
 "name": "Vaultkeeper",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/76/HJ_Vaultkeeper.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Trobbio",
 "name": "Trobbio",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "c/c1/HJ_Trobbio.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Tormented Trobbio",
@@ -1346,6 +2252,10 @@
 "req": 1,
 "others": [
 "Trobbio"
+],
+"img": "3/3e/HJ_Tormented_Trobbio.png",
+"places": [
+"Whispering Vaults"
 ]
 },
 {
@@ -1353,42 +2263,69 @@
 "name": "Penitent",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5d/HJ_Penitent.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Slab Prisoner Fly New",
 "name": "Puny Penitent",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bb/HJ_Puny_Penitent.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Slab Fly Small Fresh",
 "name": "Freshfly",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a7/HJ_Freshfly.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Slab Fly Small",
 "name": "Scabfly",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/78/HJ_Scabfly.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Slab Fly Mid",
 "name": "Guardfly",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/1f/HJ_Guardfly.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Slab Fly Large",
 "name": "Wardenfly",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4c/HJ_Wardenfly.png",
+"places": [
+"The Slab",
+"Far Fields",
+"Greymoor",
+"Bilewater"
+]
 },
 {
 "key": "Slab Fly Broodmother",
@@ -1398,6 +2335,10 @@
 "req": 1,
 "others": [
 "Slab Fly Small Fresh"
+],
+"img": "d/d4/HJ_Broodmother.png",
+"places": [
+"The Slab"
 ]
 },
 {
@@ -1405,161 +2346,297 @@
 "name": "Driftlin",
 "kills": 20,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/64/HJ_Driftlin.png",
+"places": [
+"Mount Fay",
+"The Slab"
+]
 },
 {
 "key": "Crystal Drifter",
 "name": "Mnemonid",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9c/HJ_Mnemonid.png",
+"places": [
+"Mount Fay"
+]
 },
 {
 "key": "Crystal Drifter Giant",
 "name": "Mnemonord",
 "kills": 3,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/31/HJ_Mnemonord.png",
+"places": [
+"Mount Fay"
+]
 },
 {
 "key": "Weaver Servitor",
 "name": "Servitor Ignim",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fd/HJ_Servitor_Ignim.png",
+"places": [
+"Weavenest Atla",
+"Bilewater"
+]
 },
 {
 "key": "Weaver Servitor Large",
 "name": "Servitor Boran",
 "kills": 5,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5e/HJ_Servitor_Boran.png",
+"places": [
+"Mount Fay"
+]
 },
 {
 "key": "Prawn",
 "name": "Squib",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a6/HJ_Squib.png",
+"places": [
+"Pharloom Bay",
+"Scourer’s Fort",
+"Clambite Cove",
+"Sharpshoal Reef"
+],
+"more": 2
 },
 {
 "key": "Squid",
 "name": "Kuttler",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/97/HJ_Kuttler.png",
+"places": [
+"Pharloom Bay",
+"Scourer’s Fort",
+"Twin Isles",
+"Saltbreak Manor"
+]
 },
 {
 "key": "Saltspore",
 "name": "Saltspore",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0a/HJ_Saltspore.png",
+"places": [
+"Pharloom Bay",
+"Scourer’s Fort",
+"Sharpshoal Reef",
+"Twin Isles"
+],
+"more": 1
 },
 {
 "key": "Gull Small",
 "name": "Groll",
 "kills": 25,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b2/HJ_Groll.png",
+"places": [
+"Scourer’s Fort",
+"Gamorga",
+"Pharloom Bay",
+"Clambite Cove"
+],
+"more": 3
 },
 {
 "key": "Gull Mid",
 "name": "Heavy Groll",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0c/HJ_Heavy_Groll.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Clambite Cove",
+"Gamorga"
+],
+"more": 3
 },
 {
 "key": "Gull Boss",
 "name": "Abersham the Insatiable",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a1/HJ_Abersham_the_Insatiable.png",
+"places": [
+"Gamorga"
+]
 },
 {
 "key": "Clam Air",
 "name": "Gust Clam",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4b/HJ_Gust_Clam.png",
+"places": [
+"Clambite Cove"
+]
 },
 {
 "key": "Clam Goomba",
 "name": "Clambeast",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/13/HJ_Clambeast.png",
+"places": [
+"Drowned Depths",
+"Clambite Cove"
+]
 },
 {
 "key": "Flying Reelbug",
 "name": "Flinnskipper",
 "kills": 40,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a7/HJ_Flinnskipper.png",
+"places": [
+"Pharloom Bay"
+]
 },
 {
 "key": "Catcher",
 "name": "Hook Hermit",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/31/HJ_Hook_Hermit.png",
+"places": [
+"Sharpshoal Reef",
+"Pharloom Bay"
+]
 },
 {
 "key": "Catcher Long",
 "name": "Harpoon Hermit",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/fa/HJ_Harpoon_Hermit.png",
+"places": [
+"Sharpshoal Reef",
+"Pharloom Bay"
+]
 },
 {
 "key": "Catcher Fly",
 "name": "Winged Hermit",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/76/HJ_Winged_Hermit.png",
+"places": [
+"Sharpshoal Reef",
+"Pharloom Bay"
+]
 },
 {
 "key": "Pirate Hookshot",
 "name": "Scourer Hookswain",
 "kills": 32,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9d/HJ_Scourer_Hookswain.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Drowned Depths",
+"Gamorga"
+]
 },
 {
 "key": "Pirate Hookfly",
 "name": "Scourer Rigfly",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/aa/HJ_Scourer_Rigfly.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Drowned Depths",
+"Gamorga"
+],
+"more": 1
 },
 {
 "key": "Pirate Fly",
 "name": "Scourer Cannoneer",
 "kills": 32,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/7d/HJ_Scourer_Cannoneer.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Drowned Depths",
+"Gamorga"
+],
+"more": 2
 },
 {
 "key": "Pirate Cannonball",
 "name": "Scourer Breacher",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f4/HJ_Scourer_Breacher.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Gamorga",
+"Sharpshoal Reef"
+]
 },
 {
 "key": "Pirate Crab",
 "name": "Scourer Pinchclaw",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5e/HJ_Scourer_Pinchclaw.png",
+"places": [
+"Scourer’s Fort",
+"Pharloom Bay",
+"Gamorga",
+"Drowned Depths"
+],
+"more": 1
 },
 {
 "key": "Pirate Huge",
 "name": "Scourer Bosun",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/97/HJ_Scourer_Bosun.png",
+"places": [
+"Gamorga",
+"Scourer’s Fort"
+]
 },
 {
 "key": "Pirate Boss",
@@ -1574,6 +2651,10 @@
 "Pirate Cannonball",
 "Pirate Crab",
 "Pirate Huge"
+],
+"img": "4/46/HJ_Captain_Blueblood.png",
+"places": [
+"Hatchery Rock"
 ]
 },
 {
@@ -1581,161 +2662,255 @@
 "name": "Greensquib",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/2d/HJ_Greensquib.png",
+"places": [
+"Drowned Depths"
+]
 },
 {
 "key": "Jelly Tiny",
 "name": "Laola",
 "kills": 40,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/eb/HJ_Laola.png",
+"places": [
+"Drowned Depths"
+]
 },
 {
 "key": "Jelly Giant",
 "name": "Laomuu",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f4/HJ_Laomuu.png",
+"places": [
+"Drowned Depths"
+]
 },
 {
 "key": "Pirate Boss Kelp",
 "name": "Dreadclaw",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9f/HJ_Dreadclaw.png",
+"places": [
+"Drowned Depths"
+]
 },
 {
 "key": "Lifeblood Fly",
 "name": "Winged Lifeseed",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/3c/HJ_Winged_Lifeseed.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Bone Worm BlueBlood",
 "name": "Plasmid",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/85/HJ_Plasmid.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Bone Worm BlueTurret",
 "name": "Plasmidas",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/bd/HJ_Plasmidas.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Woodtock Small",
 "name": "Creeping Tokk",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/4e/HJ_Creeping_Tokk.png",
+"places": [
+"Gamorga"
+]
 },
 {
 "key": "Woodtock Large",
 "name": "Stalking Tokk",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/ba/HJ_Stalking_Tokk.png",
+"places": [
+"Gamorga"
+]
 },
 {
 "key": "Squid Blueblood",
 "name": "Plasmified Kuttler",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/e6/HJ_Plasmified_Kuttler.png",
+"places": [
+"Gamorga"
+]
 },
 {
 "key": "Blue Assistant",
 "name": "Plasmified Zango",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "4/48/HJ_Plasmified_Zango.png",
+"places": [
+"Wormways",
+"Greymoor"
+]
 },
 {
 "key": "Blueblood Whale",
 "name": "Plasmalax",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0e/HJ_Plasmalax.png",
+"places": [
+"Gamorga"
+]
 },
 {
 "key": "Blueblood Angel",
 "name": "Plasmidia",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/59/HJ_Plasmidia.png",
+"places": [
+"Wormways"
+]
 },
 {
 "key": "Lilypad Fly",
 "name": "Leaf Glider",
 "kills": 12,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "3/34/HJ_Leaf_Glider.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Grass Goomba",
 "name": "Leaf Roller",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d3/HJ_Leaf_Roller.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Hornet Dragonfly",
 "name": "Pendra",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "e/ef/HJ_Pendra.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Dragonfly Large",
 "name": "Pendragor",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/10/HJ_Pendragor.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Lilypad Trap",
 "name": "Nuphar",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "5/5f/HJ_Nuphar.png",
+"places": [
+"Verdania",
+"Memorium"
+]
 },
 {
 "key": "Cloverstag",
 "name": "Cloverstag",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b0/HJ_Cloverstag.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Cloverstag White",
 "name": "Palestag",
 "kills": 1,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "0/09/HJ_Palestag.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Grasshopper Child",
 "name": "Kindanir",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/7c/HJ_Kindanir.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Grasshopper Slasher",
 "name": "Verdanir",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/00/HJ_Verdanir.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Grasshopper Fly",
 "name": "Escalion",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/21/HJ_Escalion.png",
+"places": [
+"Verdania"
+]
 },
 {
 "key": "Clover Dancer",
@@ -1753,6 +2928,10 @@
 "Dragonfly Large",
 "Lilypad Fly",
 "Lilypad Trap"
+],
+"img": "c/c7/HJ_Clover_Dancers.png",
+"places": [
+"Verdania"
 ]
 },
 {
@@ -1760,133 +2939,216 @@
 "name": "Shadow Creeper",
 "kills": 16,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/94/HJ_SS_Shadow_Creeper.png",
+"places": [
+"The Abyss",
+"Deep Docks"
+]
 },
 {
 "key": "Abyss Crawler Large",
 "name": "Shadow Charger",
 "kills": 6,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "2/22/HJ_Shadow_Charger.png",
+"places": [
+"The Abyss"
+]
 },
 {
 "key": "Gloomfly",
 "name": "Gloomsac",
 "kills": 15,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "a/a3/HJ_Gloomsac.png",
+"places": [
+"The Abyss"
+]
 },
 {
 "key": "Gloom Beast",
 "name": "Gargant Gloom",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d5/HJ_Gargant_Gloom.png",
+"places": [
+"The Abyss"
+]
 },
 {
 "key": "Void Tendrils",
 "name": "Void Tendrils",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b3/HJ_SS_Void_Tendrils.png",
+"places": [
+"The Abyss"
+]
 },
 {
 "key": "Black Thread Core",
 "name": "Void Mass",
 "kills": 8,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "6/6b/HJ_Void_Mass.png",
+"places": [
+"Shellwood",
+"Choral Chambers",
+"Greymoor",
+"Far Fields"
+],
+"more": 12
 },
 {
 "key": "Abyss Mass",
 "name": "Summoned Saviour",
 "kills": 1,
 "type": 0,
-"req": 2
+"req": 2,
+"img": "9/9c/HJ_Summoned_Saviour.png",
+"places": [
+"The Marrow"
+]
 },
 {
 "key": "White Palace Fly",
 "name": "Wingmould",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "8/8c/HJ_SS_Wingmould.png",
+"places": [
+"Moss Grotto"
+]
 },
 {
 "key": "Centipede Trap",
 "name": "Garpid",
 "kills": 30,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/b3/HJ_Garpid.png",
+"places": [
+"The Cradle"
+]
 },
 {
 "key": "Spike Lazy Flyer",
 "name": "Imoba",
 "kills": 4,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9d/HJ_Imoba.png",
+"places": [
+"The Cradle"
+]
 },
 {
 "key": "Surface Scuttler",
 "name": "Skrill",
 "kills": 10,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "d/d8/HJ_Skrill.png",
+"places": []
 },
 {
 "key": "Giant Centipede",
 "name": "Bell Eater",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "7/77/HJ_Bell_Eater.png",
+"places": [
+"Bellhart"
+]
 },
 {
 "key": "Giant Flea",
 "name": "Huge Flea",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/01/HJ_Huge_Flea.png",
+"places": [
+"Memorium"
+]
 },
 {
 "key": "Shakra",
 "name": "Shakra",
 "kills": 1,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "7/7f/HJ_Shakra.png",
+"places": [
+"Bone Bottom",
+"Hunter’s March",
+"Bellhart",
+"Far Fields"
+],
+"more": 5
 },
 {
 "key": "Garmond_Zaza",
 "name": "Garmond & Zaza",
 "kills": 1,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "5/5f/HJ_Garmond_%26_Zaza.png",
+"places": [
+"Whispering Vaults"
+]
 },
 {
 "key": "Garmond",
 "name": "Lost Garmond",
 "kills": 1,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "f/fa/HJ_Lost_Garmond.png",
+"places": [
+"Blasted Steps"
+]
 },
 {
 "key": "Pinstress Boss",
 "name": "Pinstress",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "1/12/HJ_Pinstress.png",
+"places": [
+"Mount Fay"
+]
 },
 {
 "key": "Spinner Boss",
 "name": "Widow",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "b/ba/HJ_Widow.png",
+"places": [
+"Bellhart"
+]
 },
 {
 "key": "First Weaver",
 "name": "First Sinner",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "0/0b/HJ_First_Sinner.png",
+"places": [
+"The Slab"
+]
 },
 {
 "key": "Phantom",
@@ -1896,6 +3158,10 @@
 "req": 1,
 "others": [
 "Wraith"
+],
+"img": "a/a4/HJ_Phantom.png",
+"places": [
+"Choral Chambers"
 ]
 },
 {
@@ -1903,20 +3169,33 @@
 "name": "Lace",
 "kills": 2,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "9/9a/HJ_Lace.png",
+"places": [
+"Far Fields",
+"The Cradle"
+]
 },
 {
 "key": "Silk Boss",
 "name": "Grand Mother Silk",
 "kills": 1,
 "type": 0,
-"req": 1
+"req": 1,
+"img": "f/f8/HJ_Grand_Mother_Silk.png",
+"places": [
+"The Cradle"
+]
 },
 {
 "key": "Lost Lace",
 "name": "Lost Lace",
 "kills": 1,
 "type": 0,
-"req": 0
+"req": 0,
+"img": "f/f1/HJ_Lost_Lace.png",
+"places": [
+"The Abyss"
+]
 }
 ]

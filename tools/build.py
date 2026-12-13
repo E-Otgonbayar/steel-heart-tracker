@@ -15,7 +15,7 @@ guides = read('guides.js')
 reelbugs = 'const REELBUGS = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'reelbugs-data.json'), encoding='utf-8')),
                                         ensure_ascii=False, separators=(',', ':')) + ';\n'
 # Wishes (from the game's quest assets) and the 30 fleas (save flags), with descriptions written for this tracker.
-for _n, _f in (('WISHES', 'wishes-data.json'), ('FLEAS', 'fleas-data.json'), ('JOURNAL', 'journal-data.json')):
+for _n, _f in (('WISHES', 'wishes-data.json'), ('FLEAS', 'fleas-data.json'), ('JOURNAL', 'journal-data.json'), ('VOIDS', 'voidmass-data.json')):
     reelbugs += f'const {_n} = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', _f), encoding='utf-8')),
                                               ensure_ascii=False, separators=(',', ':')) + ';\n'
 demo = json.loads(read('demo-save.json'))
