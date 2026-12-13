@@ -202,7 +202,7 @@ section.cat { padding-top: 30px; scroll-margin-top: 120px; }
 .sub-n { font-weight: 400; margin-left: 6px; font-variant-numeric: tabular-nums; }
 
 ul.items { list-style: none; margin: 0; padding: 0; }
-.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 230px); gap: 4px 16px; padding: 15px 10px; margin: 0 -10px;
+.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 200px); gap: 4px 16px; padding: 15px 10px; margin: 0 -10px;
   border-bottom: 1px solid var(--line); align-items: start; border-radius: 8px; }
 .item:hover { background: color-mix(in srgb, var(--panel) 70%, transparent); }
 .item .mk { width: 12px; height: 12px; transform: rotate(45deg); margin: 7px 0 0 3px; border: 2px solid var(--muted); }
@@ -210,11 +210,22 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .item.unknown .mk { border-style: dashed; }
 .item.done > div { opacity: .62; }
 .item .nm { font-weight: 600; font-size: 16px; line-height: 1.35; }
+/* Places read like labels on the game's map: region in the title face with a red pin, the exact spot after it. */
+.place { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 5px; }
+.place::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; margin-right: -2px; background: var(--thread);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pl-r { font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--ink); }
+.pl-d { font-size: 14px; color: var(--muted); }
+.place.sm { margin-top: 1px; column-gap: 6px; }
+.place.sm::before { width: 10px; height: 13px; }
+.place.sm .pl-r { font-size: 16px; }
+.place.sm .pl-d { font-size: 13px; }
+ul.ready .place { flex-basis: 100%; }
 .item .how { font-size: 15px; color: var(--muted); margin-top: 3px; max-width: 70ch; }
 .item .req { font-size: 13px; color: var(--steel); margin-top: 4px; }
 .item .warn { font-size: 13px; color: var(--thread); margin-top: 4px; }
 .item .where { font-size: 14px; text-align: right; color: var(--muted); }
-.item .where code { display: inline-block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.item .where code { display: inline-block; margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; line-height: 1.5; }
 .chip.red { color: var(--thread); border-color: var(--thread); }
@@ -308,14 +319,16 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
 .fstat i { font-style: normal; color: var(--muted); font-size: 13px; }
 .fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--brass-soft); font-size: 14px; }
 .fishguide { display: grid; gap: 4px; margin-top: 10px; }
-.fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; }
+.fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; }
+.fgrid.spots .fcard h3::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; background: var(--thread); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fgrid.spots .fcard h3 .fcount { margin-left: auto; }
 .fgrid.spots .fcount { font-family: var(--body); font-size: 13px; font-weight: 600; }
 .fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .fishlist-head .sub-h { margin: 0; font-size: 15px; color: var(--ink); }
 ul.spots { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
 ul.spots li { padding: 2px 0; }
 ul.spots b { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; color: var(--thread); }
-ul.spots .sa { color: var(--muted); margin-right: 4px; }
+ul.spots .sa { font-family: var(--display); font-size: 16px; color: var(--ink); margin-right: 4px; }
 
 /* ---------- toasts, footer ---------- */
 .item.fresh { animation: freshGlow 2.4s ease-out 2; }
@@ -5906,6 +5919,35 @@ function guideBlock(it) {
     </div></details>`;
 }
 
+// Places: shown like a map label, region first ("Far Fields") and the exact spot after it ("Skull Cave").
+const REGIONS = ['Moss Grotto', 'Bone Bottom', 'Bonegrave', 'The Marrow', 'Deep Docks', 'Far Fields', 'Wormways', 'Greymoor', 'Craw Lake',
+  'Shellwood', 'Bellhart', 'Blasted Steps', 'Sinner’s Road', 'Hunter’s March', 'Bilewater', 'The Slab', 'Mount Fay', 'Choral Chambers',
+  'Underworks', 'Cogwork Core', 'High Halls', 'Whiteward', 'Songclave', 'Whispering Vaults', 'Memorium', 'Grand Gate', 'The Cradle',
+  'Putrified Ducts', 'Wisp Thicket', 'Sands of Karak', 'The Abyss', 'Verdania', 'Pharloom Bay', 'Twin Isles', 'Clambite Cove',
+  'Sharpshoal Reef', 'Drowned Depths', 'Saltbreak Manor', 'Scourer’s Fort', 'Hatchery Rock', 'Gamorga'];
+const normPlace = x => x.replace(/[’']/g, "'").toLowerCase();
+const REGION_SET = new Set(REGIONS.map(normPlace));
+const isRegion = x => REGION_SET.has(normPlace(x.trim()));
+
+function splitPlace(str) {
+  const s = String(str || '').trim();
+  if (!s) return null;
+  const m = s.match(/^([^(,;]+?)\s*\(([^)]*)\)\s*[,;]?\s*(.*)$/);              // "Region (spot), more"
+  if (m) return [m[1], [m[2], m[3]].filter(Boolean).join(', ')];
+  const parts = s.split(/\s*[,;]\s*/);
+  if (parts.length === 2 && isRegion(parts[1]) && !isRegion(parts[0])) return [parts[1], parts[0]];   // "Spot, Region"
+  if (parts.length > 1 && parts.every(isRegion)) return [s, ''];                // a list of regions
+  const pre = REGIONS.find(r => normPlace(s).startsWith(normPlace(r) + ' '));   // "Region wishwall"
+  if (pre) return [s.slice(0, pre.length), s.slice(pre.length).trim()];
+  return parts.length > 1 ? [parts[0], parts.slice(1).join(', ')] : [s, ''];
+}
+
+function placeTag(str, small) {
+  const p = splitPlace(str);
+  if (!p) return '';
+  return `<div class="place${small ? ' sm' : ''}"><span class="pl-r">${esc(p[0])}</span>${p[1] ? `<span class="pl-d">${esc(p[1])}</span>` : ''}</div>`;
+}
+
 function itemRow(it) {
   const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
   const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
@@ -5915,16 +5957,18 @@ function itemRow(it) {
     + (it.safe ? '<span class="chip blue">safe to lose</span>' : '')
     + (it.dlc ? '<span class="chip dlc">Pharloom Bay</span>' : '');
   if (it.cat === 'reelbugs') return reelbugRow(it, st);
+  const actOnly = /^Act \d$/.test(it.area || '');
   return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
     <span class="mk" aria-label="${st}"></span>
-    <div><div class="nm">${esc(it.name)}${chip}${src}</div>
+    <div><div class="nm">${esc(it.name)}${chip}${src}${actOnly ? `<span class="chip">${esc(it.area)}</span>` : ''}</div>
+      ${actOnly ? '' : placeTag(it.area)}
       ${gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
       ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
       ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}
       ${guideBlock(it)}</div>
-    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
+    <div class="where">${it.room ? `<code title="Room name in the game files">${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
 }
 
 // A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
@@ -5941,13 +5985,14 @@ function reelbugRow(it, st) {
   return `<li class="item ${st}" id="${rowId(it)}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
+      ${placeTag(it.area || it.region)}
       ${caught ? '<div class="gate ready">Caught: hand it in to Saltservant Scratch in Saltbreak Manor</div>' : gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${spots ? `<ul class="spots">${spots}</ul>` : ''}
       ${it.hint ? `<div class="req">Game’s hint: “${esc(it.hint)}”</div>` : ''}
       ${(it.repel || []).length ? `<div class="req">Takes off ${esc(it.repel.join(', '))} first: it makes this one bite slower.</div>` : ''}
       ${guideBlock(it)}</div>
-    <div class="where">${esc(it.area || it.region || '')}${linkRow(it)}</div></li>`;
+    <div class="where">${linkRow(it)}</div></li>`;
 }
 
 /* ---------- what to focus on next ---------- */
@@ -5994,7 +6039,7 @@ function renderFocus(m) {
   if (ready.length) {
     const shown = ready.slice(0, 10);
     cards.push(`<div class="fcard wide"><h3>You can get these now <span class="fcount">${ready.length}</span></h3>
-      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}${i.area ? ' · ' + esc(i.area) : ''}</span>
+      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}</span>${placeTag(i.area, true)}
         ${i.risk ? '<span class="chip req">dangerous</span>' : ''}</li>`).join('')}</ul>
       ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
   }

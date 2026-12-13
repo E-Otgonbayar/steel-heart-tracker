@@ -385,6 +385,35 @@ function guideBlock(it) {
     </div></details>`;
 }
 
+// Places: shown like a map label, region first ("Far Fields") and the exact spot after it ("Skull Cave").
+const REGIONS = ['Moss Grotto', 'Bone Bottom', 'Bonegrave', 'The Marrow', 'Deep Docks', 'Far Fields', 'Wormways', 'Greymoor', 'Craw Lake',
+  'Shellwood', 'Bellhart', 'Blasted Steps', 'Sinner’s Road', 'Hunter’s March', 'Bilewater', 'The Slab', 'Mount Fay', 'Choral Chambers',
+  'Underworks', 'Cogwork Core', 'High Halls', 'Whiteward', 'Songclave', 'Whispering Vaults', 'Memorium', 'Grand Gate', 'The Cradle',
+  'Putrified Ducts', 'Wisp Thicket', 'Sands of Karak', 'The Abyss', 'Verdania', 'Pharloom Bay', 'Twin Isles', 'Clambite Cove',
+  'Sharpshoal Reef', 'Drowned Depths', 'Saltbreak Manor', 'Scourer’s Fort', 'Hatchery Rock', 'Gamorga'];
+const normPlace = x => x.replace(/[’']/g, "'").toLowerCase();
+const REGION_SET = new Set(REGIONS.map(normPlace));
+const isRegion = x => REGION_SET.has(normPlace(x.trim()));
+
+function splitPlace(str) {
+  const s = String(str || '').trim();
+  if (!s) return null;
+  const m = s.match(/^([^(,;]+?)\s*\(([^)]*)\)\s*[,;]?\s*(.*)$/);              // "Region (spot), more"
+  if (m) return [m[1], [m[2], m[3]].filter(Boolean).join(', ')];
+  const parts = s.split(/\s*[,;]\s*/);
+  if (parts.length === 2 && isRegion(parts[1]) && !isRegion(parts[0])) return [parts[1], parts[0]];   // "Spot, Region"
+  if (parts.length > 1 && parts.every(isRegion)) return [s, ''];                // a list of regions
+  const pre = REGIONS.find(r => normPlace(s).startsWith(normPlace(r) + ' '));   // "Region wishwall"
+  if (pre) return [s.slice(0, pre.length), s.slice(pre.length).trim()];
+  return parts.length > 1 ? [parts[0], parts.slice(1).join(', ')] : [s, ''];
+}
+
+function placeTag(str, small) {
+  const p = splitPlace(str);
+  if (!p) return '';
+  return `<div class="place${small ? ' sm' : ''}"><span class="pl-r">${esc(p[0])}</span>${p[1] ? `<span class="pl-d">${esc(p[1])}</span>` : ''}</div>`;
+}
+
 function itemRow(it) {
   const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
   const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
@@ -394,16 +423,18 @@ function itemRow(it) {
     + (it.safe ? '<span class="chip blue">safe to lose</span>' : '')
     + (it.dlc ? '<span class="chip dlc">Pharloom Bay</span>' : '');
   if (it.cat === 'reelbugs') return reelbugRow(it, st);
+  const actOnly = /^Act \d$/.test(it.area || '');
   return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
     <span class="mk" aria-label="${st}"></span>
-    <div><div class="nm">${esc(it.name)}${chip}${src}</div>
+    <div><div class="nm">${esc(it.name)}${chip}${src}${actOnly ? `<span class="chip">${esc(it.area)}</span>` : ''}</div>
+      ${actOnly ? '' : placeTag(it.area)}
       ${gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${it.req ? `<div class="req">Needs: ${esc(it.req)}</div>` : ''}
       ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
       ${it.warn ? `<div class="warn">${esc(it.warn)}</div>` : ''}
       ${guideBlock(it)}</div>
-    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
+    <div class="where">${it.room ? `<code title="Room name in the game files">${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
 }
 
 // A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
@@ -420,13 +451,14 @@ function reelbugRow(it, st) {
   return `<li class="item ${st}" id="${rowId(it)}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
+      ${placeTag(it.area || it.region)}
       ${caught ? '<div class="gate ready">Caught: hand it in to Saltservant Scratch in Saltbreak Manor</div>' : gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${spots ? `<ul class="spots">${spots}</ul>` : ''}
       ${it.hint ? `<div class="req">Game’s hint: “${esc(it.hint)}”</div>` : ''}
       ${(it.repel || []).length ? `<div class="req">Takes off ${esc(it.repel.join(', '))} first: it makes this one bite slower.</div>` : ''}
       ${guideBlock(it)}</div>
-    <div class="where">${esc(it.area || it.region || '')}${linkRow(it)}</div></li>`;
+    <div class="where">${linkRow(it)}</div></li>`;
 }
 
 /* ---------- what to focus on next ---------- */
@@ -473,7 +505,7 @@ function renderFocus(m) {
   if (ready.length) {
     const shown = ready.slice(0, 10);
     cards.push(`<div class="fcard wide"><h3>You can get these now <span class="fcount">${ready.length}</span></h3>
-      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}${i.area ? ' · ' + esc(i.area) : ''}</span>
+      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}</span>${placeTag(i.area, true)}
         ${i.risk ? '<span class="chip req">dangerous</span>' : ''}</li>`).join('')}</ul>
       ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
   }

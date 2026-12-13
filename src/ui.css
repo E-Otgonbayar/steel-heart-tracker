@@ -184,7 +184,7 @@ section.cat { padding-top: 30px; scroll-margin-top: 120px; }
 .sub-n { font-weight: 400; margin-left: 6px; font-variant-numeric: tabular-nums; }
 
 ul.items { list-style: none; margin: 0; padding: 0; }
-.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 230px); gap: 4px 16px; padding: 15px 10px; margin: 0 -10px;
+.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 200px); gap: 4px 16px; padding: 15px 10px; margin: 0 -10px;
   border-bottom: 1px solid var(--line); align-items: start; border-radius: 8px; }
 .item:hover { background: color-mix(in srgb, var(--panel) 70%, transparent); }
 .item .mk { width: 12px; height: 12px; transform: rotate(45deg); margin: 7px 0 0 3px; border: 2px solid var(--muted); }
@@ -192,11 +192,22 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .item.unknown .mk { border-style: dashed; }
 .item.done > div { opacity: .62; }
 .item .nm { font-weight: 600; font-size: 16px; line-height: 1.35; }
+/* Places read like labels on the game's map: region in the title face with a red pin, the exact spot after it. */
+.place { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 5px; }
+.place::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; margin-right: -2px; background: var(--thread);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pl-r { font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--ink); }
+.pl-d { font-size: 14px; color: var(--muted); }
+.place.sm { margin-top: 1px; column-gap: 6px; }
+.place.sm::before { width: 10px; height: 13px; }
+.place.sm .pl-r { font-size: 16px; }
+.place.sm .pl-d { font-size: 13px; }
+ul.ready .place { flex-basis: 100%; }
 .item .how { font-size: 15px; color: var(--muted); margin-top: 3px; max-width: 70ch; }
 .item .req { font-size: 13px; color: var(--steel); margin-top: 4px; }
 .item .warn { font-size: 13px; color: var(--thread); margin-top: 4px; }
 .item .where { font-size: 14px; text-align: right; color: var(--muted); }
-.item .where code { display: inline-block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.item .where code { display: inline-block; margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; line-height: 1.5; }
 .chip.red { color: var(--thread); border-color: var(--thread); }
@@ -290,14 +301,16 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
 .fstat i { font-style: normal; color: var(--muted); font-size: 13px; }
 .fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--brass-soft); font-size: 14px; }
 .fishguide { display: grid; gap: 4px; margin-top: 10px; }
-.fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; }
+.fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; }
+.fgrid.spots .fcard h3::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; background: var(--thread); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fgrid.spots .fcard h3 .fcount { margin-left: auto; }
 .fgrid.spots .fcount { font-family: var(--body); font-size: 13px; font-weight: 600; }
 .fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .fishlist-head .sub-h { margin: 0; font-size: 15px; color: var(--ink); }
 ul.spots { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
 ul.spots li { padding: 2px 0; }
 ul.spots b { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; color: var(--thread); }
-ul.spots .sa { color: var(--muted); margin-right: 4px; }
+ul.spots .sa { font-family: var(--display); font-size: 16px; color: var(--ink); margin-right: 4px; }
 
 /* ---------- toasts, footer ---------- */
 .item.fresh { animation: freshGlow 2.4s ease-out 2; }
