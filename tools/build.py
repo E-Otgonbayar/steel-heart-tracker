@@ -14,6 +14,10 @@ guides = read('guides.js')
 # The 60 reelbugs, extracted from the game's own data (region, hint, lure, tier, fishing spots and odds).
 reelbugs = 'const REELBUGS = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'reelbugs-data.json'), encoding='utf-8')),
                                         ensure_ascii=False, separators=(',', ':')) + ';\n'
+# Wishes (from the game's quest assets) and the 30 fleas (save flags), with descriptions written for this tracker.
+for _n, _f in (('WISHES', 'wishes-data.json'), ('FLEAS', 'fleas-data.json')):
+    reelbugs += f'const {_n} = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', _f), encoding='utf-8')),
+                                              ensure_ascii=False, separators=(',', ':')) + ';\n'
 demo = json.loads(read('demo-save.json'))
 
 
@@ -101,7 +105,7 @@ if '--artifact' in sys.argv:
     ico = 'data:image/svg+xml,' + logo_svg.replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('\n', '')
     search = ('<meta name="claude:search" content="A Hollow Knight: Silksong completion tracker that reads your save file and '
               'checks off every mask shard, spool fragment, tool, crest, boss and Pharloom Bay item toward 107%, plus all 60 '
-              'reelbugs for fishing. Guides with map and wiki links, what to do next, and the Steel Heart achievement.">\n')
+              'reelbugs for fishing, every wish and all 30 fleas. Guides with map and wiki links, what to do next, a shopping list, and the Steel Heart achievement.">\n')
     head = body[:cut].strip().replace('</title>\n', '</title>\n' + search, 1)
     doc = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'

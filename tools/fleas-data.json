@@ -1,0 +1,174 @@
+[
+ {
+  "flag": "SavedFlea_Bone_06",
+  "area": "The Marrow",
+  "where": "Trapped in vines at the end of a short climb from the start of the room.",
+  "needs": "Bell Beast beaten, Bellshrine lit"
+ },
+ {
+  "flag": "SavedFlea_Dock_16",
+  "area": "Deep Docks",
+  "where": "Asleep behind a breakable wall left of the Deep Docks Bellway station."
+ },
+ {
+  "flag": "SavedFlea_Bone_East_05",
+  "area": "Deep Docks",
+  "where": "In a container: from the Swift Step spire go left and hit the lever in the room’s upper right.",
+  "needs": "Swift Step"
+ },
+ {
+  "flag": "SavedFlea_Dock_03d",
+  "area": "Deep Docks",
+  "where": "Asleep in the lower Deep Docks behind the Clawline door, past an enemy gauntlet.",
+  "needs": "Clawline"
+ },
+ {
+  "flag": "SavedFlea_Ant_03",
+  "area": "Hunter’s March",
+  "where": "Caged at the end of a short climb.",
+  "needs": "Skarrgard at the entrance beaten"
+ },
+ {
+  "flag": "SavedFlea_Bone_East_17b",
+  "area": "Far Fields",
+  "where": "Caged on a trap: hitting the cage or the pressure plate calls a Skarr Scout."
+ },
+ {
+  "flag": "SavedFlea_Bone_East_10_Church",
+  "area": "Far Fields",
+  "where": "Asleep past Pilgrim’s Rest’s locked gate; get in through a secret area at the Far Fields Bellway station.",
+  "needs": "Drifter’s Cloak, Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Crawl_06",
+  "area": "Wormways",
+  "where": "Carried by an Aknid: defeat it to free the flea."
+ },
+ {
+  "flag": "SavedFlea_Greymoor_15b",
+  "area": "Greymoor",
+  "where": "In Craw Lake: bounce off the balloons and keep to the right wall.",
+  "needs": "Craw Lake gauntlet beaten"
+ },
+ {
+  "flag": "SavedFlea_Greymoor_06",
+  "area": "Greymoor",
+  "where": "At the top of Greymoor’s left tower.",
+  "needs": "Cling Grip"
+ },
+ {
+  "flag": "CaravanLechSaved",
+  "area": "Greymoor",
+  "where": "Kratt, stuck in silk behind a breakable wall above the Halfway Home. He later opens a spa at the caravan.",
+  "needs": "Cling Grip",
+  "name": "Kratt"
+ },
+ {
+  "flag": "SavedFlea_Belltown_04",
+  "area": "Bellhart",
+  "where": "In the highest bellvein tunnel: beat Sister Splinter and head right.",
+  "needs": "Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Shellwood_03",
+  "area": "Shellwood",
+  "where": "In vines below a run of Gahlias; come at it from the top of the room."
+ },
+ {
+  "flag": "SavedFlea_Coral_35",
+  "area": "Blasted Steps",
+  "where": "Asleep at the top of the room left of the Blasted Steps Bellway station.",
+  "needs": "Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Dust_12",
+  "area": "Sinner’s Road",
+  "where": "In a cage with a Muckroach nearby that attacks when you come close."
+ },
+ {
+  "flag": "SavedFlea_Shadow_28",
+  "area": "Bilewater",
+  "where": "Behind a breakable wall, guarded by two Snitchflies you must defeat first."
+ },
+ {
+  "flag": "SavedFlea_Dust_09",
+  "area": "Bilewater",
+  "where": "In vines left of the Exhaust Organ’s upper entrance, through a secret passage inside the Organ.",
+  "needs": "Through the Mist"
+ },
+ {
+  "flag": "SavedFlea_Shadow_10",
+  "area": "Bilewater",
+  "where": "In vines above Bilewater’s hidden bench room.",
+  "needs": "Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Under_23",
+  "area": "Underworks",
+  "where": "Reached from Wisp Thicket through a breakable ceiling, then a short climb.",
+  "needs": "Cling Grip, Faydown Cloak"
+ },
+ {
+  "flag": "SavedFlea_Under_21",
+  "area": "Underworks",
+  "where": "In a barrel across the room full of Cogwork Haulers."
+ },
+ {
+  "flag": "SavedFlea_Song_14",
+  "area": "Choral Chambers",
+  "where": "In a cage at the end of a platforming stretch."
+ },
+ {
+  "flag": "SavedFlea_Song_11",
+  "area": "Choral Chambers",
+  "where": "In a vent shaft behind a breakable wall: use the mechanism below with the Drifter’s Cloak, or pogo off the sawblades.",
+  "needs": "Drifter’s Cloak or pogo"
+ },
+ {
+  "flag": "tamedGiantFlea",
+  "area": "Memorium",
+  "where": "The Huge Flea, caged in the Memorium. Free it, then beat it in a fight; it then joins the caravan.",
+  "needs": "Faydown Cloak",
+  "name": "Huge Flea"
+ },
+ {
+  "flag": "SavedFlea_Slab_Cell",
+  "area": "The Slab",
+  "where": "In a cell behind a misty door; you can hear it barking outside."
+ },
+ {
+  "flag": "SavedFlea_Slab_06",
+  "area": "The Slab",
+  "where": "In a small chamber up and left of the bench.",
+  "needs": "Faydown Cloak"
+ },
+ {
+  "flag": "SavedFlea_Peak_05c",
+  "area": "Mount Fay",
+  "where": "Frozen in ice: hit it with the needle to break it free.",
+  "needs": "Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Coral_24",
+  "area": "Sands of Karak",
+  "where": "At the top of the room behind crusted coral on the right (or Silk Soar up)."
+ },
+ {
+  "flag": "MetTroupeHunterWild",
+  "area": "Putrified Ducts",
+  "where": "Vog: ride the Barnaks up and do some platforming. Talk to her; she later sells the places of missing fleas at the caravan.",
+  "name": "Vog"
+ },
+ {
+  "flag": "SavedFlea_Library_09",
+  "area": "Whispering Vaults",
+  "where": "At the end of a long climb, reached through a hidden passage behind the curtains below Vaultkeeper Cardinius’s room.",
+  "needs": "Clawline, Cling Grip"
+ },
+ {
+  "flag": "SavedFlea_Library_01",
+  "area": "Whispering Vaults",
+  "where": "In a cage at the top of the room: push the box from the middle left to reach it.",
+  "needs": "Cling Grip"
+ }
+]

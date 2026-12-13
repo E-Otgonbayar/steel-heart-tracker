@@ -514,3 +514,11 @@ details.sl-more:not([open]) { grid-column: auto; }
 .toast.update .tmk { margin-top: 6px; background: var(--thread); }
 .t-act { display: flex; gap: 8px; margin-top: 10px; }
 .t-act .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+/* ---------- wishes ---------- */
+.wprog { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.wprog b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.wprog .ok b { color: var(--brass); }
+.wreward { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.wreward b { color: var(--ink); font-weight: 600; }
+.wreward a { color: var(--brass); font-weight: 600; }

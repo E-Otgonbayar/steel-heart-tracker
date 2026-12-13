@@ -1,0 +1,1244 @@
+[
+ {
+  "name": "The Lost Fleas",
+  "steps": [
+   [
+    "Save the Fleas Pre"
+   ],
+   [
+    "Save the Fleas"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bone Bottom",
+  "from": "Fleamaster Mooshka",
+  "area": "The Marrow",
+  "todo": "Talk to Mooshka at the Flea Caravan, then find lost fleas all over Pharloom. The Fleas tab lists all 30.",
+  "reward": "Flea Brew (at 5 fleas)",
+  "item": "tools:Flea Brew"
+ },
+ {
+  "name": "Berry Picking",
+  "steps": [
+   [
+    "Mossberry Collection Pre"
+   ],
+   [
+    "Mossberry Collection 1"
+   ]
+  ],
+  "type": "Gather",
+  "board": "Bone Bottom",
+  "from": "Druid of Mosshome",
+  "area": "Moss Grotto",
+  "todo": "Talk to the Druid in Mosshome, then bring 3 Mossberries from mossy areas of the lowlands.",
+  "reward": "Mossberry Stew (for Great Taste of Pharloom)",
+  "targets": [
+   {
+    "item": "Mossberry",
+    "name": "Mossberry",
+    "count": 3
+   }
+  ]
+ },
+ {
+  "name": "Bone Bottom Repairs",
+  "steps": [
+   [
+    "Building Materials"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Bone Bottom",
+  "from": "Flick",
+  "area": "Bone Bottom",
+  "todo": "Donate 200 shell shards at the wishwall.",
+  "reward": "Repairs in Bone Bottom"
+ },
+ {
+  "name": "A Lifesaving Bridge",
+  "steps": [
+   [
+    "Building Materials (Bridge)"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Bone Bottom",
+  "from": "Flick",
+  "area": "Bone Bottom",
+  "todo": "Donate 300 shell shards for a bridge. Opens after Bone Bottom Repairs.",
+  "reward": "A new bridge",
+  "after": [
+   "Bone Bottom Repairs"
+  ]
+ },
+ {
+  "name": "An Icon of Hope",
+  "steps": [
+   [
+    "Building Materials (Statue)"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Bone Bottom",
+  "from": "Flick",
+  "area": "Bone Bottom",
+  "todo": "Donate 440 shell shards for a statue. Opens after A Lifesaving Bridge.",
+  "reward": "A statue in Bone Bottom",
+  "after": [
+   "A Lifesaving Bridge"
+  ]
+ },
+ {
+  "name": "The Terrible Tyrant",
+  "steps": [
+   [
+    "Skull King"
+   ]
+  ],
+  "type": "Grand Hunt",
+  "board": "Bone Bottom",
+  "from": "Residents of Bone Bottom",
+  "area": "The Marrow",
+  "todo": "Hunt down the Skull Tyrant in the Marrow and bring back its Crown Fragment.",
+  "reward": "Heavy Rosary Necklace (220 rosaries)",
+  "targets": [
+   {
+    "item": "Skull King Fragment",
+    "name": "Crown Fragment",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Volatile Flintbeetles",
+  "steps": [
+   [
+    "Rock Rollers"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Bone Bottom",
+  "from": "Residents of Bone Bottom",
+  "area": "The Marrow",
+  "todo": "Follow the stone trails to Flintbeetles in the Marrow and collect 3 Flintgems.",
+  "reward": "Memory Locket",
+  "targets": [
+   {
+    "item": "Rock Roller Item",
+    "name": "Flintgem",
+    "count": 3
+   }
+  ]
+ },
+ {
+  "name": "Garb of the Pilgrims",
+  "steps": [
+   [
+    "Pilgrim Rags"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Bone Bottom",
+  "from": "Residents of Bone Bottom",
+  "todo": "Defeat haunted pilgrims anywhere in Pharloom and collect 12 Pilgrim Shawls.",
+  "reward": "Rosary Necklace (120 rosaries)",
+  "targets": [
+   {
+    "item": "Pilgrim Rag",
+    "name": "Pilgrim Shawl",
+    "count": 12
+   }
+  ]
+ },
+ {
+  "name": "Restoration of Bellhart",
+  "steps": [
+   [
+    "Belltown House Start"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Bellhart",
+  "from": "Pavo",
+  "area": "Bellhart",
+  "todo": "Donate 250 rosaries at the wishwall.",
+  "reward": "Bellhart is rebuilt (step 1)"
+ },
+ {
+  "name": "Bellhart’s Glory",
+  "steps": [
+   [
+    "Belltown House Mid"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Bellhart",
+  "from": "Pavo",
+  "area": "Bellhart",
+  "todo": "Donate 400 rosaries. Opens after Restoration of Bellhart.",
+  "reward": "Bellhart is rebuilt (step 2)",
+  "after": [
+   "Restoration of Bellhart"
+  ]
+ },
+ {
+  "name": "Silver Bells",
+  "steps": [
+   [
+    "Shiny Bell Goomba"
+   ]
+  ],
+  "type": "Gather",
+  "board": "Bellhart",
+  "from": "Residents of Bellhart",
+  "area": "Bellhart",
+  "todo": "Collect 8 Silver Bells in the bellvein tunnels above and below Bellhart.",
+  "reward": "Rosary Necklace (120 rosaries)",
+  "targets": [
+   {
+    "item": "Silver Bellclapper",
+    "name": "Silver Bell",
+    "count": 8
+   }
+  ]
+ },
+ {
+  "name": "Crawbug Clearing",
+  "steps": [
+   [
+    "Crow Feathers Pre"
+   ],
+   [
+    "Crow Feathers"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Bellhart",
+  "from": "Creige of the Halfway Home",
+  "area": "Greymoor",
+  "todo": "Talk to Creige at the Halfway Home, then hunt Crawbugs in Greymoor for 25 Ragpelt.",
+  "reward": "Crafting Kit",
+  "item": "kits:Crafting Kit",
+  "targets": [
+   {
+    "item": "Crow Feather",
+    "name": "Ragpelt",
+    "count": 25
+   }
+  ]
+ },
+ {
+  "name": "My Missing Courier",
+  "steps": [
+   [
+    "Save Courier Short"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Frey",
+  "area": "Shellwood",
+  "todo": "Find the courier Tipp, last seen in lower Shellwood.",
+  "reward": "Opens Frey’s wares (a Spool Fragment and the Multibinder)"
+ },
+ {
+  "name": "My Missing Brother",
+  "steps": [
+   [
+    "Save Courier Tall"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Tipp",
+  "area": "Greymoor",
+  "todo": "Find Tipp’s brother Pill, last seen in lower Greymoor. Opens after My Missing Courier.",
+  "after": [
+   "My Missing Courier"
+  ]
+ },
+ {
+  "name": "Savage Beastfly",
+  "steps": [
+   [
+    "Beastfly Hunt"
+   ]
+  ],
+  "type": "Grand Hunt",
+  "board": "Bellhart",
+  "from": "Residents of Bellhart",
+  "area": "Far Fields",
+  "todo": "Track the second Savage Beastfly in the Far Fields by its shed shells and claw marks, defeat it and bring back the Horn Fragment.",
+  "reward": "Mask Shard",
+  "item": "masks",
+  "targets": [
+   {
+    "item": "Beastfly Remains",
+    "name": "Horn Fragment",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "The Hidden Hunter",
+  "steps": [
+   [
+    "Ant Trapper"
+   ]
+  ],
+  "type": "Grand Hunt",
+  "board": "Bellhart",
+  "from": "Gilly",
+  "area": "Far Fields",
+  "todo": "Track whoever stole Gilly’s keepsake near the Bellshrine between Deep Docks and Far Fields (Gurr the Outcast) and bring back the Grass Doll.",
+  "reward": "Mask Shard",
+  "item": "masks",
+  "targets": [
+   {
+    "item": "Ant Trapper Item",
+    "name": "Grass Doll",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Fastest in Pharloom",
+  "steps": [
+   [
+    "Sprintmaster Pre"
+   ],
+   [
+    "Sprintmaster Race"
+   ]
+  ],
+  "type": "Sprint",
+  "board": "Bellhart",
+  "from": "Sprintmaster Swift",
+  "area": "Far Fields",
+  "todo": "Meet Sprintmaster Swift at the far edge of the Far Fields and win three races.",
+  "reward": "Mask Shard",
+  "item": "masks"
+ },
+ {
+  "name": "Dark Hearts",
+  "steps": [
+   [
+    "Destroy Thread Cores"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Bellhart",
+  "from": "Residents of Bellhart",
+  "todo": "Destroy 12 Void Masses around Pharloom (Act 3).",
+  "reward": "Mask Shard",
+  "item": "masks",
+  "act": 3,
+  "targets": [
+   {
+    "item": "Black Thread Core",
+    "name": "Void Mass",
+    "count": 12
+   }
+  ]
+ },
+ {
+  "name": "Fatal Resolve",
+  "steps": [
+   [
+    "Pinstress Battle Pre"
+   ],
+   [
+    "Pinstress Battle"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Pinstress",
+  "area": "Mount Fay",
+  "todo": "Accept the challenge at the Pinstress’s home at the far edge of Blasted Steps, then find her on Mount Fay and win the duel (Act 3).",
+  "reward": "Pin Badge",
+  "item": "tools:Pin Badge",
+  "act": 3
+ },
+ {
+  "name": "Hero’s Call",
+  "steps": [
+   [
+    "Garmond Black Threaded"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Residents of Bellhart",
+  "area": "Blasted Steps",
+  "todo": "Find the bug in trouble near the Blasted Steps Bellway (Act 3).",
+  "act": 3
+ },
+ {
+  "name": "Ecstasy of the End",
+  "steps": [
+   [
+    "Flea Games Pre"
+   ],
+   [
+    "Flea Games"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Fleamaster Mooshka",
+  "todo": "Talk to Mooshka at Fleatopia, then beat the high score in all three Flea Games (after all 30 fleas, Act 3).",
+  "reward": "A memento",
+  "act": 3
+ },
+ {
+  "name": "Silk and Soul",
+  "steps": [
+   [
+    "Soul Snare Pre"
+   ],
+   [
+    "Soul Snare"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Caretaker of Songclave",
+  "area": "Songclave",
+  "todo": "Meet the Caretaker in Songclave, then gather the three souls needed for the trap.",
+  "reward": "The Soul Snare, for the Snared Silk ending",
+  "act": 3,
+  "targets": [
+   {
+    "item": "Snare Soul Churchkeeper",
+    "name": "Maiden’s Soul",
+    "count": 1
+   },
+   {
+    "item": "Snare Soul Bell Hermit",
+    "name": "Hermit’s Soul",
+    "count": 1
+   },
+   {
+    "item": "Snare Soul Swamp Bug",
+    "name": "Seeker’s Soul",
+    "count": 1
+   },
+   {
+    "item": "Silk Snare",
+    "name": "Snare Setter",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "The Forgotten Sea",
+  "steps": [
+   [
+    "Courier Bay Access Pre"
+   ],
+   [
+    "Courier Bay Access"
+   ],
+   [
+    "Courier Bay Access Pt2"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Couriers Tipp and Pill",
+  "area": "Putrified Ducts",
+  "todo": "Talk to Tipp and Pill in Bellhart, reopen the old route to the sea near Fleatopia, then report back.",
+  "reward": "The way to Pharloom Bay",
+  "dlc": true
+ },
+ {
+  "name": "Trail’s End",
+  "steps": [
+   [
+    "Shakra Final Quest"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Bellhart",
+  "from": "Shakra",
+  "area": "Bilewater",
+  "todo": "Follow Shakra’s trail of rings into Bilewater to find her and her master.",
+  "reward": "Throwing Ring",
+  "item": "tools:Throwing Ring"
+ },
+ {
+  "name": "Building Up Songclave",
+  "steps": [
+   [
+    "Songclave Donation 1"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Songclave",
+  "from": "Caretaker of Songclave",
+  "area": "Songclave",
+  "todo": "Donate 300 rosaries at the wishwall.",
+  "reward": "Songclave grows (step 1)"
+ },
+ {
+  "name": "Strengthening Songclave",
+  "steps": [
+   [
+    "Songclave Donation 2"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Songclave",
+  "from": "Caretaker of Songclave",
+  "area": "Songclave",
+  "todo": "Donate 500 rosaries. Opens after Building Up Songclave.",
+  "reward": "Songclave grows (step 2)",
+  "after": [
+   "Building Up Songclave"
+  ]
+ },
+ {
+  "name": "The Wandering Merchant",
+  "steps": [
+   [
+    "Save City Merchant"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Songclave",
+  "from": "Residents of Songclave",
+  "area": "Choral Chambers",
+  "todo": "Find the merchant Jubilana, last seen in the lower Choral Chambers.",
+  "reward": "Opens Jubilana’s shop (a Mask Shard, the Spool Extender and more)"
+ },
+ {
+  "name": "The Lost Merchant",
+  "steps": [
+   [
+    "Save City Merchant Bridge"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Songclave",
+  "from": "Residents of Songclave",
+  "area": "Memorium",
+  "todo": "Find Jubilana again, this time near the Memorium. Opens after The Wandering Merchant.",
+  "reward": "More of Jubilana’s wares (a Spool Fragment, Spider Strings)",
+  "after": [
+   "The Wandering Merchant"
+  ]
+ },
+ {
+  "name": "Balm for the Wounded",
+  "steps": [
+   [
+    "Save Sherma"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Songclave",
+  "from": "Sherma",
+  "area": "Whiteward",
+  "todo": "Find the pilgrim Sherma, who was heading to the Whiteward.",
+  "reward": "Spool Fragment",
+  "item": "spools"
+ },
+ {
+  "name": "Fine Pins",
+  "steps": [
+   [
+    "Fine Pins"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Songclave",
+  "from": "Residents of Songclave",
+  "todo": "Defeat pin-wielding choirbugs in the Citadel and collect 12 Fine Pins.",
+  "reward": "Heavy Rosary Necklace (220 rosaries)",
+  "targets": [
+   {
+    "item": "Fine Pin",
+    "name": "Fine Pin",
+    "count": 12
+   }
+  ]
+ },
+ {
+  "name": "Cloaks of the Choir",
+  "steps": [
+   [
+    "Song Pilgrim Cloaks"
+   ]
+  ],
+  "type": "Hunt",
+  "board": "Songclave",
+  "from": "Residents of Songclave",
+  "todo": "Defeat cloaked choirbugs in the Citadel and collect 16 Choir Cloaks. Opens after Fine Pins.",
+  "reward": "Heavy Rosary Necklace (220 rosaries)",
+  "targets": [
+   {
+    "item": "Song Pilgrim Cloak",
+    "name": "Choir Cloak",
+    "count": 16
+   }
+  ],
+  "after": [
+   "Fine Pins"
+  ]
+ },
+ {
+  "name": "The Wailing Mother",
+  "steps": [
+   [
+    "Broodmother Hunt"
+   ]
+  ],
+  "type": "Grand Hunt",
+  "board": "Songclave",
+  "from": "Residents of Songclave",
+  "area": "The Slab",
+  "todo": "Follow the slime trail in the Slab to the wailing creature and slay it.",
+  "reward": "Heavy Rosary Necklace (220 rosaries)",
+  "targets": [
+   {
+    "item": "Broodmother Remains",
+    "name": "Broodmother’s Eye",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Final Audience",
+  "steps": [
+   [
+    "Song Knight"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Songclave",
+  "from": "Second Sentinel",
+  "area": "High Halls",
+  "todo": "Follow the Second Sentinel’s markers near Songclave and defeat them.",
+  "reward": "Reserve Bind",
+  "item": "tools:Reserve Bind"
+ },
+ {
+  "name": "Pain, Anguish and Misery",
+  "steps": [
+   [
+    "Tormented Trobbio"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Songclave",
+  "from": "The Tormented One",
+  "area": "Whispering Vaults",
+  "todo": "Go back to the Stage beside the Whispering Vaults and face Tormented Trobbio (Act 3).",
+  "reward": "Claw Mirrors (the upgrade)",
+  "act": 3
+ },
+ {
+  "name": "Mercy for the Scoured",
+  "steps": [
+   [
+    "Bay Donation 1"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Pharloom Bay",
+  "from": "Residents of Pharloom Bay",
+  "area": "Pharloom Bay",
+  "todo": "Donate 360 rosaries to the starving bay folk.",
+  "dlc": true
+ },
+ {
+  "name": "Rebuilding the Bay",
+  "steps": [
+   [
+    "Bay Donation 2"
+   ]
+  ],
+  "type": "Donate",
+  "board": "Pharloom Bay",
+  "from": "Residents of Pharloom Bay",
+  "area": "Pharloom Bay",
+  "todo": "Donate 580 rosaries to rebuild after the raid. Opens after Mercy for the Scoured.",
+  "dlc": true,
+  "after": [
+   "Mercy for the Scoured"
+  ]
+ },
+ {
+  "name": "Egg Gathering",
+  "steps": [
+   [
+    "Bay Gull Eggs"
+   ]
+  ],
+  "type": "Gather",
+  "board": "Pharloom Bay",
+  "from": "Residents of Pharloom Bay",
+  "area": "Pharloom Bay",
+  "todo": "Collect 6 Groll Eggs from the cliffs above Pharloom Bay.",
+  "reward": "Heavy Rosary Necklace (220 rosaries)",
+  "dlc": true,
+  "targets": [
+   {
+    "item": "Bay Gull Egg",
+    "name": "Groll Egg",
+    "count": 6
+   }
+  ]
+ },
+ {
+  "name": "Retrieve Squib Jigs",
+  "steps": [
+   [
+    "Retrieve Fishing Hooks"
+   ]
+  ],
+  "type": "Gather",
+  "board": "Pharloom Bay",
+  "from": "Residents of Pharloom Bay",
+  "area": "Pharloom Bay",
+  "todo": "Collect 4 Squib Jigs around the bay and nearby islands.",
+  "reward": "Salt Satchel",
+  "item": "bay:salt_satchel",
+  "dlc": true,
+  "targets": [
+   {
+    "item": "Fishing Hook",
+    "name": "Squib Jig",
+    "count": 4
+   }
+  ]
+ },
+ {
+  "name": "Abersham the Insatiable",
+  "steps": [
+   [
+    "Giant Gull Hunt Pre"
+   ],
+   [
+    "Giant Gull Hunt"
+   ]
+  ],
+  "type": "Grand Hunt",
+  "board": "Pharloom Bay",
+  "from": "Gurly of the Salty Shell",
+  "area": "Pharloom Bay",
+  "todo": "Talk to Gurly at the Salty Shell, then hunt Abersham atop the Pillars and bring back a Groll Plume.",
+  "reward": "Pale Rosary Necklace (340 rosaries)",
+  "dlc": true,
+  "targets": [
+   {
+    "item": "Giant Gull Remains",
+    "name": "Groll Plume",
+    "count": 1
+   }
+  ],
+  "after": [
+   "Mercy for the Scoured"
+  ]
+ },
+ {
+  "name": "Sea of Sorrow",
+  "steps": [
+   [
+    "Bay Final Treasure Pre"
+   ],
+   [
+    "Bay Final Treasure"
+   ],
+   [
+    "Bay Final Treasure 2"
+   ],
+   [
+    "Bay Final Treasure Final"
+   ]
+  ],
+  "type": "Wayfarer",
+  "board": "Pharloom Bay",
+  "from": "Meego",
+  "area": "Pharloom Bay",
+  "todo": "Talk to Meego atop Scourer’s Fort, find the Lodestone in the Drowned Depths, then claim the treasure on Hatchery Rock before the Bluebloods.",
+  "reward": "Seafarer Crest upgrade",
+  "item": "bay:seafarer_v2",
+  "dlc": true
+ },
+ {
+  "name": "Reeler’s Rite",
+  "steps": [
+   [
+    "Bay Linecaster"
+   ]
+  ],
+  "type": "Catch",
+  "from": "The reelers",
+  "area": "Pharloom Bay",
+  "todo": "Catch and hand in 12 kinds of reelbug with the Linecaster. See the Fishing tab.",
+  "reward": "Memory Locket",
+  "dlc": true
+ },
+ {
+  "name": "Bugs Adrift",
+  "steps": [
+   [
+    "Obtain Lightning Shield"
+   ]
+  ],
+  "type": "Wayfarer",
+  "from": "Peep",
+  "area": "Pharloom Bay",
+  "todo": "Help the reelers stranded near Gamorga: take the Boatbug to their raft.",
+  "dlc": true
+ },
+ {
+  "name": "Flexile Spines",
+  "steps": [
+   [
+    "Brolly Get"
+   ]
+  ],
+  "type": "Hunt",
+  "from": "Seamstress of Far Fields",
+  "area": "Far Fields",
+  "todo": "Defeat Hokers in the Far Fields and bring the Seamstress 25 Spine Cores.",
+  "reward": "Drifter’s Cloak",
+  "targets": [
+   {
+    "item": "Common Spine",
+    "name": "Spine Core",
+    "count": 25
+   }
+  ]
+ },
+ {
+  "name": "Roach Guts",
+  "steps": [
+   [
+    "Roach Killing"
+   ]
+  ],
+  "type": "Hunt",
+  "from": "Crull and Benjin",
+  "area": "Sinner’s Road",
+  "todo": "Defeat Muckroaches on Sinner’s Road and collect 10 Roach Guts.",
+  "reward": "Tacks",
+  "item": "tools:Tacks",
+  "targets": [
+   {
+    "item": "Roach Corpse Item",
+    "name": "Roach Guts",
+    "count": 10
+   }
+  ]
+ },
+ {
+  "name": "Rite of the Pollip",
+  "steps": [
+   [
+    "Shell Flowers"
+   ]
+  ],
+  "type": "Gather",
+  "from": "Greyroot of Shellwood",
+  "area": "Shellwood",
+  "todo": "Collect 6 Pollip Hearts from the purple flowers of Shellwood. Do it before giving Greyroot the Twisted Bud.",
+  "reward": "Pollip Pouch",
+  "item": "tools:Pollip Pouch",
+  "targets": [
+   {
+    "item": "Shell Flower",
+    "name": "Pollip Heart",
+    "count": 6
+   }
+  ]
+ },
+ {
+  "name": "Alchemist’s Assistant",
+  "steps": [
+   [
+    "Extractor Blue"
+   ]
+  ],
+  "type": "Gather",
+  "from": "Alchemist Zylotol",
+  "area": "Wormways",
+  "todo": "Fill the Needle Phial with 3 Plasmium from the buds in the lower Wormways (a fully charged stab with the phial).",
+  "reward": "Plasmium Phial",
+  "item": "tools:Plasmium Phial",
+  "targets": [
+   {
+    "item": "Plasmium",
+    "name": "Plasmium",
+    "count": 3
+   },
+   {
+    "item": "Extractor",
+    "name": "Needle Phial",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Advanced Alchemy",
+  "steps": [
+   [
+    "Extractor Blue Worms"
+   ]
+  ],
+  "type": "Gather",
+  "from": "Alchemist Zylotol",
+  "area": "Wormways",
+  "todo": "Collect 10 Plasmified Blood from infected creatures in the Wormways with the Needle Phial.",
+  "reward": "Plasmium Gland",
+  "targets": [
+   {
+    "item": "Plasmium Blood",
+    "name": "Plasmified Blood",
+    "count": 10
+   },
+   {
+    "item": "Extractor",
+    "name": "Needle Phial",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Broodfeast",
+  "steps": [
+   [
+    "Huntress Quest",
+    "Huntress Quest Runt"
+   ]
+  ],
+  "type": "Hunt",
+  "from": "Huntress",
+  "area": "Putrified Ducts",
+  "todo": "Use tools to collect organs for the Huntress’s brood: 15 seared, 35 shredded, 10 skewered (Runtfeast for Runt in Act 3).",
+  "reward": "Longclaw",
+  "item": "tools:Longclaw",
+  "targets": [
+   {
+    "item": "Enemy Morsel Seared",
+    "name": "Seared Organ",
+    "count": 15
+   },
+   {
+    "item": "Enemy Morsel Shredded",
+    "name": "Shredded Organ",
+    "count": 35
+   },
+   {
+    "item": "Enemy Morsel Speared",
+    "name": "Skewered Organ",
+    "count": 10
+   }
+  ]
+ },
+ {
+  "name": "Great Taste of Pharloom",
+  "steps": [
+   [
+    "Great Gourmand"
+   ]
+  ],
+  "type": "Gather",
+  "from": "Loyal Mergwin",
+  "todo": "Bring Mergwin five rare delicacies: Mossberry Stew, Vintage Nectar, a Courier’s Rasher, a Crustnut and a Pickled Muckmaggot.",
+  "reward": "Pale Oil (for the Hivesteel Needle)",
+  "item": "needle:Hivesteel Needle",
+  "targets": [
+   {
+    "item": "Mossberry Stew",
+    "name": "Mossberry Stew",
+    "count": 1
+   },
+   {
+    "item": "Vintage Nectar",
+    "name": "Vintage Nectar",
+    "count": 1
+   },
+   {
+    "item": "Courier Supplies Gourmand",
+    "name": "Courier’s Rasher",
+    "count": 1
+   },
+   {
+    "item": "Coral Ingredient",
+    "name": "Crustnut",
+    "count": 1
+   },
+   {
+    "item": "Pickled Roach Egg",
+    "name": "Pickled Muckmaggot",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Pinmaster’s Oil",
+  "steps": [
+   [
+    "A Pinsmiths Tools"
+   ]
+  ],
+  "type": "Wayfarer",
+  "from": "Pinmaster Plinney",
+  "area": "Choral Chambers",
+  "todo": "Bring Plinney Pale Oil from the Citadel.",
+  "reward": "Shining Needle (needle upgrade)",
+  "item": "needle:Shining Needle",
+  "targets": [
+   {
+    "item": "Pale_Oil",
+    "name": "Pale Oil",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "A Vassal Lost",
+  "steps": [
+   [
+    "Steel Sentinel"
+   ],
+   [
+    "Steel Sentinel Pt2"
+   ]
+  ],
+  "type": "Steel Sentinel",
+  "from": "Steel Seer Zi",
+  "todo": "Check the resting sites Steel Seer Zi marks to find her vassal, then tell her what happened.",
+  "reward": "Growstone"
+ },
+ {
+  "name": "Infestation Operation",
+  "steps": [
+   [
+    "Doctor Curse Cure"
+   ]
+  ],
+  "type": "Wayfarer",
+  "from": "Yarnaby of Greymoor",
+  "area": "Sinner’s Road",
+  "todo": "Get Steel Spines from Crull and Benjin on Sinner’s Road so Yarnaby can remove the parasite.",
+  "reward": "The curse is lifted (needed for the Witch crest)",
+  "targets": [
+   {
+    "item": "Extractor Machine Pins",
+    "name": "Steel Spines",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "name": "Rite of Rebirth",
+  "steps": [
+   [
+    "Wood Witch Curse"
+   ]
+  ],
+  "type": "Wayfarer",
+  "from": "Greyroot",
+  "area": "Bilewater",
+  "todo": "Bind the Twisted Bud.",
+  "reward": "Starts the Witch crest’s curse"
+ },
+ {
+  "name": "Bugs of Pharloom",
+  "steps": [
+   [
+    "Journal"
+   ]
+  ],
+  "type": "Journal",
+  "from": "Nuu",
+  "todo": "Defeat 100 kinds of creature and fill them into the Hunter’s Journal.",
+  "reward": "Tool Pouch",
+  "item": "pouches:Tool Pouch",
+  "targets": [
+   {
+    "item": "Journal Seen",
+    "name": "Journal entries",
+    "count": 100
+   }
+  ]
+ },
+ {
+  "name": "Passing of the Age",
+  "steps": [
+   [
+    "Mr Mushroom"
+   ]
+  ],
+  "type": "Herald",
+  "from": "Mr Mushroom",
+  "todo": "Find Mr Mushroom in each of his spots around Pharloom."
+ },
+ {
+  "name": "Bone Bottom Supplies",
+  "steps": [
+   [
+    "Courier Delivery Bonebottom"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Bone Bottom",
+  "todo": "Deliver 5 Courier’s Swag to Flick in Bone Bottom.",
+  "reward": "150 rosaries (180 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "name": "Survivor’s Camp Supplies",
+  "steps": [
+   [
+    "Courier Delivery Fixer"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "The Marrow",
+  "todo": "Deliver 5 Courier’s Swag to Flick at the Survivors’ Camp.",
+  "reward": "150 rosaries (180 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "name": "Pilgrim’s Rest Supplies",
+  "steps": [
+   [
+    "Courier Delivery Pilgrims Rest"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Far Fields",
+  "todo": "Deliver 5 Courier’s Swag to Mort in Pilgrim’s Rest.",
+  "reward": "180 rosaries (200 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "name": "Songclave Supplies",
+  "steps": [
+   [
+    "Courier Delivery Songclave"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Songclave",
+  "todo": "Deliver 5 Courier’s Swag to the Caretaker in Songclave.",
+  "reward": "360 rosaries (410 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "name": "Fleatopia Supplies",
+  "steps": [
+   [
+    "Courier Delivery Fleatopia"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Putrified Ducts",
+  "todo": "Deliver 5 Courier’s Swag to Mooshka in Fleatopia.",
+  "reward": "410 rosaries (480 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ },
+ {
+  "name": "Queen’s Egg",
+  "steps": [
+   [
+    "Courier Delivery Dustpens Slave"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Sinner’s Road",
+  "todo": "Deliver 4 Queen’s Eggs to Styx on Sinner’s Road.",
+  "reward": "260 rosaries (290 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies Slave",
+    "name": "Queen’s Egg",
+    "count": 4
+   }
+  ]
+ },
+ {
+  "name": "Liquid Lacquer",
+  "steps": [
+   [
+    "Courier Delivery Mask Maker"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Mount Fay",
+  "todo": "Deliver 3 Liquid Lacquer to the Mask Maker on Mount Fay.",
+  "reward": "560 rosaries (650 in Act 3)",
+  "targets": [
+   {
+    "item": "Courier Supplies Mask Maker",
+    "name": "Liquid Lacquer",
+    "count": 3
+   }
+  ]
+ },
+ {
+  "name": "Pharloom Bay Supplies",
+  "steps": [
+   [
+    "Courier Delivery Bay"
+   ]
+  ],
+  "type": "Courier",
+  "from": "Couriers",
+  "area": "Pharloom Bay",
+  "todo": "Deliver 5 Courier’s Swag to Brack in Pharloom Bay.",
+  "reward": "410 rosaries (480 in Act 3)",
+  "dlc": true,
+  "targets": [
+   {
+    "item": "Courier Supplies",
+    "name": "Courier’s Swag",
+    "count": 5
+   }
+  ]
+ }
+]

@@ -13,6 +13,7 @@ function contextOf(save) {
     tool: names => names.some(n => tools[n] && tools[n].IsUnlocked && !tools[n].IsHidden),
     crest: n => !!(crests[n] && crests[n].IsUnlocked),
     quest: n => !!(quests[n] && (quests[n].IsCompleted || quests[n].WasEverCompleted)),
+    questOn: n => !!(quests[n] && quests[n].IsAccepted),
     questsDone: Object.values(quests).filter(q => q.IsCompleted || q.WasEverCompleted).length,
     has: n => ((coll[n] && coll[n].Amount) || 0) > 0,
     amount: n => (coll[n] && coll[n].Amount) || 0,
@@ -119,11 +120,11 @@ NEEDS.moss_mother = { label: 'Defeat Moss Mother', chk: ['flag', 'defeatedMossMo
 NEED_SOURCE.moss_mother = 'bosses:Moss Mother';
 function withGate(c, it) {
   const g = it.guide;
-  const needs = [...((g && g.needs) || [])];
+  const needs = [...((g && g.needs) || []), ...(it.gateNeeds || [])];
   // A guide's act is a gate too, and nothing outside the starting area is reachable before Moss Mother.
   if (g && g.when === 'act3' && !needs.includes('act3')) needs.push('act3');
   if (g && g.when === 'act2' && !needs.includes('act2') && !needs.includes('act3')) needs.push('act2');
-  if (g && it.key !== 'bosses:Moss Mother') needs.push('moss_mother');
+  if ((g || it.gateNeeds) && it.key !== 'bosses:Moss Mother') needs.push('moss_mother');
   // Every reelbug needs the Linecaster, and the game's data says which also need a lure.
   if (it.cat === 'reelbugs') {
     needs.push('linecaster');
@@ -152,8 +153,27 @@ function evaluate(save) {
   const bosses = DATA.bosses.map(b => withGate(c, { ...withLinks('bosses', b), status: c.check(b.chk) }));
   const endingsBits = c.num('CompletedEndings');
   const route = (typeof ROUTE !== 'undefined' ? ROUTE : []).map(r => ({ ...r, status: c.check(r.done) === true }));
+  // Fleas: one save flag each; requirements that name an ability become gates, the rest stay as text.
+  const needKey = Object.fromEntries(Object.entries(NEEDS).map(([k, v]) => [v.label, k]));
+  const fleas = (typeof FLEAS !== 'undefined' ? FLEAS : []).map(f => {
+    const parts = (f.needs || '').split(/\s*,\s*/).filter(Boolean);
+    return withGate(c, { key: 'fleas:' + f.flag, cat: 'fleas', name: f.name || 'Flea', named: !!f.name, area: f.area, how: f.where,
+      req: parts.filter(x => !needKey[x]).join(', '), gateNeeds: parts.map(x => needKey[x]).filter(Boolean), status: c.flag(f.flag) });
+  });
+  // Wishes: done when the last step is completed (either version where there are two), taken when a step is accepted.
+  const journal = (((c.pd.EnemyJournalKillData || {}).list) || []).filter(e => e.Record && e.Record.Kills > 0).length;   // Hunter's Journal entries recorded
+  const wishes = (typeof WISHES !== 'undefined' ? WISHES : []).map(w => {
+    const done = w.steps[w.steps.length - 1].some(k => c.quest(k));
+    const taken = !done && w.steps.some(alt => alt.some(k => c.questOn(k)));
+    const gate = [...(w.act === 3 ? ['act3'] : []), ...(w.dlc && w.name !== 'The Forgotten Sea' ? ['pharloom_bay'] : [])];
+    return withGate(c, { ...w, key: 'wishes:' + w.name, cat: 'wishes', how: w.todo, status: done, taken, gateNeeds: gate,
+      progress: (w.targets || []).map(t => ({ ...t, have: t.item === 'Journal Seen' ? journal : c.amount(t.item) })) });
+  });
+  // A wish that opens only after another one (Bellhart's Glory after Restoration of Bellhart) is not ready before it.
+  const wishDone = Object.fromEntries(wishes.map(w => [w.name, w.status]));
+  wishes.forEach(w => { w.afterMissing = (w.after || []).filter(n => !wishDone[n]); if (w.afterMissing.length) w.ready = false; });
   return {
-    c, cats, total, bosses, endingsBits, route,
+    c, cats, total, bosses, endingsBits, route, fleas, wishes,
     stored: Number(c.pd.completionPercentage) || 0,
     perm: c.num('permadeathMode'),
     hours: c.num('playTime') / 3600,
@@ -185,7 +205,7 @@ function evalAchievements(m, record) {
   const n = arr => arr.filter(i => i.status === true).length;
   const shards = cat('masks').count, frags = cat('spools').count, crests = cat('crests').count, hearts = c.num('silkRegenMax');
   const fleas = Object.keys(c.pd).filter(k => k.startsWith('SavedFlea_') && c.pd[k] === true).length
-    + (c.flag('CaravanLechSaved') ? 1 : 0) + (c.flag('tamedGiantFlea') ? 1 : 0);
+    + (c.flag('CaravanLechSaved') ? 1 : 0) + (c.flag('MetTroupeHunterWild') ? 1 : 0) + (c.flag('tamedGiantFlea') ? 1 : 0);
   const tubes = Object.keys(c.pd).filter(k => /^Unlocked.*Tube$/.test(k) && c.pd[k] === true).length;
   const bits = m.endingsBits, finished = (bits & 11) !== 0, lace = (bits & 8) !== 0;
   const R = (done, prog) => ({ done, prog: prog || null });
@@ -265,7 +285,7 @@ const progress = { base: {}, rec: {}, sid: Date.now() };
 // open or closed state of a fold, by key, with a default when the user has not touched it
 const foldAttr = (key, dflt) => ` data-key="${key}"${state.open.has(key) || (dflt && !state.shut.has(key)) ? ' open' : ''}`;
 function snapOf(m) {
-  const got = [...m.cats.flatMap(k => k.items), ...m.bosses].filter(i => i.status === true).map(i => i.key);
+  const got = [...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || [])].filter(i => i.status === true).map(i => i.key);
   // achievements as this save alone shows them: shared.dat is account-wide and would look like progress
   evalAchievements(m, null).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
   // A fingerprint: the game appends new tools, items and wishes to the end of these lists, so the first few names
@@ -326,7 +346,7 @@ function ago(t) {
 
 // Names for what was gained: items with their region when the name is shared (Mask Shard), bosses, achievements.
 function gainedList(m, keys, max) {
-  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses].map(i => [i.key, i]));
+  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses, ...(m.fleas || []), ...(m.wishes || [])].map(i => [i.key, i]));
   const ach = new Map((m.ach || []).map(a => ['ach:' + a.id, a]));
   const shown = keys.slice(0, max).map(k => {
     const it = items.get(k), a = ach.get(k);
@@ -506,6 +526,9 @@ function searchIndex(m) {
     for (const it of k.items) out.push({ kind: 'item', name: it.name, area: it.area || it.region || '', meta: CAT_LABEL[it.cat] || k.title,
       done: it.status === true, key: it.key, target: rowId(it), tab, extra: [it.room, it.how, it.hint].join(' ') });
   }
+  (m.wishes || []).forEach(w => out.push({ kind: 'item', name: w.name, area: w.area || '', meta: `Wish · ${w.type}`, done: !!w.status, key: w.key, target: rowId(w), tab: 'wishes', extra: [w.todo, w.reward, w.from].join(' ') }));
+  (m.fleas || []).forEach(f => out.push({ kind: 'item', name: f.named ? f.name : `Flea, ${f.area}`, area: f.area, meta: 'Flea', done: !!f.status, key: f.key, target: rowId(f), tab: 'fleas', extra: f.how }));
+  out.push({ kind: 'section', name: 'Wishes', target: 'wishes', tab: 'wishes', meta: 'Wishes tab' }, { kind: 'section', name: 'Fleas', target: 'fleas', tab: 'fleas', meta: 'Fleas tab' });
   for (const b of m.bosses) out.push({ kind: 'item', name: b.name, area: b.area || '', meta: b.dlc ? 'Pharloom Bay boss' : 'Boss',
     done: !!b.status, key: b.key, target: rowId(b), tab: b.dlc ? 'bay' : 'bosses', extra: b.gives || '' });
   ENDINGS.forEach(e => { const it = withLinks('endings', e);
@@ -635,7 +658,7 @@ function goTo(e) {
 const rowId = it => 'it-' + String(it.key || it.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
 function gateLine(it) {
-  if (!it.guide || it.status === true || !it.needs) return '';
+  if ((!it.guide && !it.gateNeeds) || it.status === true || !it.needs) return '';
   if (it.missingNeeds && it.missingNeeds.includes('moss_mother'))
     return '<div class="gate locked">Locked until you beat Moss Mother</div>';
   if (it.missingNeeds && it.missingNeeds.length)
@@ -776,6 +799,8 @@ function areaList(m) {
   });
   m.cats.forEach(k => k.items.forEach(it => put(it, k.id)));
   m.bosses.forEach(b => put(b, 'bosses'));
+  (m.fleas || []).forEach(f => put(f, 'fleas'));
+  (m.wishes || []).filter(w => w.area).forEach(w => put(w, 'wishes'));
   const list = [...map.values()];
   list.forEach(a => {
     a.total = a.things.length;
@@ -790,7 +815,7 @@ function areaList(m) {
 function areaRow(t) {
   const kind = t.cat === 'bosses' ? 'Boss' : CAT_LABEL[t.cat];
   const it = { ...t.it, kindLabel: t.it.type || kind === t.it.name ? '' : kind };
-  const html = t.cat === 'bosses' ? bossRow(it) : itemRow(it);
+  const html = t.cat === 'bosses' ? bossRow(it) : t.cat === 'fleas' ? fleaRow(it) : t.cat === 'wishes' ? wishRow(it) : itemRow(it);
   return html.replace(' id="it-', ' id="ar-');              // the same row also lives in its own tab
 }
 
@@ -1002,10 +1027,95 @@ function reelbugRow(it, st) {
     <div class="where">${linkRow(it)}</div></li>`;
 }
 
+/* ---------- wishes and fleas ---------- */
+const WISH_GROUPS = [['Bellhart', 'Bellhart wishwall'], ['Songclave', 'Songclave wishwall'], ['Bone Bottom', 'Bone Bottom wishwall'],
+  ['Pharloom Bay', 'Pharloom Bay wishwall'], ['person', 'From people you meet'], ['courier', 'Courier deliveries']];
+const wishGroup = w => w.board || (w.type === 'Courier' ? 'courier' : 'person');
+// The item a wish gives, when the tracker lists it (its guide names the wish).
+function wishItem(m, w) {
+  const items = m.cats.filter(k => k.pctMax > 0).flatMap(k => k.items);
+  return items.find(i => (i.how || '').includes(w.name)) || null;
+}
+
+function wishRow(w) {
+  const m = state.slots[state.active].model;
+  const st = w.status ? 'done' : 'missing';
+  const chips = `<span class="chip">${esc(w.type)}</span>` + (w.act === 3 ? '<span class="chip act">Act 3</span>' : '')
+    + (w.dlc ? '<span class="chip dlc">Pharloom Bay</span>' : '') + (w.taken ? '<span class="chip yellow">taken</span>' : '') + dangerChip(w);
+  const item = wishItem(m, w);
+  const prog = !w.status && w.progress.length ? `<div class="wprog">${w.progress.map(t =>
+    `<span class="${t.have >= t.count ? 'ok' : ''}">${esc(t.name)} <b>${t.have} / ${t.count}</b></span>`).join('')}</div>` : '';
+  const reward = w.reward ? `<div class="wreward">Reward: <b>${esc(w.reward)}</b>${item ? ` · <a href="#${rowId(item)}" data-goto="${esc(rowId(item))}">counts toward completion${item.status === true ? ' (you have it)' : ''}</a>` : ''}</div>` : '';
+  return `<li class="item ${st}" id="${rowId(w)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(w.name)}${chips}</div>
+      ${w.area ? placeTag(w.area) : ''}
+      ${w.status ? '' : w.taken && w.progress.length && w.progress.every(t => t.have >= t.count) ? '<div class="gate ready">Ready to hand in</div>' : w.taken ? '<div class="gate ready">Taken: in progress</div>' : w.afterMissing && w.afterMissing.length ? `<div class="gate locked">Opens after ${esc(w.afterMissing.join(', '))}</div>` : gateLine(w)}
+      <div class="how">${esc(w.todo)}</div>
+      ${prog}
+      <div class="req">From ${esc(w.from)}${w.board ? ` · ${esc(w.board)} wishwall` : ''}</div>
+      ${reward}</div>
+    <div class="where"></div></li>`;
+}
+
+function fleaRow(f) {
+  const st = f.status ? 'done' : 'missing';
+  return `<li class="item ${st}" id="${rowId(f)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div><div class="nm">${esc(f.name)}${f.named ? '<span class="chip">named flea</span>' : ''}${dangerChip(f)}</div>
+      ${placeTag(f.area)}
+      ${gateLine(f)}
+      <div class="how">${esc(f.how)}</div>
+      ${f.req ? `<div class="req">Needs: ${esc(f.req)}</div>` : ''}</div>
+    <div class="where"></div></li>`;
+}
+
+function renderWishes(m) {
+  const list = m.wishes || [];
+  if (!list.length) return '';
+  const done = list.filter(w => w.status).length, taken = list.filter(w => w.taken);
+  const counting = list.filter(w => !w.status).map(w => [w, wishItem(m, w)]).filter(([, i]) => i && i.status !== true);
+  const order = (a, b) => (b.taken - a.taken) || ((a.status === true) - (b.status === true)) || ((b.ready ? 1 : 0) - (a.ready ? 1 : 0)) || a.name.localeCompare(b.name);
+  const groups = WISH_GROUPS.map(([g, title]) => {
+    const rows = list.filter(w => wishGroup(w) === g && matches(w)).sort(order);
+    return rows.length ? `<h3 class="sub-h">${esc(title)}<span class="sub-n">${list.filter(w => wishGroup(w) === g && w.status).length} / ${list.filter(w => wishGroup(w) === g).length}</span></h3>
+      <ul class="items">${rows.map(wishRow).join('')}</ul>` : '';
+  }).join('');
+  return `<section class="cat" id="wishes-list"><div class="cat-head"><h2>Wishes</h2>
+      <span class="tally"><b>${done}</b> / ${list.length} done${taken.length ? ` · ${taken.length} taken` : ''}</span></div>
+    <p class="cat-note">Every wish in the game, from the wishwalls and from people you meet, read from the game’s own quest data. Taken wishes come first and show how many of each thing you have.${counting.length
+      ? ` <b>${counting.length}</b> still give something that counts toward completion: ${counting.map(([w]) => esc(w.name)).join(', ')}.` : ''}</p>
+    ${groups || '<p class="empty">No wishes left. Choose Everything to see the finished ones.</p>'}</section>`;
+}
+
+const FLEA_STEPS = [[5, 'Flea Brew', 'Caravan to Greymoor'], [12, 'Spool Fragment', 'to Blasted Steps'], [22, 'Tool Pouch', 'to the Pale Lake'], [30, 'Egg of Flealia', 'Festival of the Flea']];
+function renderFleas(m) {
+  const list = m.fleas || [];
+  if (!list.length) return '';
+  const n = list.filter(f => f.status).length;
+  const marks = FLEA_STEPS.map(([at, what]) => `<li class="ms${n >= at ? ' got' : ''}" style="left:${(100 * at / 30).toFixed(1)}%"><span class="ms-dot"></span>
+      <span class="ms-l">${at}<span class="ms-t"><br>${esc(what)}</span></span></li>`).join('');
+  const next = FLEA_STEPS.find(([at]) => n < at);
+  const areas = [...new Set(list.map(f => f.area))];
+  const groups = areas.map(a => {
+    const rows = list.filter(f => f.area === a && matches(f));
+    return rows.length ? `<h3 class="sub-h">${esc(a)}<span class="sub-n">${list.filter(f => f.area === a && f.status).length} / ${list.filter(f => f.area === a).length}</span></h3>
+      <ul class="items">${rows.sort((x, y) => (x.status === true) - (y.status === true) || ((y.ready ? 1 : 0) - (x.ready ? 1 : 0))).map(fleaRow).join('')}</ul>` : '';
+  }).join('');
+  return `<section class="cat" id="fleas-list"><div class="cat-head"><h2>Fleas</h2>
+      <span class="tally"><b>${n}</b> / 30 rescued</span></div>
+    <div class="fishhead"><div class="fh-num"><b>${n}</b><span>/ 30 rescued</span></div>
+      <div class="fh-bar"><div class="bar big"><i style="width:${(100 * n / 30).toFixed(1)}%"></i></div><ul class="ms-list">${marks}</ul></div>
+      <p class="fwait">${next ? `<b>${next[0] - n} more</b> for the ${esc(next[1])} from Fleamaster Mooshka (the caravan moves ${esc(next[2])}).` : 'All 30 rescued: Mooshka has the Egg of Flealia for you, and the Festival of the Flea is open in Act 3.'}
+        ${n > 0 && n < 30 ? ' Once Vog is found she sells the places of the fleas you are still missing.' : ''}</p></div>
+    <p class="cat-note">The Lost Fleas wish starts at the Flea Caravan in the Marrow. Three of the 30 are named: Kratt, Vog and the Huge Flea. Each row says where to look and what you need.</p>
+    ${groups || '<p class="empty">All fleas rescued. Choose Everything to see them.</p>'}</section>`;
+}
+
 /* ---------- what to focus on next ---------- */
-const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12 };
+const CAT_ORDER = { abilities: 0, bosses: 1, crests: 2, hearts: 3, needle: 4, masks: 5, spools: 6, kits: 7, pouches: 8, relics: 9, tools: 10, bay: 11, reelbugs: 12, fleas: 13, wishes: 14 };
 const CAT_LABEL = { abilities: 'Ability', bosses: 'Boss', crests: 'Crest', hearts: 'Silk Heart', needle: 'Needle', masks: 'Mask Shard',
-  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug' };
+  spools: 'Spool Fragment', kits: 'Crafting Kit', pouches: 'Tool Pouch', relics: 'Relic', tools: 'Tool', bay: 'Pharloom Bay', reelbugs: 'Reelbug', fleas: 'Flea', wishes: 'Wish' };
 
 function focusLink(it, text) {
   return `<a class="jump" href="#${rowId(it)}" data-key="${esc(it.key)}">${esc(text || it.name)}</a>`;
@@ -1123,6 +1233,8 @@ const TABS = [
   { id: 'bosses', label: 'Bosses & endings' },
   { id: 'bay', label: 'Pharloom Bay', cats: ['bay'] },
   { id: 'fishing', label: 'Fishing' },
+  { id: 'wishes', label: 'Wishes' },
+  { id: 'fleas', label: 'Fleas' },
   { id: 'achievements', label: 'Achievements' },
 ];
 const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
@@ -1258,6 +1370,8 @@ function renderLedger(m) {
     (m.ach || []).length - gotN);
 
   add('areas', state.q ? '' : renderAreas(m));
+  add('wishes', renderWishes(m), (m.wishes || []).filter(w => !w.status).length);
+  add('fleas', renderFleas(m), (m.fleas || []).filter(f => !f.status).length);
   add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
