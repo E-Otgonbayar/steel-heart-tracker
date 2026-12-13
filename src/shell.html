@@ -83,7 +83,11 @@
         <button type="button" data-f="missing" aria-pressed="true">To do</button>
         <button type="button" data-f="all" aria-pressed="false">Everything</button>
       </div>
-      <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+      <div class="qwrap">
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search, then press Enter to go to the best match"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlist" autocomplete="off" enterkeyhint="go">
+        <ul id="qlist" role="listbox" aria-label="Matches" hidden></ul>
+      </div>
       <span class="count" id="count"></span>
     </div>
     <div id="ledger"></div>

@@ -45,7 +45,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; }
-html { scroll-padding-top: 120px; }
+html { scroll-padding-top: 140px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; }
@@ -187,6 +187,30 @@ details.drop[open] { padding-bottom: 14px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
 .seg button { border: 0; background: none; padding: 8px 16px; cursor: pointer; font-size: 14px; min-height: 40px; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.qwrap { position: relative; flex: 1 1 220px; min-width: 0; }
+.qwrap #q { width: 100%; }
+#qlist { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 22px 48px rgb(0 0 0 / .35);
+  max-height: min(64vh, 520px); overflow: auto; overscroll-behavior: contain; }
+.qopt { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 11px;
+  cursor: pointer; min-height: 52px; }
+.qopt[aria-selected="true"] { background: var(--thread-soft); }
+.qk { justify-self: center; width: 11px; height: 11px; transform: rotate(45deg); border: 2px solid var(--muted); }
+.qopt.done .qk { background: var(--brass); border-color: var(--brass); }
+.qopt.k-section .qk { transform: none; width: 16px; height: 12px; border: 0; border-block: 2px solid var(--thread);
+  background: linear-gradient(var(--thread), var(--thread)) center / 100% 2px no-repeat; }
+.qt { min-width: 0; }
+.qn { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.qopt.done .qn { color: var(--muted); }
+.qn mark { background: none; color: var(--thread); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.qm { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+.qm b { font-family: var(--display); font-weight: 400; font-size: 14px; color: var(--ink); }
+.qdone { color: var(--brass); font-weight: 600; }
+.qgo { font-size: 13px; font-weight: 600; color: var(--thread); padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; visibility: hidden; }
+.qopt[aria-selected="true"] .qgo { visibility: visible; }
+.qnone { padding: 12px; font-size: 14px; color: var(--muted); }
+.qfoot { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 9px 12px 5px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; color: var(--ink); background: var(--bg); }
 #q { flex: 1 1 200px; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 9px 16px; font-size: 16px; min-height: 40px; }
 .count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tabpane > .cat:first-child, .tabpane > .focus:first-child { margin-top: 10px; }
@@ -374,7 +398,9 @@ footer a { color: var(--thread); }
   .readout { margin-top: 30px; font-size: 13px; }
   .tools-bar { gap: 8px; padding-bottom: 10px; }
   .seg button { padding: 8px 12px; }
-  #q { flex: 1 1 120px; }
+  .qwrap { flex: 1 1 120px; position: static; }
+  #qlist { top: calc(100% - 4px); max-height: 60vh; }
+  .qgo { display: none; }
   .count:not(.found) { display: none; }
   .gauges { gap: 0 16px; }
   .gname, .gauge .gval { font-size: 14px; }
@@ -473,7 +499,11 @@ footer a { color: var(--thread); }
         <button type="button" data-f="missing" aria-pressed="true">To do</button>
         <button type="button" data-f="all" aria-pressed="false">Everything</button>
       </div>
-      <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+      <div class="qwrap">
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search, then press Enter to go to the best match"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlist" autocomplete="off" enterkeyhint="go">
+        <ul id="qlist" role="listbox" aria-label="Matches" hidden></ul>
+      </div>
       <span class="count" id="count"></span>
     </div>
     <div id="ledger"></div>
@@ -5891,7 +5921,146 @@ function matches(it) {
   const g = it.guide ? [it.guide.steps.join(' '), it.guide.other, it.guide.tip].join(' ') : '';
   const hay = [it.name, it.area, it.room, it.how, it.req, it.type, it.source, it.region, it.hint, it.lure,
     (it.spots || []).map(x => x.slice(2).join(' ')).join(' '), (it.bait || []).join(' '), g].join(' ').toLowerCase();
-  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  return hit(hay);
+}
+
+/* ---------- search ---------- */
+// Fold text for matching: no case, accents, apostrophes or punctuation ("Hunter’s March" = "hunters march").
+const fold = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'`]/g, '')
+  .toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+function hit(hay) {
+  const h = fold(hay);
+  return fold(state.q).split(' ').filter(Boolean).every(w => h.includes(w));
+}
+
+// Everything the search box can jump to: items, bosses, endings, achievements and the sections themselves.
+const SEARCH_IDX = new WeakMap();
+function searchIndex(m) {
+  if (SEARCH_IDX.has(m)) return SEARCH_IDX.get(m);
+  const out = [];
+  const tabName = id => ((TABS.find(t => t.id === id) || {}).label || '') + ' tab';
+  for (const k of m.cats) {
+    const tab = k.id === 'reelbugs' ? 'fishing' : TAB_OF_CAT[k.id];
+    out.push({ kind: 'section', name: k.id === 'reelbugs' ? 'Fishing · Reelbugs' : k.title, target: k.id === 'reelbugs' ? 'fishing' : k.id, tab, meta: `${tabName(tab)} · ${k.count} / ${k.max}` });
+    for (const it of k.items) out.push({ kind: 'item', name: it.name, area: it.area || it.region || '', meta: CAT_LABEL[it.cat] || k.title,
+      done: it.status === true, key: it.key, target: rowId(it), tab, extra: [it.room, it.how, it.hint].join(' ') });
+  }
+  for (const b of m.bosses) out.push({ kind: 'item', name: b.name, area: b.area || '', meta: b.dlc ? 'Pharloom Bay boss' : 'Boss',
+    done: !!b.status, key: b.key, target: rowId(b), tab: b.dlc ? 'bay' : 'bosses', extra: b.gives || '' });
+  ENDINGS.forEach(e => { const it = withLinks('endings', e);
+    out.push({ kind: 'item', name: e.name, area: '', meta: `Ending · ${e.act}`, done: !!(m.endingsBits & e.bit), key: it.key, target: rowId(it), tab: 'bosses', extra: e.how }); });
+  (m.ach || []).forEach(a => out.push({ kind: 'item', name: a.name, area: '', meta: 'Achievement', done: !!a.got,
+    target: 'ach-' + a.id.toLowerCase(), tab: 'achievements', extra: a.desc }));
+  [['focus', 'What to focus on next', 'next'], ['bosses', 'Bosses', 'bosses'], ['endings', 'Endings', 'bosses'],
+   ['baybosses', 'Pharloom Bay bosses', 'bay'], ['achievements', 'Achievements', 'achievements']]
+    .forEach(([target, name, tab]) => out.push({ kind: 'section', name, target, tab, meta: tabName(tab) }));
+  out.forEach(e => { e.fn = fold(e.name); e.fa = fold(e.area); e.fx = fold(e.meta + ' ' + (e.extra || '')); });
+  SEARCH_IDX.set(m, out);
+  return out;
+}
+
+// One typo allowed in a word of four letters or more.
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++d > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return d + (a.length - i) + (b.length - j) <= 1;
+}
+
+function scoreEntry(e, q, words) {
+  const n = e.fn, nw = n.split(' '), fa = ' ' + e.fa, fx = ' ' + e.fx;
+  const word = (h, w) => h.includes(' ' + w);   // a word that starts with w
+  let s = 0;
+  if (n === q) s = 100;
+  else if (n.startsWith(q)) s = 90;
+  else if (words.every(w => nw.some(x => x.startsWith(w)))) s = 80;
+  else if (n.includes(q)) s = 70;
+  else if (words.every(w => n.includes(w))) s = 60;
+  else if (words.every(w => n.includes(w) || word(fa, w))) s = 45;
+  else if (words.every(w => n.includes(w) || word(fa, w) || word(fx, w))) s = 25;
+  else if (words.every(w => w.length >= 4 ? nw.some(x => near(w, x.slice(0, w.length + 1)) || near(w, x)) : nw.some(x => x.startsWith(w)))) s = 18;
+  if (!s) return 0;
+  return s + (e.kind === 'section' ? 6 : 0) - (e.done ? 4 : 0);
+}
+
+function suggest(qRaw) {
+  const q = fold(qRaw), words = q.split(' ').filter(Boolean);
+  if (!q || !state.slots[state.active]) return [];
+  return searchIndex(state.slots[state.active].model)
+    .map(e => [scoreEntry(e, q, words), e]).filter(x => x[0] > 0)
+    .sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length)
+    .slice(0, 8).map(x => x[1]);
+}
+
+// Mark the typed words inside a name.
+function markName(name, qRaw) {
+  let html = esc(name);
+  fold(qRaw).split(' ').filter(w => w.length > 1).forEach(w => {
+    const i = html.toLowerCase().indexOf(w);
+    if (i >= 0 && !/<[^>]*$/.test(html.slice(0, i))) html = html.slice(0, i) + '<mark>' + html.slice(i, i + w.length) + '</mark>' + html.slice(i + w.length);
+  });
+  return html;
+}
+
+const sug = { list: [], active: -1 };
+function renderSuggest() {
+  const box = $('#qlist'), q = $('#q').value.trim();
+  sug.list = suggest(q);
+  sug.active = sug.list.length ? 0 : -1;
+  if (!q) return closeSuggest();
+  const fine = matchMedia('(pointer: fine)').matches;
+  box.innerHTML = (sug.list.length ? sug.list.map((e, i) => {
+    const p = splitPlace(e.area);
+    const meta = esc(e.meta) + (p ? ` · <b>${esc(p[0])}</b>${p[1] ? ' ' + esc(p[1]) : ''}` : '') + (e.done ? ' · <span class="qdone">collected</span>' : '');
+    return `<li role="option" id="qo-${i}" class="qopt k-${e.kind}${e.done ? ' done' : ''}" data-i="${i}" aria-selected="${i === sug.active}">
+      <span class="qk" aria-hidden="true"></span><span class="qt"><span class="qn">${markName(e.name, q)}</span><span class="qm">${meta}</span></span>
+      <span class="qgo" aria-hidden="true">${e.kind === 'section' ? 'Open' : 'Go'}</span></li>`;
+  }).join('') : `<li class="qnone">No item or section is called “${esc(q)}”. The list below shows anything that mentions it.</li>`)
+    + (fine && sug.list.length ? '<li class="qfoot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go there · <kbd>Esc</kbd> close</li>' : '');
+  box.hidden = false;
+  $('#q').setAttribute('aria-expanded', 'true');
+  $('#q').setAttribute('aria-activedescendant', sug.active >= 0 ? 'qo-' + sug.active : '');
+}
+function closeSuggest() {
+  $('#qlist').hidden = true;
+  $('#q').setAttribute('aria-expanded', 'false');
+  $('#q').removeAttribute('aria-activedescendant');
+}
+function moveSuggest(d) {
+  if (!sug.list.length) return;
+  sug.active = (sug.active + d + sug.list.length) % sug.list.length;
+  document.querySelectorAll('#qlist .qopt').forEach((o, i) => o.setAttribute('aria-selected', i === sug.active));
+  const o = $('#qo-' + sug.active);
+  if (o) { o.scrollIntoView({ block: 'nearest' }); $('#q').setAttribute('aria-activedescendant', o.id); }
+}
+
+// Go to a suggestion: clear the search, open the right tab, show the row (switching to "Everything" if it is
+// already collected), open its guide, scroll to it and flash it.
+function goTo(e) {
+  closeSuggest();
+  state.q = ''; $('#q').value = '';
+  if (e.key) state.open.add(e.key);
+  const m = state.slots[state.active].model;
+  renderLedger(m);
+  if (TABS.some(t => t.id === e.target)) { showTab(e.target, true); $('#q').blur(); return; }
+  let el = document.getElementById(e.target);
+  if (!el && e.kind === 'item' && (state.filter === 'missing' || state.fishTier !== 'all')) {
+    state.filter = 'all'; state.fishTier = 'all';
+    try { localStorage.setItem('shk-filter', 'all'); } catch (err) {}
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all'));
+    renderLedger(m);
+    el = document.getElementById(e.target);
+  }
+  if (!el) { showTab(e.tab, true); $('#q').blur(); return; }
+  const pane = el.closest('.tabpane');
+  if (pane) showTab(pane.dataset.tab);
+  $('#q').blur();
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (e.kind === 'item') { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
 }
 
 const rowId = it => 'it-' + String(it.key || it.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
@@ -6145,7 +6314,7 @@ const bossMatch = b => {
   if (state.filter === 'missing' && b.status === true) return false;
   if (!state.q) return true;
   const hay = [b.name, b.area, b.gives, b.note].join(' ').toLowerCase();
-  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  return hit(hay);
 };
 const bossRow = b => itemRow({ ...b, how: b.gives, req: null, warn: b.risk ? b.note : null, note: b.risk ? null : b.note });
 
@@ -6187,7 +6356,7 @@ function renderLedger(m) {
     if (state.filter === 'missing' && a.got) return false;
     if (!state.q) return true;
     const hay = [a.name, a.desc, a.prog].join(' ').toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+    return hit(hay);
   });
   const rec = state.record;
   const achNote = rec
@@ -6559,7 +6728,7 @@ function init() {
   const scaleRO = new ResizeObserver(() => fitScale());
   scaleRO.observe($('#scale'));
   // "/" jumps to search, Esc clears it.
-  if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search items, areas, rooms (press /)';
+  if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search, then Enter to jump (press / to start)';
   else if (matchMedia('(max-width: 640px)').matches) $('#q').placeholder = 'Search';
   document.addEventListener('keydown', e => {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -6568,7 +6737,18 @@ function init() {
     e.preventDefault(); $('#q').focus(); $('#q').select();
   });
   $('#q').addEventListener('keydown', e => {
-    if (e.key === 'Escape' && $('#q').value) { e.preventDefault(); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); }
+    const open = !$('#qlist').hidden;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!open && $('#q').value.trim()) renderSuggest(); else moveSuggest(e.key === 'ArrowDown' ? 1 : -1);
+      e.preventDefault();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!sug.list.length && $('#q').value.trim()) sug.list = suggest($('#q').value.trim());
+      if (sug.list.length) goTo(sug.list[Math.max(0, sug.active)]);
+    } else if (e.key === 'Escape') {
+      if (open) { e.preventDefault(); closeSuggest(); }
+      else if ($('#q').value) { e.preventDefault(); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); closeSuggest(); }
+    }
   });
   // Back to the top once the header is out of sight.
   const topIO = new IntersectionObserver(([en]) => { $('#totop').hidden = en.isIntersecting; });
@@ -6593,7 +6773,15 @@ function init() {
     renderLedger(state.slots[state.active].model);
   }));
   document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === state.filter));
-  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); });
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); renderSuggest(); });
+  $('#q').addEventListener('focus', () => { if ($('#q').value.trim()) renderSuggest(); });
+  $('#q').addEventListener('blur', () => setTimeout(closeSuggest, 150));
+  $('#qlist').addEventListener('mousedown', e => e.preventDefault());       // keep focus while clicking a suggestion
+  $('#qlist').addEventListener('click', e => { const o = e.target.closest('.qopt'); if (o) goTo(sug.list[Number(o.dataset.i)]); });
+  $('#qlist').addEventListener('mousemove', e => {
+    const o = e.target.closest('.qopt');
+    if (o && Number(o.dataset.i) !== sug.active) moveSuggest(Number(o.dataset.i) - sug.active);
+  });
   const drop = $('#drop');
   ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
