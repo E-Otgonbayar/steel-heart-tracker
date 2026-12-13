@@ -24,6 +24,7 @@
   --bg: #F6F1E8; --panel: #FFFDF8; --band: #EDE4D5; --ink: #1B1416; --muted: #6E6164; --line: #E1D6C6;
   --thread: #A51F38; --thread-soft: #F4DADD; --brass: #8A6A1C; --brass-soft: #F0E5C8; --steel: #3E5A70;
   --on-thread: #FFFFFF; --track: #DCCFBD;
+  --pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
   --display: 'Marcellus SC', 'Trajan Pro', Georgia, serif;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -237,8 +238,9 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 /* Places read like labels on the game's map: region in the title face with a red pin, the exact spot after it. */
 .place { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 5px; }
 .place::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; margin-right: -2px; background: var(--thread);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
-.pl-r { font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--ink); }
+  -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.pl-r { font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--ink); text-decoration: none; }
+a.pl-r:hover, a.pl-r:focus-visible { color: var(--thread); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .pl-d { font-size: 14px; color: var(--muted); }
 .place.sm { margin-top: 1px; column-gap: 6px; }
 .place.sm::before { width: 10px; height: 13px; }
@@ -344,7 +346,7 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
 .fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--brass-soft); font-size: 14px; }
 .fishguide { display: grid; gap: 4px; margin-top: 10px; }
 .fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; }
-.fgrid.spots .fcard h3::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; background: var(--thread); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fgrid.spots .fcard h3::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
 .fgrid.spots .fcard h3 .fcount { margin-left: auto; }
 .fgrid.spots .fcount { font-family: var(--body); font-size: 13px; font-weight: 600; }
 .fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
@@ -353,6 +355,8 @@ ul.spots { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
 ul.spots li { padding: 2px 0; }
 ul.spots b { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; color: var(--thread); }
 ul.spots .sa { font-family: var(--display); font-size: 16px; color: var(--ink); margin-right: 4px; }
+a.sa { text-decoration: none; }
+a.sa:hover, a.sa:focus-visible { color: var(--thread); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- toasts, footer ---------- */
 .item.fresh { animation: freshGlow 2.4s ease-out 2; }
@@ -410,6 +414,39 @@ footer a { color: var(--thread); }
   .fh-bar { padding-bottom: 28px; }
   .gauges { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .silk { height: 160px; }
+}
+
+/* ---------- by area ---------- */
+.area-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+.area-chip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; align-content: start; text-align: left;
+  padding: 11px 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; min-height: 64px; }
+.area-chip:hover { border-color: var(--muted); }
+.area-chip[aria-pressed="true"] { border-color: var(--thread); box-shadow: inset 0 0 0 1px var(--thread); background: var(--thread-soft); }
+.ac-n { font-family: var(--display); font-size: 18px; line-height: 1.15; display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.ac-n::before { content: ""; flex: none; align-self: center; width: 10px; height: 13px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.ac-c { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-left: 17px; }
+.ac-c b { color: var(--ink); font-weight: 600; }
+.ac-c i { font-style: normal; color: var(--brass); font-weight: 600; }
+.ac-bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: 5px; }
+.ac-bar i { display: block; height: 100%; background: var(--brass); border-radius: 3px; }
+.area-chip.clear { opacity: .7; }
+.area-more { border: 1px dashed var(--line); background: none; border-radius: 12px; min-height: 64px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--thread); }
+.area-more:hover { border-color: var(--thread); }
+.area-detail { padding-top: 34px; }
+.area-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.area-name { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; display: flex; align-items: center; gap: 12px; }
+.area-name::before { content: ""; flex: none; width: 20px; height: 27px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.area-head .tally { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.area-head .tally b { color: var(--ink); font-size: 17px; }
+.area-detail > .bar.big { margin: 12px 0 4px; }
+.area-detail > .bar.big i { background: var(--brass); }
+.area-link { text-decoration: none; }
+.area-link:hover { color: var(--thread); }
+.qopt.k-area .qk { transform: none; width: 12px; height: 16px; border: 0; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+@media (max-width: 640px) {
+  .area-pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .area-chip { padding: 10px 12px; min-height: 58px; }
+  .ac-n { font-size: 16px; }
 }
 
 </style>
@@ -5951,6 +5988,8 @@ function searchIndex(m) {
     out.push({ kind: 'item', name: e.name, area: '', meta: `Ending · ${e.act}`, done: !!(m.endingsBits & e.bit), key: it.key, target: rowId(it), tab: 'bosses', extra: e.how }); });
   (m.ach || []).forEach(a => out.push({ kind: 'item', name: a.name, area: '', meta: 'Achievement', done: !!a.got,
     target: 'ach-' + a.id.toLowerCase(), tab: 'achievements', extra: a.desc }));
+  areaList(m).forEach(a => out.push({ kind: 'area', name: a.name, area: '', target: a.name, tab: 'areas',
+    meta: `Area · ${a.left ? `${a.left} left${a.ready ? `, ${a.ready} you can get now` : ''}` : 'all done'}` }));
   [['focus', 'What to focus on next', 'next'], ['bosses', 'Bosses', 'bosses'], ['endings', 'Endings', 'bosses'],
    ['baybosses', 'Pharloom Bay bosses', 'bay'], ['achievements', 'Achievements', 'achievements']]
     .forEach(([target, name, tab]) => out.push({ kind: 'section', name, target, tab, meta: tabName(tab) }));
@@ -5984,7 +6023,7 @@ function scoreEntry(e, q, words) {
   else if (words.every(w => n.includes(w) || word(fa, w) || word(fx, w))) s = 25;
   else if (words.every(w => w.length >= 4 ? nw.some(x => near(w, x.slice(0, w.length + 1)) || near(w, x)) : nw.some(x => x.startsWith(w)))) s = 18;
   if (!s) return 0;
-  return s + (e.kind === 'section' ? 6 : 0) - (e.done ? 4 : 0);
+  return s + (e.kind !== 'item' ? 6 : 0) - (e.done ? 4 : 0);
 }
 
 function suggest(qRaw) {
@@ -6018,7 +6057,7 @@ function renderSuggest() {
     const meta = esc(e.meta) + (p ? ` · <b>${esc(p[0])}</b>${p[1] ? ' ' + esc(p[1]) : ''}` : '') + (e.done ? ' · <span class="qdone">collected</span>' : '');
     return `<li role="option" id="qo-${i}" class="qopt k-${e.kind}${e.done ? ' done' : ''}" data-i="${i}" aria-selected="${i === sug.active}">
       <span class="qk" aria-hidden="true"></span><span class="qt"><span class="qn">${markName(e.name, q)}</span><span class="qm">${meta}</span></span>
-      <span class="qgo" aria-hidden="true">${e.kind === 'section' ? 'Open' : 'Go'}</span></li>`;
+      <span class="qgo" aria-hidden="true">${e.kind === 'item' ? 'Go' : 'Open'}</span></li>`;
   }).join('') : `<li class="qnone">No item or section is called “${esc(q)}”. The list below shows anything that mentions it.</li>`)
     + (fine && sug.list.length ? '<li class="qfoot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go there · <kbd>Esc</kbd> close</li>' : '');
   box.hidden = false;
@@ -6042,6 +6081,7 @@ function moveSuggest(d) {
 // already collected), open its guide, scroll to it and flash it.
 function goTo(e) {
   closeSuggest();
+  if (e.kind === 'area') { $('#q').value = ''; state.q = ''; $('#q').blur(); return openArea(e.target); }
   state.q = ''; $('#q').value = '';
   if (e.key) state.open.add(e.key);
   const m = state.slots[state.active].model;
@@ -6114,7 +6154,99 @@ function splitPlace(str) {
 function placeTag(str, small) {
   const p = splitPlace(str);
   if (!p) return '';
-  return `<div class="place${small ? ' sm' : ''}"><span class="pl-r">${esc(p[0])}</span>${p[1] ? `<span class="pl-d">${esc(p[1])}</span>` : ''}</div>`;
+  const r = regionsOf(str)[0];
+  return `<div class="place${small ? ' sm' : ''}"><a class="pl-r" href="#areas" data-area="${esc(r)}" title="Everything in ${esc(r)}">${esc(p[0])}</a>${p[1] ? `<span class="pl-d">${esc(p[1])}</span>` : ''}</div>`;
+}
+
+// The regions a place belongs to: "Sinner's Road" and "Sinner’s Road" are one, "Coral Tower memory" is in the
+// Sands of Karak, and an item listed in several regions shows in each.
+const AREA_ALIAS = { 'coral tower': 'Sands of Karak', voltnest: 'Sands of Karak', 'open sea': 'Pharloom Bay', 'reelers raft': 'Pharloom Bay' };
+function regionsOf(str) {
+  const p = splitPlace(str);
+  if (!p) return [];
+  return p[0].split(/\s*,\s*/).map(r => {
+    const n = normPlace(r);
+    const known = REGIONS.find(x => normPlace(x) === n) || REGIONS.find(x => n.includes(normPlace(x)));
+    if (known) return known;
+    const al = Object.keys(AREA_ALIAS).find(k => n.replace(/'/g, '').includes(k));
+    return al ? AREA_ALIAS[al] : r;
+  });
+}
+
+// Every region with what is in it (items, bosses, reelbugs), most you can get right now first.
+const AREA_IDX = new WeakMap();
+function areaList(m) {
+  if (AREA_IDX.has(m)) return AREA_IDX.get(m);
+  const map = new Map();
+  // Reelbugs go where they bite: the areas of their three best spots.
+  const where = (it, cat) => cat === 'reelbugs' && (it.spots || []).length
+    ? [...new Set(it.spots.slice(0, 3).flatMap(x => regionsOf(x[2])))] : regionsOf(it.area || it.region);
+  const put = (it, cat) => where(it, cat).forEach(name => {
+    const key = normPlace(name);
+    if (!map.has(key)) map.set(key, { key, name, things: [] });
+    map.get(key).things.push({ it, cat });
+  });
+  m.cats.forEach(k => k.items.forEach(it => put(it, k.id)));
+  m.bosses.forEach(b => put(b, 'bosses'));
+  const list = [...map.values()];
+  list.forEach(a => {
+    a.total = a.things.length;
+    a.left = a.things.filter(t => t.it.status !== true).length;
+    a.ready = a.things.filter(t => t.it.status !== true && t.it.ready).length;
+  });
+  list.sort((x, y) => (y.ready - x.ready) || (y.left - x.left) || x.name.localeCompare(y.name));
+  AREA_IDX.set(m, list);
+  return list;
+}
+
+function areaRow(t) {
+  const kind = t.cat === 'bosses' ? 'Boss' : CAT_LABEL[t.cat];
+  const it = { ...t.it, kindLabel: t.it.type || kind === t.it.name ? '' : kind };
+  const html = t.cat === 'bosses' ? bossRow(it) : itemRow(it);
+  return html.replace(' id="it-', ' id="ar-');              // the same row also lives in its own tab
+}
+
+function renderAreas(m) {
+  const list = areaList(m);
+  if (!list.length) return '';
+  const sel = list.find(a => a.key === state.area) || list.find(a => a.left) || list[0];
+  const withLeft = list.filter(a => a.left).length;
+  let shown = state.areaAll ? list : list.filter(a => a.left).slice(0, matchMedia('(max-width: 640px)').matches ? 6 : 12);
+  if (!shown.includes(sel)) shown = [...shown, sel];
+  const chip = a => `<button type="button" class="area-chip${a.left ? '' : ' clear'}" data-area="${esc(a.name)}" aria-pressed="${a === sel}">
+      <span class="ac-n">${esc(a.name)}</span>
+      <span class="ac-c">${a.left ? `<b>${a.left}</b> left${a.ready ? ` · <i>${a.ready} now</i>` : ''}` : 'All done'}</span>
+      <span class="ac-bar"><i style="width:${(100 * (a.total - a.left) / a.total).toFixed(1)}%"></i></span></button>`;
+  const order = (x, y) => (CAT_ORDER[x.cat] - CAT_ORDER[y.cat]) || x.it.name.localeCompare(y.it.name);
+  const now = sel.things.filter(t => t.it.status !== true && t.it.ready).sort(order);
+  const later = sel.things.filter(t => t.it.status !== true && !t.it.ready).sort(order);
+  const done = state.filter === 'all' ? sel.things.filter(t => t.it.status === true).sort(order) : [];
+  const group = (title, rows, note) => rows.length ? `<h3 class="sub-h">${title}<span class="sub-n">${rows.length}</span></h3>
+      ${note ? `<p class="cat-note">${note}</p>` : ''}<ul class="items">${rows.map(areaRow).join('')}</ul>` : '';
+  return `<section class="cat" id="area-pick"><div class="cat-head"><h2>By area</h2>
+      <span class="tally"><b>${withLeft}</b> of ${list.length} areas still have something</span></div>
+    <p class="cat-note">Pick an area to see everything you still need there, items, bosses and reelbugs, with what you can get right now first. Tap a place name anywhere on the page to come here.</p>
+    <div class="area-pick" role="group" aria-label="Areas">${shown.map(chip).join('')}
+      ${list.length > shown.length || state.areaAll ? `<button type="button" class="area-more" id="areaall">${state.areaAll ? 'Show fewer' : `All ${list.length} areas`}</button>` : ''}</div></section>
+  <section class="cat area-detail" id="area-detail">
+    <div class="area-head"><h2 class="area-name">${esc(sel.name)}</h2>
+      <span class="tally">${sel.left ? `<b>${sel.left}</b> left · ` : ''}${sel.total - sel.left} of ${sel.total} done</span></div>
+    <div class="bar big"><i style="width:${(100 * (sel.total - sel.left) / sel.total).toFixed(1)}%"></i></div>
+    ${group('You can get these now', now)}
+    ${group('Come back later', later, 'Each one says what it needs first.')}
+    ${group('Already done', done)}
+    ${!now.length && !later.length && !done.length ? '<p class="empty">Nothing left here. Pick another area, or choose Everything to see what you collected.</p>' : ''}
+  </section>`;
+}
+
+function openArea(name, near) {
+  state.area = normPlace(String(name || ''));
+  try { localStorage.setItem('shk-area', state.area); } catch (e) {}
+  if (state.q) { state.q = ''; $('#q').value = ''; closeSuggest(); }
+  renderLedger(state.slots[state.active].model);
+  showTab('areas');
+  const d = $('#area-detail');
+  if (d) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: near ? 'nearest' : 'start' });
 }
 
 function itemRow(it) {
@@ -6129,7 +6261,7 @@ function itemRow(it) {
   const actOnly = /^Act \d$/.test(it.area || '');
   return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one separately' : ''}">
     <span class="mk" aria-label="${st}"></span>
-    <div><div class="nm">${esc(it.name)}${chip}${src}${actOnly ? `<span class="chip">${esc(it.area)}</span>` : ''}</div>
+    <div><div class="nm">${esc(it.name)}${it.kindLabel ? `<span class="chip">${esc(it.kindLabel)}</span>` : ''}${chip}${src}${actOnly ? `<span class="chip">${esc(it.area)}</span>` : ''}</div>
       ${actOnly ? '' : placeTag(it.area)}
       ${gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
@@ -6143,18 +6275,18 @@ function itemRow(it) {
 // A reelbug: rarity, lure, the game's own hint and the fishing spots where it bites most, with the odds from the
 // game's spawn tables (internal spot names, e.g. "Bay Kelp Deep").
 function reelbugRow(it, st) {
-  const chips = `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')} · ${FISH_PAY[it.tier] || ''} rosaries</span>`
+  const chips = (it.kindLabel ? `<span class="chip">${esc(it.kindLabel)}</span>` : '') + `<span class="chip t${it.tier}">${esc(TIER_LABEL[it.tier] || '')} · ${FISH_PAY[it.tier] || ''} rosaries</span>`
     + (it.lure ? `<span class="chip req">${esc(it.lure)} Lure</span>` : '')
     + (it.difficulty === 'Hard' ? '<span class="chip">hard to reel</span>' : '')
     + ((it.bait || []).length ? `<span class="chip blue">bait: ${esc(it.bait.join(', '))}</span>` : '');
   // Up to three places, best odds first: area, the exact water and the chance a catch there is this species.
   const spots = (it.spots || []).slice(0, 3).map(([g, p, area, place]) =>
-    `<li><b>${Math.round(p)}%</b> <span class="sa">${esc(area || '')}</span> ${esc(place || g)}</li>`).join('');
+    `<li><b>${Math.round(p)}%</b> ${area ? `<a class="sa" href="#areas" data-area="${esc(regionsOf(area)[0] || area)}">${esc(area)}</a>` : ''} ${esc(place || g)}</li>`).join('');
   const caught = it.status !== true && it.caught;
   return `<li class="item ${st}" id="${rowId(it)}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
-      ${placeTag(it.area || it.region)}
+      ${(it.spots || []).length ? '' : placeTag(it.area || it.region)}
       ${caught ? '<div class="gate ready">Caught: hand it in to Saltservant Scratch in Saltbreak Manor</div>' : gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${spots ? `<ul class="spots">${spots}</ul>` : ''}
@@ -6226,6 +6358,13 @@ function renderFocus(m) {
       ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
   }
 
+  // 3c. The area with the most you can get right now
+  const bestArea = areaList(m).find(a => a.ready);
+  if (bestArea) cards.push(`<div class="fcard"><h3>Best area to visit <span class="fcount">${bestArea.ready} now</span></h3>
+      <p class="ft"><a class="area-link" href="#areas" data-area="${esc(bestArea.name)}">${esc(bestArea.name)}</a></p>
+      <p class="fd">${bestArea.ready} ${bestArea.ready === 1 ? 'thing' : 'things'} you can get there right now${bestArea.left > bestArea.ready ? `, ${bestArea.left - bestArea.ready} more for later` : ''}.
+        <a href="#areas" data-area="${esc(bestArea.name)}">See the area</a></p></div>`);
+
   // 4. Steel Soul warning for risky fights that are reachable
   const risky = ready.filter(i => i.risk);
   const warn = m.perm === 1 && risky.length
@@ -6246,6 +6385,7 @@ function linkRow(it) {
 /* ---------- tabs ---------- */
 const TABS = [
   { id: 'next', label: 'Next steps' },
+  { id: 'areas', label: 'By area' },
   { id: 'collectibles', label: 'Collectibles', cats: ['masks', 'spools', 'hearts', 'needle', 'kits', 'pouches', 'abilities', 'crests', 'relics'] },
   { id: 'tools', label: 'Tools', cats: ['tools'] },
   { id: 'bosses', label: 'Bosses & endings' },
@@ -6257,6 +6397,8 @@ const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => 
 try { const t = (location.hash || '').slice(1) || localStorage.getItem('shk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
 state.tab = state.tab || 'next';
 state.fishTier = 'all';
+try { state.area = localStorage.getItem('shk-area') || ''; } catch (e) { state.area = ''; }
+state.areaAll = false;
 
 function showTab(id, scroll) {
   if (!TABS.some(t => t.id === id)) return;
@@ -6382,6 +6524,7 @@ function renderLedger(m) {
     ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`,
     (m.ach || []).length - gotN);
 
+  add('areas', state.q ? '' : renderAreas(m));
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
   $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
@@ -6830,6 +6973,9 @@ function init() {
   // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward, fishing rarity filter
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
   document.addEventListener('click', e => {
+    const ar = e.target.closest('[data-area]');
+    if (ar) { e.preventDefault(); openArea(ar.dataset.area, ar.classList.contains('area-chip')); return; }
+    if (e.target.closest('#areaall')) { state.areaAll = !state.areaAll; renderLedger(state.slots[state.active].model); return; }
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.classList.contains('jump')) return;
     const id = a.getAttribute('href').slice(1);
