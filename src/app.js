@@ -1236,6 +1236,30 @@ function mapBounds() {
   }
   return mapAll;
 }
+// MAPART: the pause map drawn from the game's own room sprites (tools/make_map_tiles.py): one low-detail image of the
+// whole map plus 512 px tiles at two sharper levels, placed in the same map units as the rooms and spots.
+const MAPA = typeof MAPART !== 'undefined' ? MAPART : null;
+if (MAPA) MAPA.levels.forEach(l => { l.set = new Set(l.have); });
+function mapArt(x0, y0, x1, y1) {
+  if (!MAPA) return '';
+  const [X0, Y0, X1, Y1] = MAPA.bounds;
+  let out = `<image href="${MAPA.low}" x="${X0}" y="${-Y1}" width="${(X1 - X0).toFixed(4)}" height="${(Y1 - Y0).toFixed(4)}" preserveAspectRatio="none"/>`;
+  const need = Math.min(innerWidth, 1000) / (x1 - x0) * Math.min(2, devicePixelRatio || 1);   // screen pixels per map unit
+  const li = need > 70 ? 1 : need > 30 ? 0 : -1;
+  if (li >= 0) {
+    const lv = MAPA.levels[li], t = MAPA.tile / lv.s;
+    const c0 = Math.max(0, Math.floor((x0 - X0) / t)), c1 = Math.min(lv.cols - 1, Math.floor((x1 - X0) / t));
+    const r0 = Math.max(0, Math.floor((Y1 - y1) / t)), r1 = Math.min(lv.rows - 1, Math.floor((Y1 - y0) / t));
+    if ((c1 - c0 + 1) * (r1 - r0 + 1) <= 80) {
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+        if (!lv.set.has(c + '_' + r)) continue;
+        const tw = Math.min(MAPA.tile, lv.w - c * MAPA.tile) / lv.s, th = Math.min(MAPA.tile, lv.h - r * MAPA.tile) / lv.s;
+        out += `<image href="${MAPA.base}${li + 1}/${c}_${r}.webp?v=${MAPA.v}" x="${(X0 + c * t).toFixed(4)}" y="${(-Y1 + r * t).toFixed(4)}" width="${tw.toFixed(4)}" height="${th.toFixed(4)}" preserveAspectRatio="none"/>`;
+      }
+    }
+  }
+  return `<g class="art">${out}</g>`;
+}
 function regionOfRoom(room) {
   const r = MAPD && MAPD.rooms[room];
   return r && r[4] >= 0 ? MAPD.regions[r[4]][0] : '';
@@ -1268,8 +1292,8 @@ function miniMap(spots, wide, label, key) {
     .map(([n, x, y]) => `<text x="${x}" y="${-y}" font-size="${fs.toFixed(3)}">${esc(n)}</text>`).join('');
   const r = u * (big ? 0.0062 : 0.011);
   const dots = spots.map(s => `<g class="sp ${s.cls || ''}"><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('');
-  return `<svg class="minimap" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label || 'Map')}">
-    <g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
+  return `<svg class="minimap${MAPA ? ' has-art' : ''}" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label || 'Map')}">
+    ${mapArt(x0, y0, x1, y1)}<g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
 }
 function mapPanel(key, spots, opts = {}) {
   const wide = state.mapWide.has(key);
@@ -1284,7 +1308,7 @@ function mapPanel(key, spots, opts = {}) {
       ${opts.rooms === false ? '' : `<span class="map-rooms">${byRoom.slice(0, 12).map(g => `<span title="${esc(regionOfRoom(g.room))}">${esc(g.room)}${g.n > 1 ? ` ×${g.n}` : ''}</span>`).join('')}${byRoom.length > 12 ? `<span>+${byRoom.length - 12} more rooms</span>` : ''}</span>`}
       ${opts.pd ? `<a class="lk map" href="https://pindrop.gg/hollow-knight-silksong/map?marker=${esc(opts.pd)}" target="_blank" rel="noopener">PinDrop ↗</a>` : ''}
     </div>
-    <p class="map-note">${esc(opts.note || 'Dots are where the game places them in each room, on the game’s own map. Rooms with a dot are highlighted.')}</p></div>`;
+    <p class="map-note">${esc(opts.note || 'Dots are where the game places them in each room, on the game’s own map.')}</p></div>`;
 }
 function journalSpots(e) {
   // a 4th value marks a room that is not on the game's map: the dot is its entrance (from PinDrop's pin)

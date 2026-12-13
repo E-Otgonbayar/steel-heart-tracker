@@ -597,7 +597,14 @@ details.sl-more:not([open]) { grid-column: auto; }
 .map-legend .lg.dim { background: #8a8a93; } .map-legend .lg.done { background: var(--brass); }
 .map-all { margin: 12px 0 4px; }
 .jrow .where .links, .item .where .links { margin-top: 6px; }
-.minimap .sp.near circle { fill: var(--panel); stroke: var(--thread); stroke-width: 2.5px; } .minimap .sp.near .halo { fill: none; stroke: none; }
-.map-legend .lg.near { background: transparent; border: 2px solid var(--thread); width: 8px; height: 8px; }
+.minimap .sp.near circle { fill: rgba(0,0,0,.55); stroke: #fff; stroke-width: 2.5px; } .minimap .sp.near .halo { fill: none; stroke: var(--thread); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.map-legend .lg.near { background: #000; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--thread); width: 8px; height: 8px; }
 .minimap[data-mapkey] { cursor: zoom-in; }
 .map-tip { font-size: 13px; color: var(--muted); }
+/* with the game's own map art underneath: rooms become invisible hover targets, the creature's rooms get a soft glow */
+.minimap.has-art { background: #0b0a0d; }
+.minimap.has-art .art image { image-rendering: auto; }
+.minimap.has-art .rooms rect { fill: transparent; stroke: none; }
+.minimap.has-art .rooms rect:hover { fill: rgba(255,255,255,.06); }
+.minimap.has-art .rooms rect.hot { fill: color-mix(in srgb, var(--thread) 16%, transparent); stroke: color-mix(in srgb, var(--thread) 55%, transparent); stroke-dasharray: 4 3; }
+.minimap.has-art .rlabels text { fill: rgba(255,255,255,.88); stroke: rgba(0,0,0,.85); }
