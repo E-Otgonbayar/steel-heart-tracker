@@ -1,7 +1,7 @@
 <title>Steel Heart Tracker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Track every item, upgrade and boss you still need for 100% and the Steel Heart achievement in Hollow Knight: Silksong. Reads your save file in the browser.">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#120E10">
 <!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -9,34 +9,49 @@
 <style>
 /*CSS*/
 </style>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="brand-row"><!--LOGO--><h1>Steel Heart Tracker</h1></div>
-      <span class="thread"></span>
-      <p>Everything Hollow Knight: Silksong counts toward completion (107% with the Pharloom Bay expansion), checked against your save, plus all 60 reelbugs. Steel Heart needs 100% and an ending in Steel Soul mode, without dying.</p>
-    </div>
-    <div class="load">
-      <div class="btns">
-        <button class="btn" id="install" type="button" hidden>Install app</button>
-        <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
-        <button class="btn primary" id="open" type="button">Open save file</button>
+<header class="band head">
+  <svg class="silk" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-20 196 C 180 120, 320 250, 520 170 S 860 60, 1040 140 S 1180 210, 1240 150" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M-20 222 C 220 170, 360 262, 600 206 S 900 120, 1240 190" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  </svg>
+  <div class="inner">
+    <div class="appbar">
+      <a class="brand" href="#next"><!--LOGO--><span class="title"><h1>Steel Heart Tracker</h1><span class="game">Hollow Knight: Silksong</span></span></a>
+      <div class="load">
+        <div class="btns">
+          <button class="btn" id="install" type="button" hidden>Install app</button>
+          <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
+          <button class="btn primary" id="open" type="button">Open save file</button>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
+        <input type="file" id="file" accept=".dat,.json" multiple hidden>
       </div>
-      <div class="status" id="status"></div>
-      <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
-      <input type="file" id="file" accept=".dat,.json" multiple hidden>
     </div>
-  </header>
-
-  <div class="drop" id="drop">
-    <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
-      <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-      <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><button class="copy" type="button">Copy</button></div>
-      <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
-      <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G), then open the numbered Steam folder.</div>
+    <div class="hero">
+      <div class="ring" id="ring"></div>
+      <div class="hero-side">
+        <ol class="conds" id="conds"></ol>
+        <a class="lk wiki-ach" href="https://hollowknight.wiki/w/Achievements_(Silksong)#Challenges" target="_blank" rel="noopener">Steel Heart on the wiki ↗</a>
+      </div>
     </div>
+    <div class="scale" id="scale" aria-label="Completion by category, 0 to 107%"></div>
+    <details class="counts" id="counts" open><summary>What counts</summary><ul class="gauges" id="gauges"></ul></details>
   </div>
+</header>
+<div class="wrap">
+  <details class="drop" id="drop" open>
+    <summary>Where are my save files?</summary>
+    <div class="drop-body">
+      <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
+        <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
+      <div class="paths">
+        <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><button class="copy" type="button">Copy</button></div>
+        <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team-Cherry.Silksong</code><button class="copy" type="button">Copy</button></div>
+        <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G), then open the numbered Steam folder.</div>
+      </div>
+    </div>
+  </details>
   <div class="macpick" id="macpick" hidden>
     <div class="mp-top"><h3>Open your save on a Mac</h3><button class="mp-x" id="mp-close" type="button" aria-label="Close">×</button></div>
     <p class="mp-why">Chrome and Edge never let a web page open files inside <code>~/Library</code>, where the game keeps its saves. Pick one of these instead:</p>
@@ -61,25 +76,18 @@
   <div class="slots" id="slots" hidden></div>
   <div class="banner" id="banner" hidden></div>
 
-  <div class="grid">
-    <aside class="rail">
-      <div class="ring" id="ring"></div>
-      <div><h3 class="rail-h">STEEL HEART <a class="lk" href="https://hollowknight.wiki/w/Achievements_(Silksong)#Challenges" target="_blank" rel="noopener">Achievement on the wiki ↗</a></h3><ul class="conds" id="conds" style="margin-top:10px"></ul></div>
-      <div><h3>WHAT COUNTS</h3><ul class="gauges" id="gauges" style="margin-top:10px"></ul></div>
-    </aside>
-    <main>
-      <div class="tools-bar">
-        <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
-        <div class="seg" id="filter" role="group" aria-label="Show">
-          <button type="button" data-f="missing" aria-pressed="true">To do</button>
-          <button type="button" data-f="all" aria-pressed="false">Everything</button>
-        </div>
-        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
-        <span class="count" id="count"></span>
+  <main>
+    <div class="tools-bar">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+      <div class="seg" id="filter" role="group" aria-label="Show">
+        <button type="button" data-f="missing" aria-pressed="true">To do</button>
+        <button type="button" data-f="all" aria-pressed="false">Everything</button>
       </div>
-      <div id="ledger"></div>
-    </main>
-  </div>
+      <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+      <span class="count" id="count"></span>
+    </div>
+    <div id="ledger"></div>
+  </main>
 
   <footer>
     Built from the game's own code (version 1.1.33339): completion = tools + crests (minus Hunter) + the Seafarer upgrade + needle, kit and pouch upgrades + silk hearts + six abilities + whole masks + spool extensions + Sylphsong + Everbloom, up to 107% with Pharloom Bay. Reelbug regions, hints, lures and fishing odds come from the game's own data. Where-to-find hints are summarised from the community wiki and guides and may be imprecise. A hollow diamond with a dashed edge means the save does not record that pickup on its own; the category total above it is still exact.

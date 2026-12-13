@@ -40,7 +40,7 @@ def page(pwa):
 
 # The site page: title, meta, icons, fonts and styles go in <head> (browsers ignore icon links in <body>).
 full = page(True)
-cut = full.index('<div class="wrap">')
+cut = full.index('<header class="band head">')
 html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
@@ -97,7 +97,7 @@ if '--embed' in sys.argv:
 if '--artifact' in sys.argv:
     out = sys.argv[sys.argv.index('--artifact') + 1]
     body = page(False)
-    cut = body.index('<div class="wrap">')
+    cut = body.index('<header class="band head">')
     ico = 'data:image/svg+xml,' + logo_svg.replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('\n', '')
     search = ('<meta name="claude:search" content="A Hollow Knight: Silksong completion tracker that reads your save file and '
               'checks off every mask shard, spool fragment, tool, crest, boss and Pharloom Bay item toward 107%, plus all 60 '

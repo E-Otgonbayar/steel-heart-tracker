@@ -1,5 +1,5 @@
 // Offline support for the installed app. Network first, so updates show up; cache when offline.
-const CACHE = 'steel-heart-6eb22f36c5';
+const CACHE = 'steel-heart-a3e84e4e49';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.ico', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

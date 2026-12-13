@@ -272,17 +272,14 @@ function renderSlots() {
     `<button class="slot" type="button" data-i="${i}" aria-pressed="${i === state.active}">${esc(slotLabel(s))}</button>`).join('');
 }
 
+// Short names for the thread scale in the header.
+const SCALE_NAME = { masks: 'Masks', spools: 'Spools', hearts: 'Hearts', needle: 'Needle', kits: 'Kits', pouches: 'Pouches',
+  abilities: 'Abilities', crests: 'Crests', relics: 'Relics', tools: 'Tools & silk skills', bay: 'Bay' };
+
 function renderRail(m) {
-  const pct = Math.min(100, m.total);
-  const C = 2 * Math.PI * 84;
-  $('#ring').innerHTML = `
-    <svg viewBox="0 0 190 190" aria-hidden="true">
-      <circle cx="95" cy="95" r="84" fill="none" stroke="var(--line)" stroke-width="8"/>
-      <circle cx="95" cy="95" r="84" fill="none" stroke="${pct >= 100 ? 'var(--steel)' : 'var(--brass)'}" stroke-width="8"
-        stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
-    </svg>
-    <div class="ring-center"><div class="num">${Math.round(m.total)}<small>%</small></div>
-      <div class="sub">of 100% needed<br>(${MAX_PCT}% is the most)${Math.round(m.stored) !== Math.round(m.total) ? `<br>game’s last save: ${Math.round(m.stored)}%` : ''}</div></div>`;
+  const left = 100 - Math.round(m.total);
+  $('#ring').innerHTML = `<div class="num">${Math.round(m.total)}<small>%</small></div>
+    <div class="sub">${left > 0 ? `${left}% to go for Steel Heart` : 'Enough for Steel Heart'} · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
 
   const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
     : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
@@ -305,19 +302,23 @@ function renderRail(m) {
   $('#conds').innerHTML = conds.map(([k, t, d]) =>
     `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
 
-  $('#gauges').innerHTML = m.cats.map(k => {
-    const w = Math.min(100, 100 * k.count / k.max);
-    return `<li class="gauge${k.full ? ' full' : ''}"><a href="#${k.id}"><span class="gname">${esc(k.title)}${k.helper ? ' (extra)' : ''}</span>
-      <span class="gval">${k.count} / ${k.max}</span><span class="bar"><i style="width:${w.toFixed(1)}%"></i></span></a></li>`;
-  }).join('') + (() => {
-    const b = m.bosses.filter(x => x.req), d = b.filter(x => x.status).length;
-    return `<li class="gauge${d === b.length ? ' full' : ''}"><a href="#bosses"><span class="gname">Required bosses</span>
-      <span class="gval">${d} / ${b.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, b.length)).toFixed(1)}%"></i></span></a></li>`;
-  })() + (() => {
-    const a = m.ach || [], d = a.filter(x => x.got).length;
-    return `<li class="gauge${d === a.length ? ' full' : ''}"><a href="#achievements"><span class="gname">Achievements</span>
-      <span class="gval">${d} / ${a.length}</span><span class="bar"><i style="width:${(100 * d / Math.max(1, a.length)).toFixed(1)}%"></i></span></a></li>`;
-  })();
+  // The thread: your total on a 0–107% line with a bell at Steel Heart's 100%; under it one stitched segment
+  // per category, as wide as it is worth, filled as far as you have it.
+  const segs = m.cats.filter(k => k.pctMax > 0);
+  const at = v => (100 * Math.min(Math.max(v, 0), MAX_PCT) / MAX_PCT).toFixed(2);
+  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%"><i style="width:${at(m.total)}%"></i></div>
+    <div class="track">${segs.map(k => `<a class="stitch${k.full ? ' full' : ''}${k.pctMax >= 5 ? ' lbl' : ''}${k.pctMax >= 20 ? ' lbl-sm' : ''}" href="#${k.id}"
+      style="flex:${k.pctMax} 1 0" title="${esc(k.title)}: ${Math.max(0, k.pct)} of ${k.pctMax}%"><i style="width:${(100 * Math.max(0, k.pct) / k.pctMax).toFixed(1)}%"></i>
+      <span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`).join('')}</div>
+    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>`;
+
+  const gauge = (href, name, val, w, full) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
+      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span></a></li>`;
+  const b = m.bosses.filter(x => x.req), bd = b.filter(x => x.status).length;
+  const a = m.ach || [], ad = a.filter(x => x.got).length;
+  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id === 'reelbugs' ? 'fishing' : k.id, k.title + (k.helper ? ' (extra)' : ''), `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full)).join('')
+    + gauge('bosses', 'Required bosses', `${bd} / ${b.length}`, 100 * bd / Math.max(1, b.length), bd === b.length)
+    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length);
 }
 
 function matches(it) {
@@ -454,7 +455,7 @@ function renderFocus(m) {
     const canNow = rk.items.filter(i => i.status !== true && !i.caught && i.ready);
     const rod = all.find(i => i.key === 'bay:linecaster');
     cards.push(`<div class="fcard"><h3>Reelbugs <span class="fcount">${rk.count} / ${rk.max}</span></h3>
-      <p class="ft">${waiting.length ? `${waiting.length} caught, not handed in yet` : `${rk.count} handed in`}</p>
+      <p class="ft">${waiting.length ? `<span class="nb">${waiting.length}</span> caught, not handed in yet` : `<span class="nb">${rk.count}</span> handed in`}</p>
       <p class="fd">${rod && rod.status !== true ? `Get the Linecaster first. ${focusLink(rod, 'How to get it')}`
         : `${canNow.length} more you can fish for now.`} <a href="#fishing">Fishing tab</a></p>
       ${waiting.length ? `<ul class="ready">${waiting.slice(0, 5).map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(TIER_LABEL[i.tier])}</span></li>`).join('')}</ul>` : ''}</div>`);
@@ -467,7 +468,7 @@ function renderFocus(m) {
 
   return `<section class="focus" id="focus"><div class="cat-head"><h2>What to focus on next</h2>
     <span class="tally">Based on what this save has</span></div>
-    <div class="fgrid">${cards.join('')}</div>${warn}</section>`;
+    <div class="fgrid flow">${cards.filter(c => !c.includes('fcard wide')).join('')}${cards.filter(c => c.includes('fcard wide')).join('')}</div>${warn}</section>`;
 }
 
 function linkRow(it) {
@@ -785,6 +786,7 @@ async function loadFileList(files, handles) {
     if (fresh.length) state.active = state.slots.indexOf(fresh[0]);
     if (fresh.length > 1) pickBest();
   }
+  if (saves.length) $('#drop').open = false;
   if (errors.length) showError(errors.join(' ')); else if (info) showInfo(info); else clearBanner();
   render();
   startWatch();
@@ -949,6 +951,7 @@ function setupApp() {
 
 function init() {
   loadSample();
+  if (matchMedia('(max-width: 640px)').matches) $('#counts').open = false;
   $('#open').addEventListener('click', openFiles);
   $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
   $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });
