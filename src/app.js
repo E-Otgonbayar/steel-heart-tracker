@@ -279,7 +279,7 @@ const SCALE_NAME = { masks: 'Masks', spools: 'Spools', hearts: 'Hearts', needle:
 function renderRail(m) {
   const left = 100 - Math.round(m.total);
   $('#ring').innerHTML = `<div class="num">${Math.round(m.total)}<small>%</small></div>
-    <div class="sub">${left > 0 ? `${left}% to go for Steel Heart` : 'Enough for Steel Heart'} · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
+    <div class="sub">completion · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
 
   const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
     : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
@@ -303,22 +303,52 @@ function renderRail(m) {
     `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
 
   // The thread: your total on a 0–107% line with a bell at Steel Heart's 100%; under it one stitched segment
-  // per category, as wide as it is worth, filled as far as you have it.
+  // per category, as wide as it is worth, filled as far as you have it. fitScale() hides labels that don't fit.
   const segs = m.cats.filter(k => k.pctMax > 0);
   const at = v => (100 * Math.min(Math.max(v, 0), MAX_PCT) / MAX_PCT).toFixed(2);
-  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%"><i style="width:${at(m.total)}%"></i></div>
-    <div class="track">${segs.map(k => `<a class="stitch${k.full ? ' full' : ''}${k.pctMax >= 5 ? ' lbl' : ''}${k.pctMax >= 20 ? ' lbl-sm' : ''}" href="#${k.id}"
-      style="flex:${k.pctMax} 1 0" title="${esc(k.title)}: ${Math.max(0, k.pct)} of ${k.pctMax}%"><i style="width:${(100 * Math.max(0, k.pct) / k.pctMax).toFixed(1)}%"></i>
-      <span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`).join('')}</div>
-    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>`;
+  const togo = left > 0 ? `${left}% to go` : '';
+  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%. Steel Heart needs 100%.">
+      <i style="width:${at(m.total)}%"></i>${togo ? `<span class="togo" style="left:${at(m.total)}%">${togo}</span>` : ''}</div>
+    <div class="track">${segs.map(k => {
+      const got = Math.max(0, k.pct), rest = k.pctMax - got;
+      const tip = `${k.title}: ${k.count} of ${k.max} ${k.unit}, ${got} of ${k.pctMax}%${rest ? ` · ${rest}% left` : ' · done'}`;
+      return `<a class="stitch${k.full ? ' full' : ''}" href="#${k.id}" style="flex:${k.pctMax} 1 0;--n:${k.pctMax}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">
+        <i style="width:${(100 * got / k.pctMax).toFixed(1)}%"></i><span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`;
+    }).join('')}</div>
+    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>
+    <p class="readout" id="readout">${SCALE_HINT}</p>`;
+  requestAnimationFrame(fitScale);
 
-  const gauge = (href, name, val, w, full) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
-      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span></a></li>`;
+  const gauge = (href, name, val, w, full, note) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
+      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span>
+      <span class="gnote">${full ? 'Done' : esc(note)}</span></a></li>`;
   const b = m.bosses.filter(x => x.req), bd = b.filter(x => x.status).length;
   const a = m.ach || [], ad = a.filter(x => x.got).length;
-  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id === 'reelbugs' ? 'fishing' : k.id, k.title + (k.helper ? ' (extra)' : ''), `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full)).join('')
-    + gauge('bosses', 'Required bosses', `${bd} / ${b.length}`, 100 * bd / Math.max(1, b.length), bd === b.length)
-    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length);
+  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id === 'reelbugs' ? 'fishing' : k.id, k.title, `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full,
+      k.helper ? 'Extra, not part of completion' : `${k.pctMax - Math.max(0, k.pct)}% left of ${k.pctMax}%`)).join('')
+    + gauge('bosses', 'Required bosses', `${bd} / ${b.length}`, 100 * bd / Math.max(1, b.length), bd === b.length, `${b.length - bd} left`)
+    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length, `${a.length - ad} left`);
+}
+
+const SCALE_HINT = `Each piece is one category, as wide as the % it is worth. ${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} one to open its list.`;
+
+// Hide labels that don't fit their segment, the "to go" label if the gap is too small, and draw a notch per 1%
+// only when there is room for it (segments are sized by %, so one check covers them all).
+function fitScale() {
+  const sc = $('#scale'), track = sc && sc.querySelector('.track');
+  if (!track || !track.clientWidth) return;
+  track.querySelectorAll('.stitch').forEach(st => {
+    const sp = st.querySelector('span');
+    st.classList.remove('tight');
+    if (sp.scrollWidth > st.clientWidth + 1) st.classList.add('tight');
+  });
+  track.classList.toggle('notched', track.clientWidth / MAX_PCT >= 8);
+  const tg = sc.querySelector('.togo'), bell = sc.querySelector('.bell');
+  if (tg && bell) {
+    tg.hidden = false;
+    const room = bell.getBoundingClientRect().left - tg.getBoundingClientRect().left;
+    tg.hidden = tg.offsetWidth + 16 > room;
+  }
 }
 
 function matches(it) {
@@ -519,6 +549,7 @@ function scrollTabIntoView() {
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
   const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  $('#count').classList.toggle('found', !!state.q);
   $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
 }
 
@@ -952,6 +983,33 @@ function setupApp() {
 function init() {
   loadSample();
   if (matchMedia('(max-width: 640px)').matches) $('#counts').open = false;
+  // Thread scale: show what a piece is worth on hover or keyboard focus; refit labels when the width changes.
+  const showTip = e => { const st = e.target.closest && e.target.closest('.stitch'); const r = $('#readout');
+    if (r) { r.textContent = st ? st.dataset.tip : SCALE_HINT; r.classList.toggle('on', !!st); } };
+  $('#scale').addEventListener('mouseover', showTip);
+  $('#scale').addEventListener('focusin', showTip);
+  $('#scale').addEventListener('mouseleave', showTip);
+  $('#scale').addEventListener('focusout', showTip);
+  const scaleRO = new ResizeObserver(() => fitScale());
+  scaleRO.observe($('#scale'));
+  // "/" jumps to search, Esc clears it.
+  if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search items, areas, rooms (press /)';
+  else if (matchMedia('(max-width: 640px)').matches) $('#q').placeholder = 'Search';
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault(); $('#q').focus(); $('#q').select();
+  });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#q').value) { e.preventDefault(); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); }
+  });
+  // Back to the top once the header is out of sight.
+  const topIO = new IntersectionObserver(([en]) => { $('#totop').hidden = en.isIntersecting; });
+  topIO.observe($('.head'));
+  $('#totop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   $('#open').addEventListener('click', openFiles);
   $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
   $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });

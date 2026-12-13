@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
 /* Silksong: ink black, ivory and Hornet's crimson thread, with gold for progress. A full-width header band carries
-   the completion figure and a long thread scale (one stitched segment per category, a needle at your total, a bell
-   at Steel Heart's 100%); the tabbed ledger below uses the whole width. Light theme is the same idea on ivory. */
+   the completion figure and a long thread scale (your total, a bell at Steel Heart's 100%, and one stitched segment
+   per category); the tabbed ledger below uses the whole width. Light theme is the same idea on ivory. */
 :root {
   color-scheme: light;
   --bg: #F6F1E8; --panel: #FFFDF8; --band: #EDE4D5; --ink: #1B1416; --muted: #6E6164; --line: #E1D6C6;
@@ -99,37 +99,50 @@ a { color: inherit; }
 .wiki-ach { margin-left: 32px; }
 
 /* The thread scale */
-.scale { position: relative; margin: 40px 0 4px; padding-bottom: 26px; }
-.total { position: relative; height: 16px; border-radius: 8px; background: var(--track); overflow: hidden; }
-.total i { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: linear-gradient(90deg, var(--thread), color-mix(in srgb, var(--thread) 70%, var(--brass))); }
-.track { display: flex; gap: 3px; height: 8px; margin-top: 6px; }
-.stitch { position: relative; display: block; min-width: 0; height: 100%; border-radius: 2px; background: var(--track); text-decoration: none; }
-.stitch i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: color-mix(in srgb, var(--thread) 75%, var(--track)); }
+.hero .scale { grid-column: 1 / -1; }
+.scale { --th: 34px; --sh: 26px; position: relative; margin: 30px 0 0; }
+.total { position: relative; height: var(--th); border-radius: 12px; background: var(--track); overflow: hidden;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .18); }
+.total i { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: linear-gradient(90deg, var(--thread), color-mix(in srgb, var(--thread) 70%, var(--brass)));
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15), inset 0 2px 0 rgb(255 255 255 / .18); }
+.togo { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.track { display: flex; gap: 4px; height: var(--sh); margin-top: 8px; }
+.stitch { position: relative; display: block; min-width: 0; height: 100%; border-radius: 6px; background: var(--track); text-decoration: none; }
+.stitch i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in srgb, var(--thread) 82%, var(--track)); }
 .stitch.full i { background: var(--brass); }
-.stitch span { position: absolute; top: 12px; left: 0; right: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: none; }
-.stitch.lbl span { display: block; }
-.stitch:hover span { color: var(--ink); }
-.stitch:hover { outline: 1px solid var(--muted); outline-offset: 2px; }
-.bell { position: absolute; top: -10px; height: 40px; width: 0; border-left: 2px dashed var(--brass); pointer-events: none; }
-.bell span { position: absolute; bottom: 100%; right: 6px; margin-bottom: -10px; font-size: 13px; font-weight: 600; color: var(--brass); white-space: nowrap; }
+.track.notched .stitch::after { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--n) - 2px), var(--band) calc(100% / var(--n) - 2px) calc(100% / var(--n))); }
+.stitch span { position: absolute; top: calc(100% + 6px); left: 0; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.stitch.tight span { visibility: hidden; }
+.stitch:hover span, .stitch:focus-visible span { color: var(--ink); }
+.stitch:hover, .stitch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bell { position: absolute; top: -12px; height: calc(var(--th) + var(--sh) + 22px); width: 0; border-left: 2px dashed var(--brass); pointer-events: none; }
+.bell span { position: absolute; bottom: 100%; right: 6px; margin-bottom: -12px; font-size: 13px; font-weight: 600; color: var(--brass); white-space: nowrap; }
+.readout { margin: 32px 0 0; min-height: 1.55em; font-size: 14px; color: var(--muted); }
+.readout.on { color: var(--ink); font-weight: 500; }
 
-/* What counts */
-details.counts { margin-top: 8px; }
-details.counts > summary, details.drop > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); list-style: none; width: fit-content; min-height: 32px; display: flex; align-items: center; }
+/* Every category in numbers */
+details.counts { margin-top: 18px; }
+details.counts > summary, details.drop > summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); list-style: none; width: fit-content;
+  min-height: 44px; display: flex; align-items: center; gap: 8px; }
 details.counts > summary::-webkit-details-marker, details.drop > summary::-webkit-details-marker { display: none; }
-details.counts > summary::before, details.drop > summary::before { content: "▸"; display: inline-block; width: 1em; transition: transform .15s; }
-details.counts[open] > summary::before, details.drop[open] > summary::before { transform: rotate(90deg); }
-.gauges { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 26px; }
-.gauge a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; text-decoration: none; font-size: 13px; }
+details.counts > summary::before, details.drop > summary::before { content: ""; width: 8px; height: 8px; border: solid var(--thread); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+details.counts[open] > summary::before, details.drop[open] > summary::before { transform: rotate(45deg); }
+.gauges { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 22px; }
+.gauge a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; text-decoration: none; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; }
+.gauge a:hover, .gauge a:focus-visible { background: color-mix(in srgb, var(--panel) 75%, transparent); }
 .gauge a:hover .gname { color: var(--thread); }
-.gauge .gval { font-variant-numeric: tabular-nums; color: var(--muted); }
-.bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--thread); }
+.gname { font-size: 15px; font-weight: 600; }
+.gauge .gval { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.gnote { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.bar { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--thread); }
 .gauge.full .bar i { background: var(--brass); }
-.gauge.full .gval { color: var(--brass); }
+.gauge.full .gval, .gauge.full .gnote { color: var(--brass); }
 
 /* ---------- save help, slots, banners ---------- */
-details.drop { margin-top: 16px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 6px 16px 8px; color: var(--muted); font-size: 14px; }
+details.drop { margin-top: 16px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 2px 16px 4px; color: var(--muted); font-size: 14px; }
 details.drop[open] { padding-bottom: 14px; }
 .drop.over { border-color: var(--thread); background: var(--thread-soft); }
 .drop strong { color: var(--ink); font-weight: 600; }
@@ -217,7 +230,7 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .chip.unl { color: var(--bg); background: var(--brass); border-color: var(--brass); }
 .empty { color: var(--muted); font-size: 15px; padding: 16px 0; }
 .links { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
-.lk { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--steel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: var(--panel); }
+.lk { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--steel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; white-space: nowrap; background: var(--panel); }
 .lk:hover { border-color: var(--steel); }
 .lk.map { color: var(--brass); }
 .lk.map:hover { border-color: var(--brass); }
@@ -227,7 +240,7 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .gate.ready { color: var(--brass); }
 .gate.locked { color: var(--muted); }
 details.guide { margin-top: 8px; }
-details.guide summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--thread); width: fit-content; list-style: none; min-height: 28px; display: flex; align-items: center; }
+details.guide summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--thread); width: fit-content; list-style: none; min-height: 40px; display: flex; align-items: center; }
 details.guide summary::-webkit-details-marker { display: none; }
 details.guide summary::before { content: "▸"; display: inline-block; width: 1em; transition: transform .15s; }
 details.guide[open] summary::before { transform: rotate(90deg); }
@@ -278,14 +291,15 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 26px; align-items: center; }
 .fh-num b { font-family: var(--body); font-weight: 600; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
 .fh-num span { display: block; color: var(--muted); font-size: 13px; }
-.fh-bar { position: relative; padding-bottom: 48px; }
-.bar.big { height: 12px; border-radius: 6px; }
+.fh-bar { position: relative; padding-bottom: 52px; }
+.bar.big { height: 22px; border-radius: 11px; }
+.bar.big i { border-radius: 11px; }
 .ms-list { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 0; }
-.ms { position: absolute; top: -2px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 96px; }
-.ms:last-child { transform: translateX(-88%); align-items: flex-end; }
-.ms-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--panel); border: 2px solid var(--track); }
+.ms { position: absolute; top: -3px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 96px; }
+.ms:last-child { transform: translateX(-100%); align-items: flex-end; }
+.ms-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--panel); border: 3px solid var(--track); }
 .ms.got .ms-dot { border-color: var(--brass); background: var(--brass); }
-.ms-l { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.25; }
+.ms-l { margin-top: 4px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.25; }
 .ms:last-child .ms-l { text-align: right; }
 .ms.got .ms-l { color: var(--ink); }
 .fh-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
@@ -307,7 +321,11 @@ ul.spots .sa { color: var(--muted); margin-right: 4px; }
 .item.fresh { animation: freshGlow 2.4s ease-out 2; }
 @keyframes freshGlow { 0% { background: var(--brass-soft); } 100% { background: transparent; } }
 .toasts { position: fixed; z-index: 50; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
-  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.totop { position: fixed; z-index: 40; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.totop:hover { border-color: var(--thread); color: var(--thread); }
 .toast { display: flex; gap: 12px; align-items: center; max-width: min(380px, calc(100vw - 32px)); padding: 14px 18px; border-radius: 14px;
   background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
 .toast .tt { font-family: var(--display); font-size: 19px; }
@@ -318,8 +336,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
 footer a { color: var(--thread); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bar i, .stitch i { transition: width .6s ease; }
-  .needle { transition: left .6s ease; }
+  .bar i, .stitch i, .total i { transition: width .6s ease; }
   .toast { animation: toastIn .35s cubic-bezier(.3, 1.4, .5, 1); }
   @keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
 }
@@ -328,6 +345,7 @@ footer a { color: var(--thread); }
 /* ---------- narrow screens ---------- */
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ring { order: 1; } .hero .scale { order: 2; margin-bottom: 8px; } .hero-side { order: 3; }
   .load { align-items: flex-start; width: 100%; }
   .btns { justify-content: flex-start; }
   .status { text-align: left; }
@@ -339,13 +357,19 @@ footer a { color: var(--thread); }
   .item .where { grid-column: 2; text-align: left; }
   .links { justify-content: flex-start; }
   .fgrid, ul.ready { grid-template-columns: minmax(0, 1fr); }
-  .stitch.lbl span { display: none; }
-  .stitch.lbl-sm span { display: block; }
+  .scale { --th: 28px; --sh: 22px; }
+  .readout { margin-top: 30px; font-size: 13px; }
+  .tools-bar { gap: 8px; padding-bottom: 10px; }
+  .seg button { padding: 8px 12px; }
+  #q { flex: 1 1 120px; }
+  .count:not(.found) { display: none; }
+  .gauges { gap: 0 16px; }
+  .gname, .gauge .gval { font-size: 14px; }
   .fishhead { grid-template-columns: minmax(0, 1fr); }
-  .ms { width: 40px; }
+  .ms { width: 44px; }
   .ms-t { display: none; }
   .fh-bar { padding-bottom: 28px; }
-  .gauges { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+  .gauges { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .silk { height: 160px; }
 }
 
@@ -387,9 +411,9 @@ footer a { color: var(--thread); }
         <ol class="conds" id="conds"></ol>
         <a class="lk wiki-ach" href="https://hollowknight.wiki/w/Achievements_(Silksong)#Challenges" target="_blank" rel="noopener">Steel Heart on the wiki ↗</a>
       </div>
+      <div class="scale" id="scale"></div>
     </div>
-    <div class="scale" id="scale" aria-label="Completion by category, 0 to 107%"></div>
-    <details class="counts" id="counts" open><summary>What counts</summary><ul class="gauges" id="gauges"></ul></details>
+    <details class="counts" id="counts" open><summary>Every category in numbers</summary><ul class="gauges" id="gauges"></ul></details>
   </div>
 </header>
 <div class="wrap">
@@ -447,6 +471,7 @@ footer a { color: var(--thread); }
     Fan-made and not affiliated with Team Cherry. <a href="https://github.com/E-Otgonbayar/steel-heart-tracker">Source and install guide on GitHub</a>.
   </footer>
 </div>
+<button class="totop" id="totop" type="button" aria-label="Back to the top" hidden>↑ Top</button>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script>
 /* ---------- Silksong save reader (no libraries) ----------
@@ -5775,7 +5800,7 @@ const SCALE_NAME = { masks: 'Masks', spools: 'Spools', hearts: 'Hearts', needle:
 function renderRail(m) {
   const left = 100 - Math.round(m.total);
   $('#ring').innerHTML = `<div class="num">${Math.round(m.total)}<small>%</small></div>
-    <div class="sub">${left > 0 ? `${left}% to go for Steel Heart` : 'Enough for Steel Heart'} · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
+    <div class="sub">completion · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
 
   const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One death ends the run, so watch the bosses list.']
     : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart unless the save is revived.']
@@ -5799,22 +5824,52 @@ function renderRail(m) {
     `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
 
   // The thread: your total on a 0–107% line with a bell at Steel Heart's 100%; under it one stitched segment
-  // per category, as wide as it is worth, filled as far as you have it.
+  // per category, as wide as it is worth, filled as far as you have it. fitScale() hides labels that don't fit.
   const segs = m.cats.filter(k => k.pctMax > 0);
   const at = v => (100 * Math.min(Math.max(v, 0), MAX_PCT) / MAX_PCT).toFixed(2);
-  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%"><i style="width:${at(m.total)}%"></i></div>
-    <div class="track">${segs.map(k => `<a class="stitch${k.full ? ' full' : ''}${k.pctMax >= 5 ? ' lbl' : ''}${k.pctMax >= 20 ? ' lbl-sm' : ''}" href="#${k.id}"
-      style="flex:${k.pctMax} 1 0" title="${esc(k.title)}: ${Math.max(0, k.pct)} of ${k.pctMax}%"><i style="width:${(100 * Math.max(0, k.pct) / k.pctMax).toFixed(1)}%"></i>
-      <span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`).join('')}</div>
-    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>`;
+  const togo = left > 0 ? `${left}% to go` : '';
+  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%. Steel Heart needs 100%.">
+      <i style="width:${at(m.total)}%"></i>${togo ? `<span class="togo" style="left:${at(m.total)}%">${togo}</span>` : ''}</div>
+    <div class="track">${segs.map(k => {
+      const got = Math.max(0, k.pct), rest = k.pctMax - got;
+      const tip = `${k.title}: ${k.count} of ${k.max} ${k.unit}, ${got} of ${k.pctMax}%${rest ? ` · ${rest}% left` : ' · done'}`;
+      return `<a class="stitch${k.full ? ' full' : ''}" href="#${k.id}" style="flex:${k.pctMax} 1 0;--n:${k.pctMax}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">
+        <i style="width:${(100 * got / k.pctMax).toFixed(1)}%"></i><span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`;
+    }).join('')}</div>
+    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>
+    <p class="readout" id="readout">${SCALE_HINT}</p>`;
+  requestAnimationFrame(fitScale);
 
-  const gauge = (href, name, val, w, full) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
-      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span></a></li>`;
+  const gauge = (href, name, val, w, full, note) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
+      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span>
+      <span class="gnote">${full ? 'Done' : esc(note)}</span></a></li>`;
   const b = m.bosses.filter(x => x.req), bd = b.filter(x => x.status).length;
   const a = m.ach || [], ad = a.filter(x => x.got).length;
-  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id === 'reelbugs' ? 'fishing' : k.id, k.title + (k.helper ? ' (extra)' : ''), `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full)).join('')
-    + gauge('bosses', 'Required bosses', `${bd} / ${b.length}`, 100 * bd / Math.max(1, b.length), bd === b.length)
-    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length);
+  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id === 'reelbugs' ? 'fishing' : k.id, k.title, `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full,
+      k.helper ? 'Extra, not part of completion' : `${k.pctMax - Math.max(0, k.pct)}% left of ${k.pctMax}%`)).join('')
+    + gauge('bosses', 'Required bosses', `${bd} / ${b.length}`, 100 * bd / Math.max(1, b.length), bd === b.length, `${b.length - bd} left`)
+    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length, `${a.length - ad} left`);
+}
+
+const SCALE_HINT = `Each piece is one category, as wide as the % it is worth. ${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} one to open its list.`;
+
+// Hide labels that don't fit their segment, the "to go" label if the gap is too small, and draw a notch per 1%
+// only when there is room for it (segments are sized by %, so one check covers them all).
+function fitScale() {
+  const sc = $('#scale'), track = sc && sc.querySelector('.track');
+  if (!track || !track.clientWidth) return;
+  track.querySelectorAll('.stitch').forEach(st => {
+    const sp = st.querySelector('span');
+    st.classList.remove('tight');
+    if (sp.scrollWidth > st.clientWidth + 1) st.classList.add('tight');
+  });
+  track.classList.toggle('notched', track.clientWidth / MAX_PCT >= 8);
+  const tg = sc.querySelector('.togo'), bell = sc.querySelector('.bell');
+  if (tg && bell) {
+    tg.hidden = false;
+    const room = bell.getBoundingClientRect().left - tg.getBoundingClientRect().left;
+    tg.hidden = tg.offsetWidth + 16 > room;
+  }
 }
 
 function matches(it) {
@@ -6015,6 +6070,7 @@ function scrollTabIntoView() {
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
   const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  $('#count').classList.toggle('found', !!state.q);
   $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
 }
 
@@ -6448,6 +6504,33 @@ function setupApp() {
 function init() {
   loadSample();
   if (matchMedia('(max-width: 640px)').matches) $('#counts').open = false;
+  // Thread scale: show what a piece is worth on hover or keyboard focus; refit labels when the width changes.
+  const showTip = e => { const st = e.target.closest && e.target.closest('.stitch'); const r = $('#readout');
+    if (r) { r.textContent = st ? st.dataset.tip : SCALE_HINT; r.classList.toggle('on', !!st); } };
+  $('#scale').addEventListener('mouseover', showTip);
+  $('#scale').addEventListener('focusin', showTip);
+  $('#scale').addEventListener('mouseleave', showTip);
+  $('#scale').addEventListener('focusout', showTip);
+  const scaleRO = new ResizeObserver(() => fitScale());
+  scaleRO.observe($('#scale'));
+  // "/" jumps to search, Esc clears it.
+  if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search items, areas, rooms (press /)';
+  else if (matchMedia('(max-width: 640px)').matches) $('#q').placeholder = 'Search';
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault(); $('#q').focus(); $('#q').select();
+  });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#q').value) { e.preventDefault(); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); }
+  });
+  // Back to the top once the header is out of sight.
+  const topIO = new IntersectionObserver(([en]) => { $('#totop').hidden = en.isIntersecting; });
+  topIO.observe($('.head'));
+  $('#totop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   $('#open').addEventListener('click', openFiles);
   $('#mp-close').addEventListener('click', () => { $('#macpick').hidden = true; });
   $('#mp-live').addEventListener('click', () => { $('#macpick').hidden = true; pickHandles(); });
