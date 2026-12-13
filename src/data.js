@@ -1,7 +1,14 @@
 const TYPE_LABEL = { red: 'Red tool', blue: 'Blue tool', yellow: 'Yellow tool', skill: 'Silk skill', crest: 'Crest' };
 const TIER_LABEL = ['Common', 'Uncommon', 'Rare'];
 const TYPE_GROUP = { skill: 'Silk skills', red: 'Red tools (attack)', blue: 'Blue tools (defence)', yellow: 'Yellow tools (exploration)' };
-const T = (keys, name, type, area, how, req, warn) => ({ name, type, area, how, req, warn, chk: ['tool', [].concat(keys)] });
+// The game counts a silk skill as unlocked when its tool entry says so or when its PlayerData flag is set
+// (ToolItem.alternateUnlockedTest): some saves have the flag without the entry, e.g. Thread Storm equipped from a 1.0 save.
+const SKILL_FLAG = { 'Silk Spear': 'hasNeedleThrow', 'Thread Sphere': 'hasThreadSphere', Parry: 'hasParry',
+  'Silk Charge': 'hasSilkCharge', 'Silk Bomb': 'hasSilkBomb', 'Silk Boss Needle': 'hasSilkBossNeedle' };
+const T = (keys, name, type, area, how, req, warn) => {
+  const ks = [].concat(keys), f = SKILL_FLAG[ks[0]];
+  return { name, type, area, how, req, warn, chk: f ? ['any', ['tool', ks], ['flag', f]] : ['tool', ks] };
+};
 const MS = (room, area, how, req, warn) => ({ name: 'Mask Shard', source: 'world', room, area, how, req, warn, chk: ['scene', room, 'Heart Piece'] });
 const SF = (room, area, how, req, warn) => ({ name: 'Spool Fragment', source: 'world', room, area, how, req, warn, chk: ['scene', room, 'Silk Spool'] });
 

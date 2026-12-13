@@ -877,7 +877,8 @@ function shopList(m) {
   const out = {
     entries, merchants, act3, todo, now, need: sum(todo), needNow: sum(now),
     craft: todo.reduce((t, e) => t + e.craftmetal, 0),
-    carried: m.c.num('Rosaries'), strings, stringValue: strings.reduce((t, [k, n]) => t + n * STRING_VALUE[k], 0),
+    // the game still calls carried rosaries 'geo'
+    carried: m.c.num('geo'), strings, stringValue: strings.reduce((t, [k, n]) => t + n * STRING_VALUE[k], 0),
   };
   out.have = out.carried + out.stringValue;
   SHOP_IDX.set(m, out);
@@ -909,11 +910,16 @@ function renderShops(m) {
   return `<section class="cat" id="shopping"><div class="cat-head"><h2>Shopping list</h2>
       <span class="tally"><b>${sh.todo.length}</b> things to buy · ${fmt(sh.need)} rosaries</span></div>
     <div class="wallet">
-      <div class="w-big"><b>${fmt(sh.needNow)}</b><span>rosaries buys the ${sh.now.length} ${sh.now.length === 1 ? 'thing' : 'things'} you can get now</span></div>
-      <div class="w-bar"><div class="bar big"><i style="width:${pct(sh.have, sh.needNow)}%"></i></div>
+      ${!sh.todo.length ? `<div class="w-big"><b>All bought</b><span>Every must-buy item on the list is yours</span></div>
+        <div class="w-bar"><p class="fd">You carry <b>${fmt(sh.carried)}</b> rosaries${strTxt}: ${fmt(sh.have)} in all.</p></div>`
+      : `<div class="w-big"><b>${fmt(sh.now.length ? sh.needNow : sh.need)}</b><span>${sh.now.length
+          ? `rosaries buys the ${sh.now.length} ${sh.now.length === 1 ? 'thing' : 'things'} you can get now`
+          : 'rosaries for the whole list. Nothing on it can be bought yet'}</span></div>
+      <div class="w-bar"><div class="bar big"><i style="width:${pct(sh.have, sh.now.length ? sh.needNow : sh.need)}%"></i></div>
         <p class="fd">You carry <b>${fmt(sh.carried)}</b> rosaries${strTxt}: ${fmt(sh.have)} in all.
-          ${sh.have >= sh.needNow ? 'Enough for everything you can buy now.' : `${fmt(sh.needNow - sh.have)} short for all of it.`}
-          ${sh.need > sh.needNow ? `${fmt(sh.need)} for everything on the list.` : ''}${sh.craft ? ` Also ${sh.craft} Craftmetal.` : ''}</p></div>
+          ${sh.now.length ? (sh.have >= sh.needNow ? 'Enough for everything you can buy now.' : `${fmt(sh.needNow - sh.have)} short for all of it.`)
+            : 'Each item below says what opens it.'}
+          ${sh.now.length && sh.need > sh.needNow ? `${fmt(sh.need)} for everything on the list.` : ''}${sh.craft ? ` The list also needs ${sh.craft} Craftmetal; you have ${m.c.amount('Tool Metal')}.` : ''}</p></div>`}
     </div>
     <p class="cat-note">Must-buy items for completion, with prices from the guides. Things with another way to get them (a key you can find, a repair you can do yourself) are left out. Tap a name for its full guide.</p>
     <div class="shops">${sh.merchants.map(card).join('')}</div></section>`;
