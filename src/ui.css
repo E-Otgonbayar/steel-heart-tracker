@@ -215,7 +215,7 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .item .mk { width: 12px; height: 12px; transform: rotate(45deg); margin: 7px 0 0 3px; border: 2px solid var(--muted); }
 .item.done .mk { background: var(--brass); border-color: var(--brass); }
 .item.unknown .mk { border-style: dashed; }
-.item.done > div { opacity: .62; }
+.item.done > div:not(.mapbox) { opacity: .62; }
 .item .nm { font-weight: 600; font-size: 16px; line-height: 1.35; }
 /* Places read like labels on the game's map: region in the title face with a red pin, the exact spot after it. */
 .place { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 5px; }
@@ -599,7 +599,6 @@ details.sl-more:not([open]) { grid-column: auto; }
 .jrow .where .links, .item .where .links { margin-top: 6px; }
 .minimap .sp.near circle { fill: rgba(0,0,0,.55); stroke: #fff; stroke-width: 2.5px; } .minimap .sp.near .halo { fill: none; stroke: var(--thread); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .map-legend .lg.near { background: #000; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--thread); width: 8px; height: 8px; }
-.minimap[data-mapkey] { cursor: zoom-in; }
 .map-tip { font-size: 13px; color: var(--muted); }
 /* with the game's own map art underneath: rooms become invisible hover targets, the creature's rooms get a soft glow */
 .minimap.has-art { background: #0b0a0d; }
@@ -608,3 +607,25 @@ details.sl-more:not([open]) { grid-column: auto; }
 .minimap.has-art .rooms rect:hover { fill: rgba(255,255,255,.06); }
 .minimap.has-art .rooms rect.hot { fill: color-mix(in srgb, var(--thread) 16%, transparent); stroke: color-mix(in srgb, var(--thread) 55%, transparent); stroke-dasharray: 4 3; }
 .minimap.has-art .rlabels text { fill: rgba(255,255,255,.88); stroke: rgba(0,0,0,.85); }
+/* ---------- moving the map ---------- */
+.map-stage { position: relative; }
+.minimap { aspect-ratio: 16 / 9; max-height: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.minimap.grabbing { cursor: grabbing; }
+.minimap:focus-visible { box-shadow: inset 0 0 0 2px var(--thread); }
+.map-ctl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.map-ctl button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(12,11,15,.82); color: #f3eee6; font: 600 22px/1 system-ui, sans-serif; cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.map-ctl button:hover { border-color: var(--thread); color: #fff; }
+.map-ctl button:focus-visible { outline: 2px solid var(--thread); outline-offset: 1px; }
+.map-ctl svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: currentColor; }
+.map-ctl svg path, .map-ctl svg circle[fill="none"] { fill: none; }
+.map-hint { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: rgba(255,255,255,.8); background: rgba(0,0,0,.55); padding: 3px 9px;
+  border-radius: 999px; pointer-events: none; transition: background .2s, color .2s; }
+.map-hint.flash { background: var(--thread); color: #fff; }
+.mapbox.big { position: fixed; inset: 3vh 3vw; z-index: 1000; margin: 0; display: flex; flex-direction: column; background: var(--panel);
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.75); }
+.mapbox.big .map-stage { flex: 1; min-height: 0; }
+.mapbox.big .minimap { height: 100%; aspect-ratio: auto; }
+.mapbox.big .map-note { display: none; }
+body.map-open { overflow: hidden; }
+@media (max-width: 700px) { .mapbox.big { inset: 0; border-radius: 0; } .map-ctl button { width: 36px; height: 36px; } }

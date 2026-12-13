@@ -208,7 +208,7 @@ function evaluate(save) {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const state = {
-  maps: new Set(), mapWide: new Set(), mapView: new Map(), slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+  maps: new Set(), mapView: new Map(), mapBig: null, slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
   shut: new Set(),
   record: null, achPrev: {}, fresh: new Set() };
 try { const f = localStorage.getItem('shk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
@@ -1240,11 +1240,11 @@ function mapBounds() {
 // whole map plus 512 px tiles at two sharper levels, placed in the same map units as the rooms and spots.
 const MAPA = typeof MAPART !== 'undefined' ? MAPART : null;
 if (MAPA) MAPA.levels.forEach(l => { l.set = new Set(l.have); });
-function mapArt(x0, y0, x1, y1) {
+function mapArt(x0, y0, x1, y1, pxw) {
   if (!MAPA) return '';
   const [X0, Y0, X1, Y1] = MAPA.bounds;
   let out = `<image href="${MAPA.low}" x="${X0}" y="${-Y1}" width="${(X1 - X0).toFixed(4)}" height="${(Y1 - Y0).toFixed(4)}" preserveAspectRatio="none"/>`;
-  const need = Math.min(innerWidth, 1000) / (x1 - x0) * Math.min(2, devicePixelRatio || 1);   // screen pixels per map unit
+  const need = pxw / (x1 - x0) * Math.min(2, devicePixelRatio || 1);   // screen pixels per map unit
   const li = need > 70 ? 1 : need > 30 ? 0 : -1;
   if (li >= 0) {
     const lv = MAPA.levels[li], t = MAPA.tile / lv.s;
@@ -1264,51 +1264,211 @@ function regionOfRoom(room) {
   const r = MAPD && MAPD.rooms[room];
   return r && r[4] >= 0 ? MAPD.regions[r[4]][0] : '';
 }
-// spots: [{x, y, cls, title}]. Fits the spots with some of the map around them, or shows the whole map.
-function miniMap(spots, wide, label, key) {
+// A map box is 16:9 on the page; in full screen it takes the window's shape.
+function mapAspect(key) {
+  return state.mapBig === key ? Math.max(0.5, innerWidth * 0.94 / Math.max(220, innerHeight * 0.94 - 120)) : 16 / 9;
+}
+function shapeView(cx, cy, w, h, aspect) {
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+}
+function wholeView(aspect) {
+  const [x0, y0, x1, y1] = mapBounds();
+  return shapeView((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, aspect);
+}
+// the spots with some of the map around them
+function fitView(spots, aspect) {
+  if (!spots.length) return wholeView(aspect);
+  const xs = spots.map(s => s.x), ys = spots.map(s => s.y);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = Math.max(1.6, 0.18 * Math.max(x1 - x0, y1 - y0));
+  return shapeView((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0 + 2 * pad, 9), Math.max(y1 - y0 + 2 * pad, 9 / aspect), aspect);
+}
+// keep the view on the map and between a room or two wide and a bit more than the whole map
+function clampView(v) {
+  const [X0, Y0, X1, Y1] = mapBounds();
+  let w = v[2] - v[0], h = v[3] - v[1];
+  const aspect = w / h, maxW = Math.max(X1 - X0, (Y1 - Y0) * aspect) * 1.3, minW = 1.2;
+  const f = w > maxW ? maxW / w : w < minW ? minW / w : 1;
+  w *= f; h *= f;
+  const cx = Math.min(X1, Math.max(X0, (v[0] + v[2]) / 2)), cy = Math.min(Y1, Math.max(Y0, (v[1] + v[3]) / 2));
+  return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+}
+// spots: [{x, y, cls, title}]. Opens on the spots; dragging and zooming change state.mapView for that map.
+function miniMap(spots, label, key) {
   if (!MAPD) return '';
-  let x0, y0, x1, y1;
-  const view = key && state.mapView.get(key);
-  if (view) [x0, y0, x1, y1] = view;
-  else if (wide || !spots.length) [x0, y0, x1, y1] = mapBounds();
-  else {
-    x0 = Math.min(...spots.map(s => s.x)); x1 = Math.max(...spots.map(s => s.x));
-    y0 = Math.min(...spots.map(s => s.y)); y1 = Math.max(...spots.map(s => s.y));
-    const pad = Math.max(1.6, 0.18 * Math.max(x1 - x0, y1 - y0));
-    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-    const minW = 9, ratio = 1.6;
-    let w = Math.max(x1 - x0, minW), h = Math.max(y1 - y0, minW / ratio);
-    if (w / h < ratio) w = h * ratio; else h = w / ratio;
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    x0 = cx - w / 2; x1 = cx + w / 2; y0 = cy - h / 2; y1 = cy + h / 2;
-  }
+  const [x0, y0, x1, y1] = (key && state.mapView.get(key)) || fitView(spots, mapAspect(key));
+  const prev = key && document.querySelector(`svg.minimap[data-mapkey="${CSS.escape(key)}"]`);
+  const pxw = (prev && prev.getBoundingClientRect().width) || (state.mapBig === key ? innerWidth * 0.94 : Math.min(innerWidth, 1000));
   const w = x1 - x0, h = y1 - y0, u = Math.max(w, h);
   const hot = new Set(spots.map(s => s.room).filter(Boolean));
   const rects = Object.entries(MAPD.rooms).filter(([, r]) => r[0] + r[2] / 2 > x0 && r[0] - r[2] / 2 < x1 && r[1] + r[3] / 2 > y0 && r[1] - r[3] / 2 < y1)
     .map(([n, r]) => `<rect${hot.has(n) ? ' class="hot"' : ''} x="${(r[0] - r[2] / 2).toFixed(3)}" y="${(-r[1] - r[3] / 2).toFixed(3)}" width="${r[2]}" height="${r[3]}"><title>${esc(n)}</title></rect>`).join('');
-  const big = u > 22;   // far out: smaller labels and dots
-  const fs = u * (big ? 0.019 : 0.032);
+  const ppu = Math.max(pxw / w, 1);   // screen pixels per map unit: labels and dots keep one size on screen at any zoom
+  const fs = (pxw < 500 ? 11.5 : 13.5) / ppu;
   const labels = MAPD.regions.filter(([, x, y]) => x > x0 && x < x1 && y > y0 && y < y1)
     .map(([n, x, y]) => `<text x="${x}" y="${-y}" font-size="${fs.toFixed(3)}">${esc(n)}</text>`).join('');
-  const r = u * (big ? 0.0062 : 0.011);
+  const r = (pxw < 500 ? 5 : 6) / ppu;
   const dots = spots.map(s => `<g class="sp ${s.cls || ''}"><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('');
-  return `<svg class="minimap${MAPA ? ' has-art' : ''}" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label || 'Map')}">
-    ${mapArt(x0, y0, x1, y1)}<g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
+  return `<svg class="minimap${MAPA ? ' has-art' : ''}" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid slice" tabindex="0" role="application" aria-label="${esc(label || 'Map')}. Drag to move, plus and minus or the mouse wheel to zoom, arrow keys to move.">
+    ${mapArt(x0, y0, x1, y1, pxw)}<g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
 }
+const mapStore = new Map();   // what each open map shows, to redraw it in place
 function mapPanel(key, spots, opts = {}) {
-  const wide = state.mapWide.has(key);
+  mapStore.set(key, { spots, opts });
+  const big = state.mapBig === key;
   const byRoom = [];
   spots.forEach(s => { const g = byRoom.find(x => x.room === s.room); if (g) g.n++; else if (s.room) byRoom.push({ room: s.room, n: 1 }); });
-  return `<div class="mapbox" data-mapfor="${esc(key)}">
-    ${miniMap(spots, wide, opts.label, key)}
+  const k = esc(key);
+  return `<div class="mapbox${big ? ' big' : ''}" data-mapfor="${k}"${big ? ' role="dialog" aria-modal="true" aria-label="Map, full screen"' : ''}>
+    <div class="map-stage">
+      ${miniMap(spots, opts.label, key)}
+      <div class="map-ctl" role="group" aria-label="Map controls">
+        <button type="button" data-mapact="in" data-key="${k}" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" data-mapact="out" data-key="${k}" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" data-mapact="fit" data-key="${k}" title="Back to the dots" aria-label="Back to the dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="7.5" fill="none"/></svg></button>
+        <button type="button" data-mapact="whole" data-key="${k}" title="Whole map" aria-label="Whole map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none"/></svg></button>
+        <button type="button" data-mapact="big" data-key="${k}" title="${big ? 'Close full screen (Esc)' : 'Full screen'}" aria-label="${big ? 'Close full screen' : 'Full screen'}">${big ? '✕' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>'}</button>
+      </div>
+      <div class="map-hint" aria-hidden="true">Drag to move · ${matchMedia('(pointer: coarse)').matches ? 'pinch' : 'scroll'} to zoom</div>
+    </div>
     <div class="map-foot">
-      <button type="button" class="seg-btn" data-mapwide="${esc(key)}" aria-pressed="${wide}">${wide ? 'Zoom to the spots' : 'Whole map'}</button>
-      ${state.mapView.has(key) ? `<button type="button" class="seg-btn" data-mapout="${esc(key)}">Zoom out</button>` : '<span class="map-tip">Click the map to zoom in</span>'}
       ${opts.legend || ''}
       ${opts.rooms === false ? '' : `<span class="map-rooms">${byRoom.slice(0, 12).map(g => `<span title="${esc(regionOfRoom(g.room))}">${esc(g.room)}${g.n > 1 ? ` ×${g.n}` : ''}</span>`).join('')}${byRoom.length > 12 ? `<span>+${byRoom.length - 12} more rooms</span>` : ''}</span>`}
       ${opts.pd ? `<a class="lk map" href="https://pindrop.gg/hollow-knight-silksong/map?marker=${esc(opts.pd)}" target="_blank" rel="noopener">PinDrop ↗</a>` : ''}
     </div>
     <p class="map-note">${esc(opts.note || 'Dots are where the game places them in each room, on the game’s own map.')}</p></div>`;
+}
+
+/* moving the map: drag, pinch, wheel (once the map is clicked, or in full screen), double-click, keys, buttons */
+const mapSvg = key => document.querySelector(`svg.minimap[data-mapkey="${CSS.escape(key)}"]`);
+const viewOf = svg => svg.dataset.view.split(',').map(Number);
+function mapScale(svg, v) {   // screen pixels per map unit and the offsets of the shown area (slice)
+  const b = svg.getBoundingClientRect(), w = v[2] - v[0], h = v[3] - v[1], sc = Math.max(b.width / w, b.height / h);
+  return { b, sc, ox: (b.width - w * sc) / 2, oy: (b.height - h * sc) / 2 };
+}
+function setMapView(svg, v, redraw) {
+  v = clampView(v);
+  svg.setAttribute('viewBox', `${v[0].toFixed(4)} ${(-v[3]).toFixed(4)} ${(v[2] - v[0]).toFixed(4)} ${(v[3] - v[1]).toFixed(4)}`);
+  svg.dataset.view = v.map(n => n.toFixed(4)).join(',');
+  state.mapView.set(svg.dataset.mapkey, v);
+  if (redraw) redrawMapSoon(svg.dataset.mapkey);
+}
+let mapRedrawT = 0;
+const mapDrag = { key: '', pts: new Map(), anchor: [], view: null, moved: false };
+function redrawMapSoon(key, now) { clearTimeout(mapRedrawT); mapRedrawT = setTimeout(() => redrawMap(key), now ? 0 : 180); }
+function redrawMap(key) {   // new tiles, dot and label sizes for the view
+  if (mapDrag.pts.size) return redrawMapSoon(key);
+  const svg = mapSvg(key), ent = mapStore.get(key);
+  if (!svg || !ent) return;
+  const focused = document.activeElement === svg;
+  svg.outerHTML = miniMap(ent.spots, ent.opts.label, key);
+  if (focused) mapSvg(key).focus({ preventScroll: true });
+}
+function zoomMap(svg, f, cx, cy) {   // f < 1 zooms in, around a screen point or the centre
+  const v = viewOf(svg);
+  let px = (v[0] + v[2]) / 2, py = (v[1] + v[3]) / 2;
+  if (cx != null) { const m = mapScale(svg, v); px = v[0] + (cx - m.b.left - m.ox) / m.sc; py = v[3] - (cy - m.b.top - m.oy) / m.sc; }
+  setMapView(svg, [px - (px - v[0]) * f, py - (py - v[1]) * f, px + (v[2] - px) * f, py + (v[3] - py) * f], true);
+}
+function flashMapHint(svg, text) {
+  const h = svg.parentElement.querySelector('.map-hint');
+  if (!h) return;
+  h.textContent = text; h.classList.add('flash');
+  clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('flash'), 1400);
+}
+function toggleBigMap(key) {
+  const opening = state.mapBig !== key;
+  if (state.mapBig && state.mapBig !== key) { const old = state.mapBig; state.mapBig = null; const e = mapStore.get(old), bx = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(old)}"]`); if (e && bx) bx.outerHTML = mapPanel(old, e.spots, e.opts); }
+  state.mapBig = opening ? key : null;
+  const v = state.mapView.get(key);
+  if (v) {   // keep the middle and the width, take the new shape
+    const w = v[2] - v[0];
+    state.mapView.set(key, shapeView((v[0] + v[2]) / 2, (v[1] + v[3]) / 2, w, w / mapAspect(key), mapAspect(key)));
+  }
+  document.body.classList.toggle('map-open', opening);
+  const ent = mapStore.get(key), box = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
+  if (ent && box) box.outerHTML = mapPanel(key, ent.spots, ent.opts);
+  requestAnimationFrame(() => { const s = mapSvg(key); if (s) { redrawMap(key); const n = mapSvg(key); if (n) n.focus({ preventScroll: true }); } });
+}
+function setupMaps() {
+  document.addEventListener('pointerdown', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg || e.button > 0) return;
+    if (mapDrag.key !== svg.dataset.mapkey) mapDrag.pts.clear();
+    svg.focus({ preventScroll: true });
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    mapDrag.key = svg.dataset.mapkey;
+    mapDrag.pts.set(e.pointerId, [e.clientX, e.clientY]);
+    mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]);
+    mapDrag.view = viewOf(svg);
+    if (mapDrag.pts.size === 1) mapDrag.moved = false;
+    svg.classList.add('grabbing');
+  });
+  document.addEventListener('pointermove', e => {
+    if (!mapDrag.pts.has(e.pointerId)) return;
+    const svg = mapSvg(mapDrag.key);
+    if (!svg) return;
+    mapDrag.pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const P = [...mapDrag.pts.values()], A = mapDrag.anchor, v = mapDrag.view, m = mapScale(svg, v);
+    if (P.length === 1 && A.length === 1) {
+      const dx = P[0][0] - A[0][0], dy = P[0][1] - A[0][1];
+      if (Math.abs(dx) + Math.abs(dy) > 4) mapDrag.moved = true;
+      if (mapDrag.moved) setMapView(svg, [v[0] - dx / m.sc, v[1] + dy / m.sc, v[2] - dx / m.sc, v[3] + dy / m.sc]);
+    } else if (P.length >= 2 && A.length >= 2) {   // pinch: the map point under the fingers stays under them
+      const d0 = Math.hypot(A[0][0] - A[1][0], A[0][1] - A[1][1]) || 1, d1 = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]) || 1;
+      const f = d0 / d1, w = (v[2] - v[0]) * f, h = (v[3] - v[1]) * f, nsc = m.sc / f;
+      const ax = (A[0][0] + A[1][0]) / 2, ay = (A[0][1] + A[1][1]) / 2, bx = (P[0][0] + P[1][0]) / 2, by = (P[0][1] + P[1][1]) / 2;
+      const px = v[0] + (ax - m.b.left - m.ox) / m.sc, py = v[3] - (ay - m.b.top - m.oy) / m.sc;
+      const x0 = px - (bx - m.b.left - (m.b.width - w * nsc) / 2) / nsc, y1 = py + (by - m.b.top - (m.b.height - h * nsc) / 2) / nsc;
+      mapDrag.moved = true;
+      setMapView(svg, [x0, y1 - h, x0 + w, y1]);
+    }
+  });
+  const end = e => {
+    if (!mapDrag.pts.has(e.pointerId)) return;
+    mapDrag.pts.delete(e.pointerId);
+    const svg = mapSvg(mapDrag.key);
+    if (mapDrag.pts.size) { mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]); if (svg) mapDrag.view = viewOf(svg); return; }
+    if (svg) svg.classList.remove('grabbing');
+    if (mapDrag.moved) redrawMapSoon(mapDrag.key, true);
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  document.addEventListener('wheel', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg) return;
+    if (document.activeElement !== svg && state.mapBig !== svg.dataset.mapkey) { flashMapHint(svg, 'Click the map first, then scroll to zoom'); return; }
+    e.preventDefault();
+    zoomMap(svg, Math.exp((e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0016), e.clientX, e.clientY);
+  }, { passive: false });
+  document.addEventListener('dblclick', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (svg) { e.preventDefault(); zoomMap(svg, e.shiftKey ? 2 : 0.5, e.clientX, e.clientY); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.mapBig) { e.preventDefault(); toggleBigMap(state.mapBig); return; }
+    const svg = e.target.closest && e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg || e.ctrlKey || e.metaKey || e.altKey) return;
+    const v = viewOf(svg), w = v[2] - v[0], h = v[3] - v[1];
+    const pan = { ArrowLeft: [-0.15 * w, 0], ArrowRight: [0.15 * w, 0], ArrowUp: [0, 0.15 * h], ArrowDown: [0, -0.15 * h] }[e.key];
+    if (pan) { e.preventDefault(); setMapView(svg, [v[0] + pan[0], v[1] + pan[1], v[2] + pan[0], v[3] + pan[1]], true); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomMap(svg, 0.7); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomMap(svg, 1 / 0.7); }
+    else if (e.key === '0') { e.preventDefault(); state.mapView.delete(svg.dataset.mapkey); redrawMap(svg.dataset.mapkey); }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mapact]');
+    if (!b) return;
+    const key = b.dataset.key, svg = mapSvg(key), act = b.dataset.mapact;
+    if (!svg) return;
+    if (act === 'in') zoomMap(svg, 0.6);
+    else if (act === 'out') zoomMap(svg, 1 / 0.6);
+    else if (act === 'fit') { state.mapView.delete(key); redrawMap(key); }
+    else if (act === 'whole') setMapView(svg, wholeView(mapAspect(key)), true);
+    else if (act === 'big') toggleBigMap(key);
+  });
+  addEventListener('resize', () => { if (state.mapBig) redrawMapSoon(state.mapBig); });
 }
 function journalSpots(e) {
   // a 4th value marks a room that is not on the game's map: the dot is its entrance (from PinDrop's pin)
@@ -2214,40 +2374,12 @@ function init() {
   });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
   $('#ledger').addEventListener('click', e => {
-    const svg = e.target.closest('svg.minimap[data-mapkey]');
-    const mt = e.target.closest('[data-maptoggle], [data-mapwide], [data-mapout]');
-    if (svg && !mt) {   // zoom in 2x around the click
-      const key = svg.dataset.mapkey, [x0, y0, x1, y1] = svg.dataset.view.split(',').map(Number), b = svg.getBoundingClientRect();
-      const w = x1 - x0, h = y1 - y0, sc = Math.min(b.width / w, b.height / h);
-      const mx = x0 + (e.clientX - b.left - (b.width - w * sc) / 2) / sc, my = y1 - (e.clientY - b.top - (b.height - h * sc) / 2) / sc;
-      if (w < 2.5) return;
-      state.mapView.set(key, [mx - w / 4, my - h / 4, mx + w / 4, my + h / 4]);
-      const box = svg.closest('.mapbox'), y = box.getBoundingClientRect().top;
-      renderLedger(state.slots[state.active].model);
-      const again = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
-      if (again) window.scrollBy(0, again.getBoundingClientRect().top - y);
-      return;
-    }
-    if (mt && mt.dataset.mapout) {
-      const key = mt.dataset.mapout, v = state.mapView.get(key), whole = mapBounds();
-      const w = (v[2] - v[0]) * 2, h = (v[3] - v[1]) * 2, cx = (v[0] + v[2]) / 2, cy = (v[1] + v[3]) / 2;
-      if (w >= whole[2] - whole[0] && h >= whole[3] - whole[1]) state.mapView.delete(key);
-      else state.mapView.set(key, [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]);
-    }
+    const mt = e.target.closest('[data-maptoggle]');
     if (mt) {
-      const key = mt.dataset.maptoggle || mt.dataset.mapwide || mt.dataset.mapout;
-      if (!mt.dataset.mapout) {
-        const set = mt.dataset.maptoggle ? state.maps : state.mapWide;
-        if (set.has(key)) set.delete(key); else set.add(key);
-        state.mapView.delete(key);
-      }
-      if (mt.dataset.mapout || mt.dataset.mapwide) {   // keep the map where it was on screen
-        const y0 = mt.closest('.mapbox').getBoundingClientRect().top;
-        renderLedger(state.slots[state.active].model);
-        const box = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
-        if (box) window.scrollBy(0, box.getBoundingClientRect().top - y0);
-        return;
-      }
+      const key = mt.dataset.maptoggle;
+      if (state.maps.has(key)) { state.maps.delete(key); if (state.mapBig === key) { state.mapBig = null; document.body.classList.remove('map-open'); } }
+      else state.maps.add(key);
+      state.mapView.delete(key);
       const y = mt.getBoundingClientRect().top;
       renderLedger(state.slots[state.active].model);
       const again = document.querySelector(`[data-maptoggle="${CSS.escape(key)}"]`);
@@ -2263,5 +2395,6 @@ function init() {
   });
   setupApp();
   setupReopen();
+  setupMaps();
   render();
 }
