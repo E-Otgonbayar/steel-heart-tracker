@@ -474,3 +474,32 @@ ul.buys { list-style: none; margin: 10px 0 0; padding: 0; }
   .w-big b { font-size: 40px; }
   .shops { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- since last time ---------- */
+.since { margin-top: 18px; padding: 18px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
+  background: linear-gradient(135deg, var(--brass-soft), var(--panel) 70%); }
+.since.quiet, .since.first { background: var(--panel); border-color: var(--line); }
+.since-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+.since-head h3 { font-size: 22px; }
+.since-when { font-size: 14px; color: var(--muted); }
+.since-big { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.since-big b { font: 600 34px/1 var(--body); color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+ul.since-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; }
+ul.since-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+ul.since-list a { font-weight: 600; color: var(--ink); text-decoration-color: var(--brass); text-underline-offset: 3px; }
+ul.since-list a:hover { color: var(--thread); }
+details.since-log { margin-top: 12px; }
+details.since-log > summary, details.sl-more > summary { cursor: pointer; font-weight: 600; color: var(--thread); font-size: 14px; width: fit-content; }
+details.since-log ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+details.since-log li { display: grid; grid-template-columns: 130px 120px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 14px; }
+.sl-when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sl-bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.sl-bar i { display: block; height: 100%; background: var(--brass); }
+.sl-what b { color: var(--ink); }
+details.sl-more { grid-column: 1 / -1; }
+details.sl-more:not([open]) { grid-column: auto; }
+@media (max-width: 640px) {
+  details.since-log li { grid-template-columns: minmax(0, 1fr) 90px; }
+  .sl-what { grid-column: 1 / -1; }
+}
+.since + .cat-head { margin-top: 28px; }

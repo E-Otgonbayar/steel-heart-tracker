@@ -22,11 +22,15 @@ Track everything you still need for **100% completion** and the **Steel Heart** 
    Then open the numbered folder (your Steam account) and pick the slot.
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
-3. The page has tabs: **Next steps**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing** and Achievements, each showing how many things are left. Search looks through all of them. Start with **Next steps**. It reads your save and shows:
+3. The page has tabs: **Next steps**, **By area**, **Shops**, Collectibles, Tools, Bosses & endings, Pharloom Bay, **Fishing** and Achievements, each showing how many things are left. Start with **Next steps**. It reads your save and shows:
+   - **Since last time**: what you collected since you last opened this save here (with play time and completion before and after), and a log of earlier sessions. It is kept in your browser only.
    - the next step on the main route to Lost Lace (20 milestones),
    - the ability that would open the most items you're missing,
-   - what you can get **right now** with the abilities you have. Click any of these to jump to its guide.
-   - In Steel Soul, it also warns you about dangerous fights you can already reach.
+   - what you can get **right now** with the abilities you have. In a Steel Soul save this is a **safe-first plan**: safe pickups first (masks, silk and needle upgrades at the top), then real fights, then the most dangerous fights and rooms. Every row is tagged *real fight* or *dangerous*, judged against the bosses your save has already beaten.
+   - the best area to visit and what your shopping costs. Click any of these to jump to its guide.
+   - **By area**: pick a region and see everything left there (items, bosses and reelbugs), what you can get now first. Tap any place name on the page to open its area.
+   - **Shops**: every must-buy item by merchant, with prices, what you can buy now, Act 3 sellers, and the rosaries you carry (rosary strings included).
+   - **Search**: type a name, area or merchant and press **Enter** to jump straight to it (**/** starts a search anywhere).
 4. Every item, boss and ending has:
    - **How to get it**: a step-by-step guide covering what you need (abilities turn green once your save has them), the steps in order, and a tip. Boss guides include fight tactics. Rows say *You can get this now* or what they're *Locked until*.
    - **Map ↗**: [PinDrop's interactive map](https://pindrop.gg/hollow-knight-silksong/map), zoomed to that exact item, boss or merchant.

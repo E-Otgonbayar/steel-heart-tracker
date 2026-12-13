@@ -240,6 +240,90 @@ function toast(title, text) {
   setTimeout(() => t.remove(), 7600);
 }
 
+/* ---------- since last time ---------- */
+// For each save (by file name) this browser keeps what was collected the last time the page saw it, and a short log of
+// earlier visits. Nothing leaves the browser. A save that suddenly lost many things or play time is treated as a
+// different save (another account's user1.dat, a restored backup) and starts fresh.
+const PROG_KEY = 'shk-progress';
+const progress = { base: {}, sid: Date.now() };
+function snapOf(m) {
+  const got = [...m.cats.flatMap(k => k.items), ...m.bosses].filter(i => i.status === true).map(i => i.key);
+  (m.ach || []).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
+  return { at: Date.now(), pct: Math.round(m.total), play: Math.round(m.c.num('playTime')), got };
+}
+function trackProgress(slot) {
+  if (state.sample || !slot || !slot.model) return null;
+  const id = slot.name, now = snapOf(slot.model);
+  let db = {};
+  try { db = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch (e) { db = {}; }
+  let rec = db[id] || { log: [] };
+  if (!(id in progress.base)) progress.base[id] = rec.last || null;      // how it stood when this visit began
+  let base = progress.base[id];
+  if (base) {
+    const have = new Set(now.got);
+    const lost = base.got.filter(k => !have.has(k)).length;
+    if (lost > 5 || now.play + 60 < base.play) { rec = { log: [] }; base = progress.base[id] = null; }
+  }
+  const had = new Set(base ? base.got : []);
+  const gained = base ? now.got.filter(k => !had.has(k)) : [];
+  if (gained.length) {
+    const entry = { sid: progress.sid, from: base.at, to: now.at, pctFrom: base.pct, pctTo: now.pct, playFrom: base.play, playTo: now.play, gained };
+    const i = rec.log.findIndex(e => e.sid === progress.sid);
+    if (i >= 0) rec.log[i] = entry; else rec.log.push(entry);
+    rec.log = rec.log.slice(-30);
+  }
+  rec.last = now;
+  db[id] = rec;
+  try { localStorage.setItem(PROG_KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked: show this visit only */ }
+  return { base, now, gained, log: rec.log.filter(e => e.sid !== progress.sid).reverse() };
+}
+
+const fmtPlay = sec => { const h = Math.floor(sec / 3600), mn = Math.round((sec % 3600) / 60); return h ? `${h} h ${String(mn).padStart(2, '0')} m` : `${mn} m`; };
+const fmtWhen = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+function ago(t) {
+  const d = (Date.now() - t) / 1000;
+  if (d < 90) return 'just now';
+  if (d < 3600) return `${Math.round(d / 60)} minutes ago`;
+  if (d < 86400 * 1.5) return `${Math.round(d / 3600)} hours ago`;
+  return `${Math.round(d / 86400)} days ago`;
+}
+
+// Names for what was gained: items with their region when the name is shared (Mask Shard), bosses, achievements.
+function gainedList(m, keys, max) {
+  const items = new Map([...m.cats.flatMap(k => k.items), ...m.bosses].map(i => [i.key, i]));
+  const ach = new Map((m.ach || []).map(a => ['ach:' + a.id, a]));
+  const shown = keys.slice(0, max).map(k => {
+    const it = items.get(k), a = ach.get(k);
+    if (it) {
+      const r = regionsOf(it.area || it.region)[0];
+      const kind = it.cat === 'bosses' ? 'Boss' : CAT_LABEL[it.cat];
+      return `<li><a href="#${rowId(it)}" data-goto="${esc(rowId(it))}">${esc(it.name)}</a>${kind && kind !== it.name ? `<span class="rmeta">${esc(kind)}</span>` : ''}${r ? `<span class="rmeta">${esc(r)}</span>` : ''}</li>`;
+    }
+    if (a) return `<li><a href="#ach-${esc(a.id.toLowerCase())}" data-goto="ach-${esc(a.id.toLowerCase())}">${esc(a.name)}</a><span class="rmeta">Achievement</span></li>`;
+    return '';
+  }).join('');
+  return `<ul class="since-list">${shown}</ul>${keys.length > max ? `<p class="fd">…and ${keys.length - max} more.</p>` : ''}`;
+}
+
+function renderSince(m) {
+  const slot = state.slots[state.active], pr = slot && slot.progress;
+  if (!pr) return '';
+  if (!pr.base) return `<div class="since first"><p class="fd"><b>Progress log is on.</b> This browser now remembers this save. Next time you open it, you’ll see here what you collected in between, session by session.</p></div>`;
+  const log = pr.log;
+  const logHtml = log.length ? `<details class="since-log"><summary>Earlier sessions (${log.length})</summary><ol>${log.map(e => `<li>
+      <span class="sl-when">${esc(fmtWhen(e.to))}</span>
+      <span class="sl-bar" title="${e.pctTo}%"><i style="width:${(100 * e.pctTo / MAX_PCT).toFixed(1)}%"></i></span>
+      <span class="sl-what"><b>+${e.gained.length}</b> · ${e.pctFrom}% → ${e.pctTo}%${e.playTo > e.playFrom ? ` · ${fmtPlay(e.playTo - e.playFrom)} played` : ''}</span>
+      <details class="sl-more"><summary>What</summary>${gainedList(m, e.gained, 30)}</details></li>`).join('')}</ol></details>` : '';
+  const played = pr.now.play - pr.base.play;
+  if (!pr.gained.length) return `<div class="since quiet"><div class="since-head"><h3>Since last time</h3><span class="since-when">${esc(fmtWhen(pr.base.at))} · ${esc(ago(pr.base.at))}</span></div>
+      <p class="fd">Nothing new on this save since then.${log[0] ? ` Last session (${esc(fmtWhen(log[0].to))}) you got ${log[0].gained.length} ${log[0].gained.length === 1 ? 'thing' : 'things'}, ${log[0].pctFrom}% → ${log[0].pctTo}%.` : ''}</p>${logHtml}</div>`;
+  return `<div class="since"><div class="since-head"><h3>Since last time</h3>
+      <span class="since-when">${esc(fmtWhen(pr.base.at))} · ${esc(ago(pr.base.at))}${played > 30 ? ` · ${fmtPlay(played)} played` : ''}</span></div>
+    <p class="since-big"><b>+${pr.gained.length}</b> ${pr.gained.length === 1 ? 'thing' : 'things'}${pr.now.pct !== pr.base.pct ? ` · completion ${pr.base.pct}% → ${pr.now.pct}%` : ''}</p>
+    ${gainedList(m, pr.gained, 14)}${logHtml}</div>`;
+}
+
 function render() {
   const slot = state.slots[state.active];
   const m = slot.model;
@@ -255,6 +339,7 @@ function render() {
     }
   }
   state.achPrev[ctx] = got;
+  slot.progress = trackProgress(slot);
   renderSlots();
   renderRail(m);
   renderLedger(m);
@@ -877,7 +962,7 @@ function focusLink(it, text) {
 function renderFocus(m) {
   const all = [...m.cats.flatMap(k => k.items), ...m.bosses.filter(b => b.req || b.heart)];
   const todo = all.filter(i => i.status === false && i.guide && i.cat !== 'reelbugs');
-  if (!todo.length && !m.route.some(r => !r.status)) return '';
+  if (!todo.length && !m.route.some(r => !r.status)) return renderSince(m);
   const cards = [];
 
   // 1. Next milestone on the main route
@@ -964,7 +1049,7 @@ function renderFocus(m) {
         <a href="#areas" data-area="${esc(bestArea.name)}">See the area</a></p></div>`);
 
 
-  return `<section class="focus" id="focus"><div class="cat-head"><h2>What to focus on next</h2>
+  return `<section class="focus" id="focus">${renderSince(m)}<div class="cat-head"><h2>What to focus on next</h2>
     <span class="tally">Based on what this save has</span></div>
     <div class="fgrid flow">${cards.filter(c => !c.includes('fcard wide')).join('')}${cards.filter(c => c.includes('fcard wide')).join('')}</div></section>`;
 }
@@ -1569,6 +1654,13 @@ function init() {
   // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward, fishing rarity filter
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
   document.addEventListener('click', e => {
+    const gt = e.target.closest('[data-goto]');
+    if (gt) {
+      e.preventDefault();
+      const en = searchIndex(state.slots[state.active].model).find(x => x.target === gt.dataset.goto);
+      if (en) goTo(en);
+      return;
+    }
     const ar = e.target.closest('[data-area]');
     if (ar) { e.preventDefault(); openArea(ar.dataset.area, ar.classList.contains('area-chip')); return; }
     if (e.target.closest('#areaall')) { state.areaAll = !state.areaAll; renderLedger(state.slots[state.active].model); return; }
