@@ -527,6 +527,65 @@ function guideBlock(it) {
     </div></details>`;
 }
 
+/* ---------- Steel Soul: how risky each thing is ---------- */
+// 0 safe (pickups, shops, quests, fishing, memory fights), 1 a real fight (gauntlets, waves, duels, normal bosses),
+// 2 dangerous (the fights the data calls the hardest, and rooms tied to them or called the riskiest).
+// Bosses by name with how risky they are, counting only the ones this save has not beaten yet.
+const bossBase = b => b.name.replace(/\s*\(.*\)$/, '');
+const FIGHT_IDX = new WeakMap();
+function fightIndex() {
+  const sl = state.slots[state.active], m = sl && sl.model;
+  if (!m) return [];
+  if (FIGHT_IDX.has(m)) return FIGHT_IDX.get(m);
+  const map = new Map();
+  m.bosses.forEach(b => {
+    const e = map.get(bossBase(b)) || { name: bossBase(b), lvl: -1 };
+    if (!b.status) e.lvl = Math.max(e.lvl, b.safe ? 0 : b.risk ? 2 : 1);   // -1: every fight of that name is won
+    map.set(e.name, e);
+  });
+  const list = [...map.values()].sort((x, y) => y.name.length - x.name.length);
+  FIGHT_IDX.set(m, list);
+  return list;
+}
+// Read the item's warning, summary and guide steps a sentence at a time: a boss you still have to beat makes it that
+// fight, a boss you already beat no longer counts, gauntlets, enemy waves and duels are real fights, races and dice are not.
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const fightsBoss = (x, n) => new RegExp(`\\b(defeat|beat|fight|fighting|kill|duel|face)\\s+(the\\s+)?(two\\s+)?${reEsc(n)}`, 'i').test(x)
+  || new RegExp(`${reEsc(n)}\\b[^.]*\\b(fight|beaten|death|attacks?)\\b`, 'i').test(x);
+const DANGER_IDX = new WeakMap();
+function danger(it) {
+  if (it.cat === 'bosses') return it.safe ? 0 : it.risk ? 2 : 1;
+  if (it.cat === 'reelbugs' || it.cat === 'endings') return 0;
+  if (DANGER_IDX.has(it)) return DANGER_IDX.get(it);
+  const fights = fightIndex();
+  let lvl = 0;
+  [it.warn, it.how, ...(it.guide ? it.guide.steps : [])].join('. ').split(/[.;]\s*/).forEach(x => {
+    if (!x.trim() || /\bbefore (fighting|you fight)\b/i.test(x)) return;     // advice about a later fight
+    const mentioned = fights.filter(f => x.includes(f.name));
+    if (mentioned.length && mentioned.every(f => f.lvl < 0)) return;           // only bosses already beaten
+    // A boss counts when the sentence fights it ("Defeat Lace", "Phantom is a real fight"), not when it is a
+    // landmark ("by the Pinstress's balloon"); "defeat her" counts for the boss the sentence names.
+    const pron = /\b(defeat|beat)\s+(her|him|them|it)\b/i.test(x);
+    const fought = mentioned.filter(f => f.lvl >= 0 && (pron || fightsBoss(x, f.name)));
+    fought.forEach(f => { lvl = Math.max(lvl, f.lvl); });
+    let rest = x;
+    mentioned.forEach(f => { rest = rest.split(f.name).join(''); });
+    if (/riskiest|hardest/i.test(x)) lvl = 2;
+    else if (!fought.length && (/gauntlet|\bwaves?\b|real fight|duel|must be beaten|real death/i.test(rest)
+      || /\b(clear|survive|after an?)\b[^.]*\barena\b/i.test(rest)
+      || (/\b(?:[Dd]efeat|[Bb]eat)\s+(?:the\s+)?[A-Z]/.test(rest) && !/\b(races?|dice)\b/i.test(rest)))) lvl = Math.max(lvl, 1);
+  });
+  DANGER_IDX.set(it, lvl);
+  return lvl;
+}
+const POWER_CATS = ['masks', 'spools', 'hearts', 'needle'];
+const steelSoul = () => { const sl = state.slots[state.active]; return !!(sl && sl.model && sl.model.perm === 1); };
+const DANGER_CHIP = ['', '<span class="chip fight">real fight</span>', '<span class="chip danger">dangerous</span>'];
+function dangerChip(it) {
+  if (steelSoul()) return DANGER_CHIP[danger(it)];
+  return it.risk ? DANGER_CHIP[2] : '';
+}
+
 // Places: shown like a map label, region first ("Far Fields") and the exact spot after it ("Skull Cave").
 const REGIONS = ['Moss Grotto', 'Bone Bottom', 'Bonegrave', 'The Marrow', 'Deep Docks', 'Far Fields', 'Wormways', 'Greymoor', 'Craw Lake',
   'Shellwood', 'Bellhart', 'Blasted Steps', 'Sinner’s Road', 'Hunter’s March', 'Bilewater', 'The Slab', 'Mount Fay', 'Choral Chambers',
@@ -617,7 +676,9 @@ function renderAreas(m) {
       <span class="ac-c">${a.left ? `<b>${a.left}</b> left${a.ready ? ` · <i>${a.ready} now</i>` : ''}` : 'All done'}</span>
       <span class="ac-bar"><i style="width:${(100 * (a.total - a.left) / a.total).toFixed(1)}%"></i></span></button>`;
   const order = (x, y) => (CAT_ORDER[x.cat] - CAT_ORDER[y.cat]) || x.it.name.localeCompare(y.it.name);
-  const now = sel.things.filter(t => t.it.status !== true && t.it.ready).sort(order);
+  const safeFirst = steelSoul();
+  const now = sel.things.filter(t => t.it.status !== true && t.it.ready)
+    .sort((x, y) => (safeFirst ? danger(x.it) - danger(y.it) : 0) || order(x, y));
   const later = sel.things.filter(t => t.it.status !== true && !t.it.ready).sort(order);
   const done = state.filter === 'all' ? sel.things.filter(t => t.it.status === true).sort(order) : [];
   const group = (title, rows, note) => rows.length ? `<h3 class="sub-h">${title}<span class="sub-n">${rows.length}</span></h3>
@@ -631,7 +692,7 @@ function renderAreas(m) {
     <div class="area-head"><h2 class="area-name">${esc(sel.name)}</h2>
       <span class="tally">${sel.left ? `<b>${sel.left}</b> left · ` : ''}${sel.total - sel.left} of ${sel.total} done</span></div>
     <div class="bar big"><i style="width:${(100 * (sel.total - sel.left) / sel.total).toFixed(1)}%"></i></div>
-    ${group('You can get these now', now)}
+    ${group('You can get these now', now, safeFirst && now.some(t => danger(t.it)) ? 'Safest first: in Steel Soul do the pickups before the fights.' : '')}
     ${group('Come back later', later, 'Each one says what it needs first.')}
     ${group('Already done', done)}
     ${!now.length && !later.length && !done.length ? '<p class="empty">Nothing left here. Pick another area, or choose Everything to see what you collected.</p>' : ''}
@@ -653,7 +714,7 @@ function itemRow(it) {
   const chip = it.type ? `<span class="chip ${esc(it.type)}">${esc(TYPE_LABEL[it.type] || it.type)}</span>` : '';
   const src = (it.source ? `<span class="chip">${esc(it.source)}</span>` : '')
     + (it.act === 3 ? '<span class="chip act">Act 3</span>' : '')
-    + (it.risk ? '<span class="chip req">dangerous</span>' : '')
+    + dangerChip(it)
     + (it.safe ? '<span class="chip blue">safe to lose</span>' : '')
     + (it.dlc ? '<span class="chip dlc">Pharloom Bay</span>' : '');
   if (it.cat === 'reelbugs') return reelbugRow(it, st);
@@ -735,12 +796,35 @@ function renderFocus(m) {
 
   // 3. Missing things you can get right now, in a sensible order
   const whenN = i => ({ act1: 1, act2: 2, act3: 3 }[i.guide && i.guide.when] || 2);
-  const ready = todo.filter(i => i.ready).sort((a, b) => (whenN(a) - whenN(b)) || (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]));
-  if (ready.length) {
+  const steel = m.perm === 1;
+  const ready = todo.filter(i => i.ready)
+    .sort((a, b) => (steel ? (danger(a) - danger(b)) || (!POWER_CATS.includes(a.cat) - !POWER_CATS.includes(b.cat)) : 0)
+      || (whenN(a) - whenN(b)) || (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]));
+  const readyLi = (i, chip) => `<li>${focusLink(i)}${CAT_LABEL[i.cat] && CAT_LABEL[i.cat] !== i.name ? `<span class="rmeta">${esc(CAT_LABEL[i.cat])}</span>` : ''}${chip === false ? '' : dangerChip(i)}${placeTag(i.area, true)}</li>`;
+  if (ready.length && steel) {
+    // Steel Soul: one plan in three steps, safest first, with what to grab before the first fight.
+    const POWER = { masks: ['Mask Shard', 'Mask Shards'], spools: ['Spool Fragment', 'Spool Fragments'], hearts: ['Silk Heart', 'Silk Hearts'], needle: ['needle upgrade', 'needle upgrades'] };
+    const tiers = [0, 1, 2].map(d => ready.filter(i => danger(i) === d));
+    const power = Object.keys(POWER).map(k => [k, tiers[0].filter(i => i.cat === k).length]).filter(x => x[1]);
+    const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+    const powerTxt = and(power.map(([k, n]) => `${n === 1 ? (k === 'needle' ? 'the' : 'a') : n} ${POWER[k][n === 1 ? 0 : 1]}`));
+    const masks = m.c.num('maxHealthBase'), silk = m.c.num('silkMax'), nail = m.c.num('nailUpgrades');
+    const TIER = [
+      ['safe', 'Safe now', 'Pickups, shops, quests and memory fights. Nothing here can end the run.', 8],
+      ['fight', 'Real fights', 'A death here ends the run. Do these once the safe list is empty.', 6],
+      ['danger', 'Leave for last', 'The riskiest fights and rooms. Go in with every mask, silk spool and needle upgrade you can get.', 6],
+    ];
+    cards.push(`<div class="fcard wide plan"><h3>Safe-first plan for Steel Soul <span class="fcount">${ready.length} you can get now</span></h3>
+      <p class="fd">You have ${masks} masks, ${silk} silk and needle upgrade ${nail} of 4.${power.length && (tiers[1].length || tiers[2].length)
+        ? ` Before any fight, grab ${powerTxt} you can reach safely: more health, silk and damage make every fight safer.` : ''}</p>
+      <ol class="tiers">${TIER.map(([cls, title, note, max], d) => tiers[d].length ? `<li class="tier ${cls}">
+        <h4>${title} <span class="tier-n">${tiers[d].length}</span></h4><p class="fd">${note}</p>
+        <ul class="ready">${tiers[d].slice(0, max).map(i => readyLi(i, false)).join('')}</ul>
+        ${tiers[d].length > max ? `<p class="fd">…and ${tiers[d].length - max} more.</p>` : ''}</li>` : '').join('')}</ol></div>`);
+  } else if (ready.length) {
     const shown = ready.slice(0, 10);
     cards.push(`<div class="fcard wide"><h3>You can get these now <span class="fcount">${ready.length}</span></h3>
-      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}</span>${placeTag(i.area, true)}
-        ${i.risk ? '<span class="chip req">dangerous</span>' : ''}</li>`).join('')}</ul>
+      <ul class="ready">${shown.map(readyLi).join('')}</ul>
       ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
   }
 
@@ -764,14 +848,10 @@ function renderFocus(m) {
       <p class="fd">${bestArea.ready} ${bestArea.ready === 1 ? 'thing' : 'things'} you can get there right now${bestArea.left > bestArea.ready ? `, ${bestArea.left - bestArea.ready} more for later` : ''}.
         <a href="#areas" data-area="${esc(bestArea.name)}">See the area</a></p></div>`);
 
-  // 4. Steel Soul warning for risky fights that are reachable
-  const risky = ready.filter(i => i.risk);
-  const warn = m.perm === 1 && risky.length
-    ? `<p class="fwarn"><b>Steel Soul:</b> ${risky.slice(0, 3).map(i => focusLink(i)).join(', ')} ${risky.length === 1 ? 'is' : 'are'} reachable and dangerous. Collect mask shards and upgrades first, and save these for when you are ready.</p>` : '';
 
   return `<section class="focus" id="focus"><div class="cat-head"><h2>What to focus on next</h2>
     <span class="tally">Based on what this save has</span></div>
-    <div class="fgrid flow">${cards.filter(c => !c.includes('fcard wide')).join('')}${cards.filter(c => c.includes('fcard wide')).join('')}</div>${warn}</section>`;
+    <div class="fgrid flow">${cards.filter(c => !c.includes('fcard wide')).join('')}${cards.filter(c => c.includes('fcard wide')).join('')}</div></section>`;
 }
 
 function linkRow(it) {
